@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1700" viewBox="0 0 1200 1700">
+<rect width="1200" height="1700" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1200" height="14" rx="0" fill="#0072B2" stroke="none" stroke-width="1"/>
+<text x="48" y="58" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="bold" text-anchor="start">INFOGRAFICO 01 / 24</text>
+<text x="1152" y="58" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#0072B2" font-weight="bold" text-anchor="end">Dados e delineamento</text>
+<text x="48" y="118" font-family="DejaVu Sans, sans-serif" font-size="37" fill="#1A1A1A" font-weight="bold" text-anchor="start">A estrutura canonica: censura intervalar</text>
+<text x="48" y="166" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#555555" font-weight="normal" text-anchor="start" font-style="italic">Contagem parcial por intervalo, linha final Inf obrigatoria</text>
+<line x1="48" y1="211" x2="1152" y2="211" stroke="#CCCCCC" stroke-width="2"/>
+<rect x="48" y="231" width="10" height="24" rx="0" fill="#0072B2" stroke="none" stroke-width="1"/>
+<text x="68" y="251" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#0072B2" font-weight="bold" text-anchor="start">FUNDAMENTO</text>
+<text x="48" y="295" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">Nao observamos o instante em que cada semente germina: observamos contagens em inspecoes.</text>
+<text x="48" y="326" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">Cada semente germinou em algum ponto entre duas inspecoes — isso e censura intervalar, e</text>
+<text x="48" y="357" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">e a estrutura que GF_data() declara uma unica vez e carrega por todas as analises.</text>
+<rect x="48" y="406" width="1104" height="300" rx="10" fill="#F7F7F7" stroke="#CCCCCC" stroke-width="1"/>
+<line x1="118" y1="526" x2="1082" y2="526" stroke="#555555" stroke-width="2.5"/>
+<line x1="1082" y1="526" x2="1072" y2="532" stroke="#555555" stroke-width="2.5"/>
+<line x1="1082" y1="526" x2="1072" y2="520" stroke="#555555" stroke-width="2.5"/>
+<line x1="137" y1="510" x2="137" y2="542" stroke="#0072B2" stroke-width="3"/>
+<text x="137" y="572" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#0072B2" font-weight="normal" text-anchor="middle">insp. 1</text>
+<line x1="330" y1="510" x2="330" y2="542" stroke="#0072B2" stroke-width="3"/>
+<text x="330" y="572" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#0072B2" font-weight="normal" text-anchor="middle">insp. 2</text>
+<line x1="523" y1="510" x2="523" y2="542" stroke="#0072B2" stroke-width="3"/>
+<text x="523" y="572" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#0072B2" font-weight="normal" text-anchor="middle">insp. 3</text>
+<line x1="716" y1="510" x2="716" y2="542" stroke="#0072B2" stroke-width="3"/>
+<text x="716" y="572" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#0072B2" font-weight="normal" text-anchor="middle">insp. 4</text>
+<line x1="908" y1="510" x2="908" y2="542" stroke="#0072B2" stroke-width="3"/>
+<text x="908" y="572" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#0072B2" font-weight="normal" text-anchor="middle">insp. 5</text>
+<rect x="330" y="464" width="193" height="30" rx="5" fill="#56B4E9" stroke="none" stroke-width="1" opacity="0.55"/>
+<text x="426" y="454" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#0072B2" font-weight="bold" text-anchor="middle">germinou entre insp. 2 e 3</text>
+<text x="426" y="484" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#555555" font-weight="normal" text-anchor="middle">(censura intervalar)</text>
+<rect x="908" y="464" width="174" height="30" rx="5" fill="#E69F00" stroke="none" stroke-width="1" opacity="0.6"/>
+<text x="995" y="454" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#D55E00" font-weight="bold" text-anchor="middle">nao germinou: t_end = Inf</text>
+<text x="72" y="658" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#555555" font-weight="normal" text-anchor="start">Contagem parcial por intervalo; a linha final Inf e obrigatoria.</text>
+<text x="72" y="686" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#555555" font-weight="normal" text-anchor="start">Nao e acumulado: cada semente entra uma unica vez.</text>
+<rect x="48" y="716" width="10" height="24" rx="0" fill="#0072B2" stroke="none" stroke-width="1"/>
+<text x="68" y="736" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#0072B2" font-weight="bold" text-anchor="start">O QUE GF_data() GUARDA</text>
+<circle cx="54" cy="774" r="5" fill="#0072B2"/>
+<text x="76" y="780" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">Tabela de unidades: denominador declarado (sementes semeadas ou viaveis) — a escolha</text>
+<text x="76" y="811" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">muda o percentual e fica registrada.</text>
+<circle cx="54" cy="842" r="5" fill="#0072B2"/>
+<text x="76" y="848" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">Tabela longa unidade x intervalo: contagens parciais, com a linha final t_end = Inf</text>
+<text x="76" y="879" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">para as que nao germinaram.</text>
+<circle cx="54" cy="910" r="5" fill="#0072B2"/>
+<text x="76" y="916" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">Parcial ou acumulado declarado, com checagem de monotonicidade: acumulado decrescente e</text>
+<text x="76" y="947" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">recusado com erro claro.</text>
+<circle cx="54" cy="978" r="5" fill="#0072B2"/>
+<text x="76" y="984" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">Remocoes de sementes com regra declarada (censurar, nao germinada ou excluir) — ver</text>
+<text x="76" y="1015" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">infografico 11.</text>
+<rect x="48" y="1048" width="10" height="24" rx="0" fill="#0072B2" stroke="none" stroke-width="1"/>
+<text x="68" y="1068" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#0072B2" font-weight="bold" text-anchor="start">NA PRATICA</text>
+<circle cx="54" cy="1106" r="5" fill="#0072B2"/>
+<text x="76" y="1112" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">Registre contagens parciais por inspecao; se a planilha e acumulada, declare acumulado</text>
+<text x="76" y="1143" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">e o pacote converte conferindo monotonicidade.</text>
+<circle cx="54" cy="1174" r="5" fill="#0072B2"/>
+<text x="76" y="1180" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">A linha t_end = Inf nao e enfeite: e ela que separa &#x27;ainda nao germinou&#x27; de &#x27;nunca</text>
+<text x="76" y="1211" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">germinara&#x27; no modelo.</text>
+<circle cx="54" cy="1242" r="5" fill="#0072B2"/>
+<text x="76" y="1248" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">Denominador viavel (teste de tetrazolio, por exemplo) muda a pergunta: germinacao entre</text>
+<text x="76" y="1279" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">viaveis, nao entre semeadas.</text>
+<rect x="48" y="1332" width="1104" height="94" rx="10" fill="#F7F7F7" stroke="#0072B2" stroke-width="2"/>
+<rect x="48" y="1332" width="10" height="94" rx="4" fill="#0072B2" stroke="none" stroke-width="1"/>
+<text x="80" y="1370" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="bold" text-anchor="start">Acumulado nao e dado bruto para inferencia: somar inspecoes cria correlacao</text>
+<text x="80" y="1399" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="bold" text-anchor="start">artificial. O parcial por intervalo e a unidade de informacao.</text>
+<line x1="48" y1="1536" x2="1152" y2="1536" stroke="#CCCCCC" stroke-width="2"/>
+<rect x="48" y="1552" width="210" height="36" rx="8" fill="#555555" stroke="none" stroke-width="1"/>
+<text x="153" y="1577" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#FFFFFF" font-weight="bold" text-anchor="middle">ESQUEMATICO</text>
+<text x="278" y="1577" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="start">Diagrama conceitual: sem valores numericos de ensaio.</text>
+<text x="48" y="1676" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#555555" font-weight="normal" text-anchor="start">germinaFlow 0.5.0 - GF_data(); GF_preflight()</text>
+<text x="1152" y="1676" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#555555" font-weight="normal" text-anchor="end">2026-12-14</text>
+</svg>

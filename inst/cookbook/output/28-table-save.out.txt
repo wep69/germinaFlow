@@ -1,0 +1,17 @@
+   source cell estimand  estimate  ci_lower  ci_upper conf.level
+1 indices    A      grp 56.000000 50.000000 61.333333       0.95
+2 indices    A      mgt  4.725187  4.600753  4.869363       0.95
+3 indices    B      grp 79.333333 72.633333 85.333333       0.95
+4 indices    B      mgt  6.523022  6.118856  6.935438       0.95
+                                 ci_method n_units flag
+1 bootstrap percentile (units within cell)       6     
+2 bootstrap percentile (units within cell)       6     
+3 bootstrap percentile (units within cell)       6     
+4 bootstrap percentile (units within cell)       6     
+                        label        sd n_defined B.used B.failed
+1           Germinability (%) 7.5894664         6    199        0
+2 Mean germination time (TMG) 0.1694585         6    199        0
+3           Germinability (%) 9.2664269         6    199        0
+4 Mean germination time (TMG) 0.5925228         6    199        0
+[1] TRUE
+[1] TRUE

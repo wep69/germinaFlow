@@ -1,0 +1,3 @@
+[1] "ggplot2::ggplot" "ggplot"          "ggplot2::gg"     "S7_object"      
+[5] "gg"             
+Line chart of cumulative germinated proportion (y, 0 to 1, of seeds sown) against inspection time (x, 0 to 14) for 2 design cell(s): A, B. Thin lines are individual experimental units; the thick line is the cell mean and the shaded band its pointwise 95% between-unit t interval. Final cell-mean proportions: A 0.56 [0.48, 0.64] (n = 6 units); B 0.793 [0.696, 0.891] (n = 6 units). Full values in GF_table(). 

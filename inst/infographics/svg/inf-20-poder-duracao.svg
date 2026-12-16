@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1700" viewBox="0 0 1200 1700">
+<rect width="1200" height="1700" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1200" height="14" rx="0" fill="#E69F00" stroke="none" stroke-width="1"/>
+<text x="48" y="58" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="bold" text-anchor="start">INFOGRAFICO 20 / 24</text>
+<text x="1152" y="58" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#A66E00" font-weight="bold" text-anchor="end">Hidrotermotempo, vigor e poder</text>
+<text x="48" y="118" font-family="DejaVu Sans, sans-serif" font-size="37" fill="#1A1A1A" font-weight="bold" text-anchor="start">Poder e duracao: ensaio curto confunde d com</text>
+<text x="48" y="164" font-family="DejaVu Sans, sans-serif" font-size="37" fill="#1A1A1A" font-weight="bold" text-anchor="start">velocidade</text>
+<text x="48" y="212" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#555555" font-weight="normal" text-anchor="start" font-style="italic">7 dias: poder 0,000; 21 dias: 0,705 (mesmo efeito)</text>
+<line x1="48" y1="257" x2="1152" y2="257" stroke="#CCCCCC" stroke-width="2"/>
+<rect x="48" y="277" width="10" height="24" rx="0" fill="#A66E00" stroke="none" stroke-width="1"/>
+<text x="68" y="297" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#A66E00" font-weight="bold" text-anchor="start">ENCERRAR CEDO CUSTA O PLATO</text>
+<rect x="48" y="341" width="1104" height="406" rx="10" fill="#F7F7F7" stroke="#CCCCCC" stroke-width="1"/>
+<line x1="138" y1="365" x2="138" y2="675" stroke="#555555" stroke-width="1.5"/>
+<line x1="138" y1="675" x2="1002" y2="675" stroke="#555555" stroke-width="1.5"/>
+<text x="130" y="379" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="end">poder</text>
+<line x1="138" y1="427" x2="1002" y2="427" stroke="#555555" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="146" y="417" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#555555" font-weight="normal" text-anchor="start">alvo 0,80</text>
+<text x="138" y="703" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#555555" font-weight="normal" text-anchor="middle">7</text>
+<text x="323" y="703" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#555555" font-weight="normal" text-anchor="middle">10</text>
+<text x="570" y="703" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#555555" font-weight="normal" text-anchor="middle">14</text>
+<text x="1002" y="703" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#555555" font-weight="normal" text-anchor="middle">21</text>
+<polyline points="138,675 323,669 570,570 1002,456" fill="none" stroke="#D55E00" stroke-width="4"/>
+<circle cx="138" cy="675" r="8" fill="#D55E00" stroke="none" stroke-width="1"/>
+<text x="138" y="657" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#D55E00" font-weight="bold" text-anchor="middle">0,000</text>
+<circle cx="323" cy="669" r="8" fill="#D55E00" stroke="none" stroke-width="1"/>
+<text x="323" y="651" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#D55E00" font-weight="bold" text-anchor="middle">0,020</text>
+<circle cx="570" cy="570" r="8" fill="#D55E00" stroke="none" stroke-width="1"/>
+<text x="570" y="552" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#D55E00" font-weight="bold" text-anchor="middle">0,340</text>
+<circle cx="1002" cy="456" r="8" fill="#D55E00" stroke="none" stroke-width="1"/>
+<text x="1002" y="490" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#D55E00" font-weight="bold" text-anchor="middle">0,705</text>
+<text x="988" y="548" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#D55E00" font-weight="bold" text-anchor="end">poder para delta_d</text>
+<text x="570" y="739" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="middle">duracao do ensaio (dias)</text>
+<circle cx="54" cy="771" r="5" fill="#A66E00"/>
+<text x="76" y="777" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">Sem plato observado, d e velocidade se confundem: o efeito em d some dentro da</text>
+<text x="76" y="808" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">extrapolacao.</text>
+<circle cx="54" cy="839" r="5" fill="#A66E00"/>
+<text x="76" y="845" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">Aos 7 dias, 47/200 ajustes falharam — falha contada, nao descartada em silencio.</text>
+<circle cx="54" cy="876" r="5" fill="#A66E00"/>
+<text x="76" y="882" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">Duracao e dimensao do planejamento, ao lado de unidades e sementes por unidade.</text>
+<rect x="48" y="915" width="10" height="24" rx="0" fill="#A66E00" stroke="none" stroke-width="1"/>
+<text x="68" y="935" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#A66E00" font-weight="bold" text-anchor="start">PLANEJANDO A DURACAO</text>
+<circle cx="54" cy="973" r="5" fill="#A66E00"/>
+<text x="76" y="979" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">Estime e esperado (piloto ou literatura) e encerre depois do plato, nao no calendario</text>
+<text x="76" y="1010" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">fixo.</text>
+<circle cx="54" cy="1041" r="5" fill="#A66E00"/>
+<text x="76" y="1047" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">Inspecoes frequentes no inicio capturam velocidade; o fim captura capacidade.</text>
+<circle cx="54" cy="1078" r="5" fill="#A66E00"/>
+<text x="76" y="1084" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">Se a duracao e curta por necessidade, declare P(t_fim) como estimando primario desde o</text>
+<text x="76" y="1115" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">protocolo.</text>
+<rect x="48" y="1148" width="10" height="24" rx="0" fill="#A66E00" stroke="none" stroke-width="1"/>
+<text x="68" y="1168" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#A66E00" font-weight="bold" text-anchor="start">FUNCOES RELACIONADAS</text>
+<rect x="48" y="1208" width="132" height="40" rx="8" fill="#FFFFFF" stroke="#A66E00" stroke-width="1.8"/>
+<text x="114" y="1235" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#A66E00" font-weight="bold" text-anchor="middle">GF_power()</text>
+<rect x="194" y="1208" width="172" height="40" rx="8" fill="#FFFFFF" stroke="#A66E00" stroke-width="1.8"/>
+<text x="280" y="1235" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#A66E00" font-weight="bold" text-anchor="middle">GF_preflight()</text>
+<rect x="380" y="1208" width="111" height="40" rx="8" fill="#FFFFFF" stroke="#A66E00" stroke-width="1.8"/>
+<text x="436" y="1235" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#A66E00" font-weight="bold" text-anchor="middle">GF_tte()</text>
+<text x="48" y="1266" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="start">Ver tambem: infografico(s) 19, 10.</text>
+<rect x="48" y="1302" width="1104" height="94" rx="10" fill="#F7F7F7" stroke="#E69F00" stroke-width="2"/>
+<rect x="48" y="1302" width="10" height="94" rx="4" fill="#E69F00" stroke="none" stroke-width="1"/>
+<text x="80" y="1340" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="bold" text-anchor="start">Se o ensaio precisa ser curto, o estimando honesto e P(t_fim) — e GF_power()</text>
+<text x="80" y="1369" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="bold" text-anchor="start">quantifica o preco.</text>
+<line x1="48" y1="1482" x2="1152" y2="1482" stroke="#CCCCCC" stroke-width="2"/>
+<rect x="48" y="1498" width="210" height="36" rx="8" fill="#009E73" stroke="none" stroke-width="1"/>
+<text x="153" y="1523" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#FFFFFF" font-weight="bold" text-anchor="middle">QUANTITATIVO</text>
+<text x="278" y="1523" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="start">Numeros congelados dos relatorios das Fases 2-6; fonte abaixo e no catalogo.</text>
+<text x="48" y="1564" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#555555" font-weight="normal" text-anchor="start">Fonte: FASE5-relatorio.md secao 3: e = 6, delta_d = 0,15; poder por duracao 7 d -&gt; 0,000 (47/200 falhas), 10 d -&gt; 0,020, 14 d</text>
+<text x="48" y="1584" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#555555" font-weight="normal" text-anchor="start">-&gt; 0,340, 21 d -&gt; 0,705.</text>
+<text x="48" y="1676" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#555555" font-weight="normal" text-anchor="start">germinaFlow 0.5.0 - GF_power(); GF_preflight(); GF_tte()</text>
+<text x="1152" y="1676" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#555555" font-weight="normal" text-anchor="end">2026-12-14</text>
+</svg>

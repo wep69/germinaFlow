@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1700" viewBox="0 0 1200 1700">
+<rect width="1200" height="1700" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1200" height="14" rx="0" fill="#CC79A7" stroke="none" stroke-width="1"/>
+<text x="48" y="58" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="bold" text-anchor="start">INFOGRAFICO 23 / 24</text>
+<text x="1152" y="58" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#A85B8A" font-weight="bold" text-anchor="end">Relato e pacote</text>
+<text x="48" y="118" font-family="DejaVu Sans, sans-serif" font-size="37" fill="#1A1A1A" font-weight="bold" text-anchor="start">Estado da arte: orquestrar, nao reinventar</text>
+<text x="48" y="166" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#555555" font-weight="normal" text-anchor="start" font-style="italic">Motores validados embaixo, camada design-aware em cima</text>
+<line x1="48" y1="211" x2="1152" y2="211" stroke="#CCCCCC" stroke-width="2"/>
+<rect x="48" y="231" width="10" height="24" rx="0" fill="#A85B8A" stroke="none" stroke-width="1"/>
+<text x="68" y="251" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#A85B8A" font-weight="bold" text-anchor="start">O ECOSSISTEMA JA TEM MOTORES</text>
+<rect x="48" y="295" width="541" height="148" rx="10" fill="#F7F7F7" stroke="#CCCCCC" stroke-width="1"/>
+<rect x="48" y="295" width="541" height="8" rx="3" fill="#D55E00" stroke="none" stroke-width="1"/>
+<text x="62" y="331" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#1A1A1A" font-weight="bold" text-anchor="start">drcte / drcSeedGerm</text>
+<text x="62" y="355" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="start">tempo-ate-evento com censura intervalar e modelos</text>
+<text x="62" y="378" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="start">hidrotermais (motor do GF_tte)</text>
+<rect x="611" y="295" width="541" height="148" rx="10" fill="#F7F7F7" stroke="#CCCCCC" stroke-width="1"/>
+<rect x="611" y="295" width="541" height="8" rx="3" fill="#009E73" stroke="none" stroke-width="1"/>
+<text x="625" y="331" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#1A1A1A" font-weight="bold" text-anchor="start">SeedCalc / GerminaR</text>
+<text x="625" y="355" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="start">indices classicos e vigor; conferencia numerica na</text>
+<text x="625" y="378" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="start">Fase 2</text>
+<rect x="48" y="465" width="541" height="148" rx="10" fill="#F7F7F7" stroke="#CCCCCC" stroke-width="1"/>
+<rect x="48" y="465" width="541" height="8" rx="3" fill="#E69F00" stroke="none" stroke-width="1"/>
+<text x="62" y="501" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#1A1A1A" font-weight="bold" text-anchor="start">germinationmetrics</text>
+<text x="62" y="525" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="start">catalogo amplo de indices e curva de Hill sobre</text>
+<text x="62" y="548" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="start">acumulados</text>
+<rect x="611" y="465" width="541" height="148" rx="10" fill="#F7F7F7" stroke="#CCCCCC" stroke-width="1"/>
+<rect x="611" y="465" width="541" height="8" rx="3" fill="#0072B2" stroke="none" stroke-width="1"/>
+<text x="625" y="501" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#1A1A1A" font-weight="bold" text-anchor="start">survival</text>
+<text x="625" y="525" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="start">Turnbull (NPMLE) e AFT sem cura no diagnostico</text>
+<text x="625" y="548" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="start">independente</text>
+<rect x="48" y="623" width="10" height="24" rx="0" fill="#A85B8A" stroke="none" stroke-width="1"/>
+<text x="68" y="643" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#A85B8A" font-weight="bold" text-anchor="start">A LACUNA QUE O germinaFlow OCUPA</text>
+<circle cx="54" cy="681" r="5" fill="#A85B8A"/>
+<text x="76" y="687" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">Nenhum deles declara delineamento (bloco, fatorial) e unidade experimental carregados</text>
+<text x="76" y="718" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">por toda a analise.</text>
+<circle cx="54" cy="749" r="5" fill="#A85B8A"/>
+<text x="76" y="755" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">Incerteza entre unidades com cobertura medida, comparacao com familia/escalas e relato</text>
+<text x="76" y="786" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">auditavel sao a camada nova.</text>
+<circle cx="54" cy="817" r="5" fill="#A85B8A"/>
+<text x="76" y="823" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">Motores em Suggests com degradacao graciosa: sem drcte, o pacote avisa e o diagnostico</text>
+<text x="76" y="854" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">continua.</text>
+<rect x="48" y="887" width="10" height="24" rx="0" fill="#A85B8A" stroke="none" stroke-width="1"/>
+<text x="68" y="907" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#A85B8A" font-weight="bold" text-anchor="start">POSICIONAMENTO</text>
+<circle cx="54" cy="945" r="5" fill="#A85B8A"/>
+<text x="76" y="951" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">Prefixo GF_ e titulo proprio evitam colisao com GerminaR/germinationmetrics.</text>
+<circle cx="54" cy="982" r="5" fill="#A85B8A"/>
+<text x="76" y="988" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">Conferencia contra o ecossistema (Fases 2, 3 e 5) e parte do metodo, nao marketing.</text>
+<circle cx="54" cy="1019" r="5" fill="#A85B8A"/>
+<text x="76" y="1025" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">Se um motor amanha cobrir desenho declarado, a camada encolhe — e isso seria progresso.</text>
+<rect x="48" y="1058" width="10" height="24" rx="0" fill="#A85B8A" stroke="none" stroke-width="1"/>
+<text x="68" y="1078" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#A85B8A" font-weight="bold" text-anchor="start">FUNCOES RELACIONADAS</text>
+<rect x="48" y="1118" width="111" height="40" rx="8" fill="#FFFFFF" stroke="#A85B8A" stroke-width="1.8"/>
+<text x="104" y="1145" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#A85B8A" font-weight="bold" text-anchor="middle">GF_tte()</text>
+<rect x="173" y="1118" width="203" height="40" rx="8" fill="#FFFFFF" stroke="#A85B8A" stroke-width="1.8"/>
+<text x="274" y="1145" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#A85B8A" font-weight="bold" text-anchor="middle">GF_hydrothermal()</text>
+<rect x="390" y="1118" width="152" height="40" rx="8" fill="#FFFFFF" stroke="#A85B8A" stroke-width="1.8"/>
+<text x="466" y="1145" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#A85B8A" font-weight="bold" text-anchor="middle">GF_indices()</text>
+<rect x="556" y="1118" width="132" height="40" rx="8" fill="#FFFFFF" stroke="#A85B8A" stroke-width="1.8"/>
+<text x="622" y="1145" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#A85B8A" font-weight="bold" text-anchor="middle">GF_vigor()</text>
+<text x="48" y="1176" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="start">Ver tambem: infografico(s) 9, 6.</text>
+<line x1="48" y1="1536" x2="1152" y2="1536" stroke="#CCCCCC" stroke-width="2"/>
+<rect x="48" y="1552" width="210" height="36" rx="8" fill="#555555" stroke="none" stroke-width="1"/>
+<text x="153" y="1577" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#FFFFFF" font-weight="bold" text-anchor="middle">ESQUEMATICO</text>
+<text x="278" y="1577" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="start">Diagrama conceitual: sem valores numericos de ensaio.</text>
+<text x="48" y="1676" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#555555" font-weight="normal" text-anchor="start">germinaFlow 0.5.0 - GF_tte(); GF_hydrothermal(); GF_indices(); GF_vigor()</text>
+<text x="1152" y="1676" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#555555" font-weight="normal" text-anchor="end">2026-12-14</text>
+</svg>

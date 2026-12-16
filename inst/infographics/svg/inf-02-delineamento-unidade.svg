@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1700" viewBox="0 0 1200 1700">
+<rect width="1200" height="1700" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1200" height="14" rx="0" fill="#0072B2" stroke="none" stroke-width="1"/>
+<text x="48" y="58" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="bold" text-anchor="start">INFOGRAFICO 02 / 24</text>
+<text x="1152" y="58" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#0072B2" font-weight="bold" text-anchor="end">Dados e delineamento</text>
+<text x="48" y="118" font-family="DejaVu Sans, sans-serif" font-size="37" fill="#1A1A1A" font-weight="bold" text-anchor="start">Delineamento declarado e unidade experimental</text>
+<text x="48" y="166" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#555555" font-weight="normal" text-anchor="start" font-style="italic">DIC, DBC ou fatorial — declarados uma vez, respeitados sempre</text>
+<line x1="48" y1="211" x2="1152" y2="211" stroke="#CCCCCC" stroke-width="2"/>
+<rect x="48" y="231" width="10" height="24" rx="0" fill="#0072B2" stroke="none" stroke-width="1"/>
+<text x="68" y="251" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#0072B2" font-weight="bold" text-anchor="start">FUNDAMENTO</text>
+<text x="48" y="295" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">O delineamento (inteiramente casualizado, blocos casualizados ou fatorial), a unidade</text>
+<text x="48" y="326" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">experimental (placa, bandeja, rolo ou parcela) e o denominador sao declarados em</text>
+<text x="48" y="357" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">GF_data() como objeto, nao como convencao na cabeca do analista.</text>
+<rect x="48" y="406" width="1104" height="330" rx="10" fill="#F7F7F7" stroke="#CCCCCC" stroke-width="1"/>
+<text x="232" y="448" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#0072B2" font-weight="bold" text-anchor="middle">DIC</text>
+<rect x="124" y="482" width="62" height="62" rx="8" fill="#0072B2" stroke="none" stroke-width="1" opacity="0.75"/>
+<text x="155" y="522" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#FFFFFF" font-weight="bold" text-anchor="middle">A</text>
+<rect x="200" y="482" width="62" height="62" rx="8" fill="#D55E00" stroke="none" stroke-width="1" opacity="0.75"/>
+<text x="231" y="522" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#FFFFFF" font-weight="bold" text-anchor="middle">B</text>
+<rect x="276" y="482" width="62" height="62" rx="8" fill="#009E73" stroke="none" stroke-width="1" opacity="0.75"/>
+<text x="307" y="522" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#FFFFFF" font-weight="bold" text-anchor="middle">C</text>
+<rect x="124" y="558" width="62" height="62" rx="8" fill="#009E73" stroke="none" stroke-width="1" opacity="0.75"/>
+<text x="155" y="598" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#FFFFFF" font-weight="bold" text-anchor="middle">C</text>
+<rect x="200" y="558" width="62" height="62" rx="8" fill="#0072B2" stroke="none" stroke-width="1" opacity="0.75"/>
+<text x="231" y="598" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#FFFFFF" font-weight="bold" text-anchor="middle">A</text>
+<rect x="276" y="558" width="62" height="62" rx="8" fill="#D55E00" stroke="none" stroke-width="1" opacity="0.75"/>
+<text x="307" y="598" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#FFFFFF" font-weight="bold" text-anchor="middle">B</text>
+<rect x="124" y="634" width="62" height="62" rx="8" fill="#D55E00" stroke="none" stroke-width="1" opacity="0.75"/>
+<text x="155" y="674" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#FFFFFF" font-weight="bold" text-anchor="middle">B</text>
+<rect x="200" y="634" width="62" height="62" rx="8" fill="#009E73" stroke="none" stroke-width="1" opacity="0.75"/>
+<text x="231" y="674" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#FFFFFF" font-weight="bold" text-anchor="middle">C</text>
+<rect x="276" y="634" width="62" height="62" rx="8" fill="#0072B2" stroke="none" stroke-width="1" opacity="0.75"/>
+<text x="307" y="674" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#FFFFFF" font-weight="bold" text-anchor="middle">A</text>
+<text x="600" y="448" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#009E73" font-weight="bold" text-anchor="middle">DBC</text>
+<rect x="492" y="482" width="62" height="62" rx="8" fill="#0072B2" stroke="none" stroke-width="1" opacity="0.75"/>
+<text x="523" y="522" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#FFFFFF" font-weight="bold" text-anchor="middle">A</text>
+<rect x="568" y="482" width="62" height="62" rx="8" fill="#D55E00" stroke="none" stroke-width="1" opacity="0.75"/>
+<text x="599" y="522" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#FFFFFF" font-weight="bold" text-anchor="middle">B</text>
+<rect x="644" y="482" width="62" height="62" rx="8" fill="#009E73" stroke="none" stroke-width="1" opacity="0.75"/>
+<text x="675" y="522" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#FFFFFF" font-weight="bold" text-anchor="middle">C</text>
+<text x="472" y="522" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#555555" font-weight="normal" text-anchor="middle">B1</text>
+<rect x="492" y="558" width="62" height="62" rx="8" fill="#0072B2" stroke="none" stroke-width="1" opacity="0.75"/>
+<text x="523" y="598" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#FFFFFF" font-weight="bold" text-anchor="middle">A</text>
+<rect x="568" y="558" width="62" height="62" rx="8" fill="#D55E00" stroke="none" stroke-width="1" opacity="0.75"/>
+<text x="599" y="598" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#FFFFFF" font-weight="bold" text-anchor="middle">B</text>
+<rect x="644" y="558" width="62" height="62" rx="8" fill="#009E73" stroke="none" stroke-width="1" opacity="0.75"/>
+<text x="675" y="598" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#FFFFFF" font-weight="bold" text-anchor="middle">C</text>
+<text x="472" y="598" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#555555" font-weight="normal" text-anchor="middle">B2</text>
+<rect x="492" y="634" width="62" height="62" rx="8" fill="#0072B2" stroke="none" stroke-width="1" opacity="0.75"/>
+<text x="523" y="674" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#FFFFFF" font-weight="bold" text-anchor="middle">A</text>
+<rect x="568" y="634" width="62" height="62" rx="8" fill="#D55E00" stroke="none" stroke-width="1" opacity="0.75"/>
+<text x="599" y="674" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#FFFFFF" font-weight="bold" text-anchor="middle">B</text>
+<rect x="644" y="634" width="62" height="62" rx="8" fill="#009E73" stroke="none" stroke-width="1" opacity="0.75"/>
+<text x="675" y="674" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#FFFFFF" font-weight="bold" text-anchor="middle">C</text>
+<text x="472" y="674" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#555555" font-weight="normal" text-anchor="middle">B3</text>
+<text x="968" y="448" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#CC79A7" font-weight="bold" text-anchor="middle">Fatorial</text>
+<rect x="860" y="482" width="62" height="62" rx="8" fill="#0072B2" stroke="none" stroke-width="1" opacity="0.75"/>
+<text x="891" y="522" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#FFFFFF" font-weight="bold" text-anchor="middle">A1</text>
+<rect x="936" y="482" width="62" height="62" rx="8" fill="#56B4E9" stroke="none" stroke-width="1" opacity="0.75"/>
+<text x="967" y="522" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#FFFFFF" font-weight="bold" text-anchor="middle">A2</text>
+<rect x="1012" y="482" width="62" height="62" rx="8" fill="#CC79A7" stroke="none" stroke-width="1" opacity="0.75"/>
+<text x="1043" y="522" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#FFFFFF" font-weight="bold" text-anchor="middle">A3</text>
+<rect x="860" y="558" width="62" height="62" rx="8" fill="#E69F00" stroke="none" stroke-width="1" opacity="0.75"/>
+<text x="891" y="598" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#FFFFFF" font-weight="bold" text-anchor="middle">B1</text>
+<rect x="936" y="558" width="62" height="62" rx="8" fill="#009E73" stroke="none" stroke-width="1" opacity="0.75"/>
+<text x="967" y="598" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#FFFFFF" font-weight="bold" text-anchor="middle">B2</text>
+<rect x="1012" y="558" width="62" height="62" rx="8" fill="#D55E00" stroke="none" stroke-width="1" opacity="0.75"/>
+<text x="1043" y="598" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#FFFFFF" font-weight="bold" text-anchor="middle">B3</text>
+<rect x="860" y="634" width="62" height="62" rx="8" fill="#0072B2" stroke="none" stroke-width="1" opacity="0.75"/>
+<text x="891" y="674" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#FFFFFF" font-weight="bold" text-anchor="middle">A1</text>
+<rect x="936" y="634" width="62" height="62" rx="8" fill="#56B4E9" stroke="none" stroke-width="1" opacity="0.75"/>
+<text x="967" y="674" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#FFFFFF" font-weight="bold" text-anchor="middle">A2</text>
+<rect x="1012" y="634" width="62" height="62" rx="8" fill="#CC79A7" stroke="none" stroke-width="1" opacity="0.75"/>
+<text x="1043" y="674" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#FFFFFF" font-weight="bold" text-anchor="middle">A3</text>
+<text x="600" y="724" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="middle">Cada quadrado = 1 unidade experimental (placa, bandeja, rolo, parcela)</text>
+<rect x="48" y="746" width="10" height="24" rx="0" fill="#0072B2" stroke="none" stroke-width="1"/>
+<text x="68" y="766" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#0072B2" font-weight="bold" text-anchor="start">CONSEQUENCIAS PRATICAS</text>
+<circle cx="54" cy="804" r="5" fill="#0072B2"/>
+<text x="76" y="810" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">A incerteza e quantificada entre unidades experimentais — nunca entre sementes dentro</text>
+<text x="76" y="841" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">da unidade.</text>
+<circle cx="54" cy="872" r="5" fill="#0072B2"/>
+<text x="76" y="878" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">No DBC, o bootstrap reamostra blocos inteiros; no fatorial, as celulas sao as</text>
+<text x="76" y="909" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">combinacoes dos fatores.</text>
+<circle cx="54" cy="940" r="5" fill="#0072B2"/>
+<text x="76" y="946" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">Bloco pode entrar como efeito fixo ou estratificacao no modelo de tempo-ate-evento, com</text>
+<text x="76" y="977" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">a regra registrada.</text>
+<circle cx="54" cy="1008" r="5" fill="#0072B2"/>
+<text x="76" y="1014" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">Temperatura e potencial hidrico sao colunas de nivel de unidade, constantes dentro dela</text>
+<text x="76" y="1045" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">(modulo hidrotermal).</text>
+<rect x="48" y="1078" width="10" height="24" rx="0" fill="#0072B2" stroke="none" stroke-width="1"/>
+<text x="68" y="1098" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#0072B2" font-weight="bold" text-anchor="start">NA PRATICA</text>
+<circle cx="54" cy="1136" r="5" fill="#0072B2"/>
+<text x="76" y="1142" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">Casualizacao de verdade no DIC: tratamentos sorteados nas unidades, nao fileiras</text>
+<text x="76" y="1173" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">arrumadas por tratamento.</text>
+<circle cx="54" cy="1204" r="5" fill="#0072B2"/>
+<text x="76" y="1210" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">No DBC, cada bloco contem todos os tratamentos; o bloco absorve o gradiente (bancada,</text>
+<text x="76" y="1241" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">prateleira, lote).</text>
+<circle cx="54" cy="1272" r="5" fill="#0072B2"/>
+<text x="76" y="1278" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">Fatorial responde interacao: o efeito de um fator depende do nivel do outro — celula e</text>
+<text x="76" y="1309" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">a combinacao.</text>
+<rect x="48" y="1362" width="1104" height="94" rx="10" fill="#F7F7F7" stroke="#0072B2" stroke-width="2"/>
+<rect x="48" y="1362" width="10" height="94" rx="4" fill="#0072B2" stroke="none" stroke-width="1"/>
+<text x="80" y="1400" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="bold" text-anchor="start">Declarar o desenho uma vez elimina a classe inteira de erros em que cada analise</text>
+<text x="80" y="1429" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="bold" text-anchor="start">assume um desenho diferente sem avisar.</text>
+<line x1="48" y1="1536" x2="1152" y2="1536" stroke="#CCCCCC" stroke-width="2"/>
+<rect x="48" y="1552" width="210" height="36" rx="8" fill="#555555" stroke="none" stroke-width="1"/>
+<text x="153" y="1577" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#FFFFFF" font-weight="bold" text-anchor="middle">ESQUEMATICO</text>
+<text x="278" y="1577" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="start">Diagrama conceitual: sem valores numericos de ensaio.</text>
+<text x="48" y="1676" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#555555" font-weight="normal" text-anchor="start">germinaFlow 0.5.0 - GF_data(); GF_preflight()</text>
+<text x="1152" y="1676" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#555555" font-weight="normal" text-anchor="end">2026-12-14</text>
+</svg>

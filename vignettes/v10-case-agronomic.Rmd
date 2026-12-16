@@ -1,0 +1,188 @@
+---
+title: "Agronomic Case Study: Seed Lots by Seed Treatment in Blocks"
+output: rmarkdown::html_vignette
+bibliography: references.bib
+link-citations: true
+vignette: >
+  %\VignetteIndexEntry{Agronomic Case Study: Seed Lots by Seed Treatment in Blocks}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>",
+                      fig.width = 7, fig.height = 5)
+has_drcte <- requireNamespace("drcte", quietly = TRUE)
+```
+
+## The question
+
+Two seed lots (A, B) $\times$ seed treatment (untreated, primed),
+randomized complete blocks (5 blocks, rolls of 50 seeds, daily
+inspections to day 10), with seedling vigor measured at the end.
+The agronomic decision is joint: does priming rescue the weaker
+lot, in capacity, speed **and** vigor --- or only make it look
+faster [@castan2018; @onofri2022]? The factorial-in-blocks structure is exactly where
+declaring the design pays: cells are lot $\times$ treatment,
+blocks are carried through every interval, and the bootstrap
+resamples whole blocks.
+
+**Data status: simulated, truth declared.** Germination truth:
+lot A $d = 0.92$, lot B $d = 0.78$; priming adds 0.05 to $d$
+(capped at 0.99) and moves median time from 4.5 to 3 days
+(log-normal, $\sigma = 0.35$). Vigor truth: mean total seedling
+length 12 cm (lot A) vs 9 cm (lot B), priming +10%.
+
+## Learning objectives
+
+Run a blocked factorial assay end to end: declare, pre-flight,
+indices, time-to-event with block handling, vigor joined to
+germination, comparison --- with the blocked-design coverage
+caveat stated, not buried.
+
+```{r simulate}
+library(germinaFlow)
+set.seed(7)
+agro <- do.call(rbind, lapply(1:5, function(blk)
+  do.call(rbind, lapply(c("lotA", "lotB"), function(lot)
+    do.call(rbind, lapply(c("untreated", "primed"), function(tr) {
+      d <- if (lot == "lotA") 0.92 else 0.78
+      if (tr == "primed") d <- min(0.99, d + 0.05)
+      g <- rbinom(1, 50, d)
+      tt <- ceiling(rlnorm(g, log(if (tr == "primed") 3 else 4.5),
+                           0.35))
+      data.frame(unit_id = paste(blk, lot, tr, sep = "-"),
+                 block = blk, lot = lot, treatment = tr,
+                 time = 1:10,
+                 count = tabulate(tt[tt <= 10], nbins = 10),
+                 n_seeds = 50, g = g,
+                 len = (if (lot == "lotA") 12 else 9) *
+                       (if (tr == "primed") 1.1 else 1))
+    }))))))
+gf <- GF_data(agro[, c("unit_id", "block", "lot", "treatment",
+                       "time", "count", "n_seeds")],
+              design = ~ block + lot * treatment)
+gf
+GF_preflight(gf)
+```
+
+## Step 1: description by cell
+
+```{r indices}
+idx <- GF_indices(gf, B = 499, seed = 1)
+idx$summary[idx$summary$index %in% c("grp", "mgt"),
+            c("cell", "index", "mean", "ci_lower", "ci_upper",
+              "n_units")]
+GF_plot(gf)
+```
+
+Cells are the four lot $\times$ treatment combinations; each has
+5 units (one per block). Intervals already respect the design:
+resampling is by whole blocks where the design requires it.
+
+## Step 2: time-to-event with block handling
+
+```{r tte, eval=has_drcte}
+fit <- GF_tte(gf, params_by = c("d", "e"), B = 99, seed = 1)
+GF_table(fit)[, c("cell", "estimand", "estimate", "ci_lower",
+                  "ci_upper", "ci_method", "flag")]
+```
+
+`block_effect = "auto"` (default) declares how blocks enter the
+model and the bootstrap context follows the design (whole
+blocks). **Coverage caveat, applicable to every interval in this
+vignette:** blocked/factorial intervals measured below nominal
+even with the $t$-inflated method (0.906 with 4 blocks, 0.874
+with 8, at nominal 95%, Phase 4 simulation), and `GF_tte()`'s own
+percentile default undercovers further (0.828 for $d$ in CRD).
+Publish $t$ intervals via `GF_bootstrap(fit, method = "t")` /
+`GF_compare()` and state the blocked-design caveat in the
+methods. More blocks --- not more seeds per roll --- is the
+design lever (v08).
+
+```{r read-fit, eval=has_drcte, echo=FALSE}
+est <- fit$estimands
+get <- function(cell, w) est$estimate[est$cell == cell &
+                                      est$estimand == w]
+cells <- unique(est$cell)
+```
+
+```{r prose-1, echo=FALSE, results='asis'}
+cat(if (has_drcte) sprintf("Read the table against the truth (lot A $d = 0.92$, lot B $d = 0.78$, priming $+0.05$ in $d$ and median 4.5 \\u2192 3 days): estimated $d$ by cell is %s and estimated $e$ is %s. The priming effect on speed should be visible in every lot; the capacity effect is small by construction and its interval will say whether 5 blocks can see it. That asymmetry --- a designed small effect honestly reported as imprecise --- is the correct outcome, not a failed assay.", paste(sprintf("%s %.3f", cells, sapply(cells, get, "d")), collapse = ", "), paste(sprintf("%s %.2f d", cells, sapply(cells, get, "e")), collapse = ", ")) else "The 'drcte' engine is not installed, so modelling was skipped; indices and vigor below still run, and capacity claims must wait for the censored model.")
+```
+
+## Step 3: vigor, joined
+
+```{r vigor}
+units_agro <- unique(agro[, c("unit_id", "g", "len")])
+seedlings <- do.call(rbind, lapply(seq_len(nrow(units_agro)),
+  function(i) {
+    n <- min(units_agro$g[i], 20)
+    if (n == 0) return(NULL)
+    total <- rlnorm(n, log(units_agro$len[i]), 0.2)
+    frac <- 0.43 + 0.02 * ((seq_len(n) + i) %% 3)
+    data.frame(unit_id = units_agro$unit_id[i],
+               shoot = total * frac, root = total * (1 - frac))
+  }))
+vig <- GF_vigor(seedlings, data = gf, indices = idx,
+                B = 499, seed = 1)
+vig$summary[vig$summary$index %in% c("growth_index",
+                                     "vigor_index"),
+            c("cell", "index", "mean", "ci_lower", "ci_upper",
+              "n_units")]
+vig$joint
+GF_plot(vig, type = "joint")
+```
+
+Seedlings are subsampled (up to 20 measured per roll) and
+aggregated to the roll before any summary: the unit remains the
+roll, the block structure remains declared, and the joint table
+labels the interval method per source (germination vs vigor).
+
+## Step 4: comparison --- the rescue question
+
+```{r compare, eval=has_drcte}
+cmp <- GF_compare(fit, estimands = c("d", "e", "P(10)"),
+                  pairs = "all", letters = TRUE, seed = 1)
+cmp$contrasts[, c("estimand", "contrast", "primary_type",
+                  "primary", "primary_ci_lower",
+                  "primary_ci_upper", "difference", "p_adjusted",
+                  "family_size")]
+cmp$letters_status$summary
+```
+
+The rescue claim is an interaction claim: priming's effect in
+lot B vs lot A, on a declared scale, inside the Holm family ---
+read it from the contrast table (differences of differences can
+be formed from the same bootstrap distribution), not from
+eyeballing which cell intervals overlap. Letters remain pending
+`SK_estimands()` in `ScottKnottX` (v05); none are reported here.
+
+## Common mistakes (case-specific)
+
+1. Analysing the blocked factorial as a CRD, or resampling rolls
+   within blocks (v04).
+2. Declaring priming a "rescue" from cell-mean rankings without
+   the interaction contrast and its interval.
+3. Pooling measured seedlings across rolls for vigor means.
+4. Quoting blocked intervals as nominal 95% without the measured
+   coverage caveat (0.906/0.874).
+5. Certification language for lot decisions from research
+   indices (v07).
+
+## Reporting checklist
+
+- [ ] Design: RCBD factorial, blocks, cells, rolls per cell,
+  seeds per roll, inspections, duration, denominator.
+- [ ] Pre-flight; indices by cell with design-respecting
+  intervals.
+- [ ] Model: `params_by`, block handling, engine version,
+  estimands with $t$ intervals and flags; blocked coverage
+  caveat stated.
+- [ ] Vigor: seedlings measured per unit, index weights/units,
+  joint table with per-source interval methods.
+- [ ] Contrasts: scales, Holm family/size, interaction reading,
+  letters status.
+- [ ] Figures + alt text, matching tables, session info.
+
+## References

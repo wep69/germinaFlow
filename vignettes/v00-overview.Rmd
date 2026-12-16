@@ -1,0 +1,255 @@
+---
+title: "germinaFlow: Germination Assays with Declared Experimental Design"
+output: rmarkdown::html_vignette
+bibliography: references.bib
+link-citations: true
+vignette: >
+  %\VignetteIndexEntry{germinaFlow: Germination Assays with Declared Experimental Design}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>",
+                      fig.width = 7, fig.height = 5)
+has_drcte <- requireNamespace("drcte", quietly = TRUE)
+```
+
+## Scope
+
+`germinaFlow` analyses seed germination, emergence and vigor assays
+with the **experimental design declared once and carried through every
+analysis**: the design (completely randomized, randomized complete
+block, or factorial), the experimental unit (dish, tray, roll or
+plot), and the germination denominator (seeds sown or viable seeds)
+are fixed in `GF_data()`, so uncertainty is quantified **between
+experimental units and never between seeds within a unit**.
+
+The package is an orchestration layer, not a new engine. The
+interval-censored time-to-event model with a never-germinating
+fraction [@farewell1982; @onofri2010; @onofri2022] is fitted by the
+validated `drcte` engine [@drcte], and the hydro/thermal/
+hydrothermal-time models [@bradford2002; @onofri2018] by
+`drcSeedGerm` [@drcSeedGerm], both as optional `Suggests` with
+graceful degradation. What `germinaFlow` adds is the design-aware
+layer those engines leave to the user: a canonical interval-censored
+data structure, a pre-flight diagnostic of censoring, plateau,
+identifiability and replication, classical indices
+[@ranalSantana2006; @maguire1962] with between-unit intervals,
+comparisons on declared estimands, bootstrap in declared contexts,
+vigor joined to germination at the unit level, simulation-based
+planning with known truth, and consolidated tables and figures with
+alternative text.
+
+`germinaFlow` is **not** `GerminaR` [@lozanoIsla2019; @germinaR] and
+not `germinationmetrics` [@germinationmetrics]; it complements those
+index calculators with declared design and between-unit uncertainty.
+It also does not certify seed lots: it calculates and quantifies
+uncertainty, and does not replace an accredited laboratory or the
+official testing rules that define the germination event.
+
+This vignette is the map of the package. The method vignettes are:
+
+| Vignette | Topic |
+|:---------|:------|
+| v01 | Classical indices and their limits |
+| v02 | Censoring and time-to-event: why percentage + ANOVA fails |
+| v03 | Capacity $\times$ speed $\times$ uniformity ($d$, $e$, $b$) |
+| v04 | Design and the experimental unit (pseudoreplication) |
+| v05 | Treatment comparison and grouping letters |
+| v06 | Hydrotime, thermal time and hydrothermal time |
+| v07 | Vigor and the seed-lot decision |
+| v08 | Bootstrap in contexts and planning/power |
+| v09 | Ecological case study (dormancy) |
+| v10 | Agronomic case study (lots $\times$ treatment) |
+| v11 | State of the art vs `GerminaR`/`SeedCalc`/`germinationmetrics`/`drcte` |
+
+## Learning objectives
+
+After working through this vignette, the reader should be able to:
+
+1. declare the design, unit and denominator once in `GF_data()` and
+   read the canonical interval structure it builds;
+2. run `GF_preflight()` before any model and act on what it reports;
+3. distinguish description (indices, Hill curve) from inference
+   (time-to-event with a never-germinating fraction);
+4. read a `GF_table()` the way a reviewer would: estimate, interval,
+   interval method, units, flags;
+5. produce a publication figure with `GF_plot()` and its alternative
+   text, and know that the table is the figure's textual version.
+
+## The data used in this vignette
+
+All data in the vignettes are **simulated, with the generating truth
+declared and the seed recorded**, unless stated otherwise. Here: a
+completely randomized design (CRD) with two treatments, 6 dishes of
+50 seeds each, daily inspections to day 14. The truth is a
+log-logistic time-to-event model,
+$F(t) = d\,/\,(1 + \exp\{-b[\log t - \log e]\})$, with treatment A:
+$d = 0.60$ (germinable fraction), $e = 4$ days (median of the
+germinable fraction), $b = 3$; treatment B: $d = 0.90$, $e = 7$,
+$b = 3$. Note already the trap this package exists to expose: B has
+the higher capacity but is slower, so at day 14 the two effects are
+partly confounded in the final percentage.
+
+```{r simulate}
+library(germinaFlow)
+sim_cell <- function(d, e, b, nunits, n = 50, days = 14) {
+  do.call(rbind, lapply(seq_len(nunits), function(u) {
+    uu <- runif(n)
+    tt <- ifelse(uu < d, e * (uu / (d - uu))^(1 / b), Inf)
+    data.frame(unit_id = paste0("u", u), time = seq_len(days),
+               count = tabulate(ceiling(tt[tt <= days]), nbins = days),
+               n_seeds = n)
+  }))
+}
+set.seed(99)
+df <- do.call(rbind, Map(function(nm, p) {
+  z <- sim_cell(p[1], p[2], p[3], nunits = 6)
+  z$treatment <- nm; z$unit_id <- paste(nm, z$unit_id, sep = "-"); z
+}, c("A", "B"), list(c(0.60, 4, 3), c(0.90, 7, 3))))
+head(df)
+```
+
+## Step 1: declare the design once
+
+```{r data}
+gf <- GF_data(df, design = ~ treatment)
+gf
+```
+
+`GF_data()` canonicalises the counts into **interval-censored**
+rows: a seed counted at inspection $t_i$ germinated in
+$(t_{i-1}, t_i]$, and the seeds that never germinated form a final
+right-censored row at `Inf`. That last row is data, not missingness:
+deleting it is what turns a censored assay into a biased percentage.
+
+```{r intervals}
+head(gf$intervals)
+gf$intervals[gf$intervals$t_end == Inf, ]
+```
+
+## Step 2: pre-flight, before any model
+
+```{r preflight}
+pf <- GF_preflight(gf)
+pf
+```
+
+Read the flags before the recommendation. The pre-flight reports how
+much of the denominator is right-censored, whether a final plateau
+was observed, whether $d$ is identifiable, and whether replication
+supports the intended inference. If it says the plateau is absent,
+the final percentage confounds capacity with speed and indices are
+description only (v01, v02).
+
+## Step 3: description --- classical indices with between-unit intervals
+
+```{r indices}
+idx <- GF_indices(gf, B = 499, seed = 1)
+idx$summary[idx$summary$index %in% c("grp", "mgt", "t50", "gsi"),
+            c("cell", "index", "mean", "ci_lower", "ci_upper",
+              "n_units", "method")]
+```
+
+The intervals resample **dishes within design cells**, never seeds.
+`grp` is germinability (%), `mgt` mean germination time, `t50` the
+interpolated time to 50% of the *final germinated* count (a
+descriptive quantity, not the model median $e$; v01 and v03), and
+`gsi` the Maguire speed index [@maguire1962]. Undefined indices are
+reported as `NA` with a recorded reason, never as disguised zeros.
+
+## Step 4: inference --- time-to-event with a never-germinating fraction
+
+This step needs the `drcte` engine (`Suggests`). If it is not
+installed, the chunk is skipped and the rest of the vignette still
+runs; install `drcte` to execute it.
+
+```{r tte, eval=has_drcte}
+fit <- GF_tte(gf, B = 99, seed = 1)
+fit
+```
+
+```{r tte-read, eval=has_drcte, echo=FALSE}
+est <- fit$estimands
+get <- function(cell, what) est$estimate[est$cell == cell &
+                                         est$estimand == what]
+```
+
+```{r prose-1, echo=FALSE, results='asis'}
+cat(if (has_drcte) sprintf("Reading the fit against the declared truth: $\\hat d$ is %.3f in A (truth 0.60) and %.3f in B (truth 0.90); $\\hat e$ is %.2f days in A (truth 4) and %.2f days in B (truth 7). The B cell is flagged: the model curve has not reached 90%% of its plateau by day 14, so $\\hat d$ there still confounds capacity with speed and $P(14)$, the model probability of germination by day 14, is the estimand to report. That flag is a result, not an error to suppress (v02, v03).", get("A","d"), get("B","d"), get("A","e"), get("B","e")) else "The 'drcte' engine is not installed, so the time-to-event step was skipped. The indices above remain valid description; they are not a substitute for the censored model when the plateau is absent.")
+```
+
+**Honest limitation, stated once here and wherever it matters:** the
+default interval of `GF_tte()` (and of `GF_indices()`) is the
+bootstrap **percentile** interval, which undercovers with few units.
+In the package's Phase 4 coverage simulation (CRD, known truth),
+nominal 95% percentile intervals covered $d$ in 0.828 of replicates,
+against 0.951 for the $t$-inflated interval that `GF_bootstrap()`,
+`GF_compare()`, `GF_hydrothermal()` and `GF_vigor()` already use by
+default. Migrating the `GF_tte()`/`GF_indices()` default changes
+numbers from earlier phases and is a pending maintainer decision; it
+has **not** been implemented silently. Until then, use
+`GF_bootstrap(fit, method = "t")` for reported intervals (v08).
+
+## Step 5: the consolidated table and the figure
+
+```{r table-plot, eval=has_drcte}
+GF_table(fit)[, c("cell", "estimand", "estimate", "ci_lower",
+                  "ci_upper", "ci_method", "n_units", "flag")]
+```
+
+```{r plot, fig.cap="Cumulative germination by treatment: thin lines are dishes, the thick line and band are between-unit summaries."}
+p <- GF_plot(gf)
+p
+```
+
+Every `GF_plot()` carries alternative text generated from the data
+drawn; `GF_save_plot()` writes it to a `.alt.txt` sidecar next to
+the figure file. `GF_table()` is the textual version of the plot: a
+reader who cannot see the figure must be able to recover the numbers
+from the table.
+
+```{r alt-text}
+substr(GF_plot_alt_text(p), 1, 300)
+```
+
+## Common mistakes
+
+1. **Treating seeds as replicates.** 300 seeds in 6 dishes are 6
+   experimental units, not 300. Intervals computed between seeds are
+   pseudoreplication (v04).
+2. **Reporting the final percentage as capacity.** Without a plateau,
+   final % confounds $d$ with speed; report $P(t_{end})$ or extend
+   the assay (v02).
+3. **Confusing the three T50s.** Interpolated `t50` (indices), model
+   median $e$ of the germinable fraction, and time to 50% of seeds
+   sown are different estimands (v03).
+4. **Deleting non-germinated seeds.** They are right-censored
+   observations; the `Inf` row carries them.
+5. **Expecting grouping letters today.** Letters await a public
+   estimands-plus-covariance entry point (`SK_estimands()`) in
+   `ScottKnottX`; `GF_compare(letters = TRUE)` returns the
+   estimands, contrasts and intervals and says exactly what is
+   missing (v05). `germinaFlow` does not reimplement Scott-Knott.
+6. **Quoting percentile intervals from `GF_tte()`/`GF_indices()` as
+   nominal 95%.** They undercover with few units (0.828 measured for
+   $d$); prefer the $t$-inflated interval via `GF_bootstrap()`.
+
+## Reporting checklist
+
+- [ ] Design, experimental unit, units per cell, seeds per unit,
+  denominator (sown/viable), inspection times, assay duration.
+- [ ] Count type declared (partial/cumulative) and removals rule.
+- [ ] Pre-flight outcome: censoring fraction, plateau, identifiability
+  flags, recommendation followed or overridden with a reason.
+- [ ] Estimands named exactly ($d$, $e$, $b$, $P(t)$, index names and
+  their basis), never a bare "T50" or "germination %".
+- [ ] Interval method, bootstrap context, $B$, `B.used`, `B.failed`,
+  seed; percentile defaults flagged where used.
+- [ ] Engine and versions (`drcte`/`drcSeedGerm` when used),
+  `sessionInfo()`.
+- [ ] Figure with alternative text or `.alt.txt` sidecar, and the
+  matching `GF_table()`.
+
+## References

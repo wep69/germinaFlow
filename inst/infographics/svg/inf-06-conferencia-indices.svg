@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1700" viewBox="0 0 1200 1700">
+<rect width="1200" height="1700" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1200" height="14" rx="0" fill="#009E73" stroke="none" stroke-width="1"/>
+<text x="48" y="58" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="bold" text-anchor="start">INFOGRAFICO 06 / 24</text>
+<text x="1152" y="58" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#009E73" font-weight="bold" text-anchor="end">Indices classicos</text>
+<text x="48" y="118" font-family="DejaVu Sans, sans-serif" font-size="37" fill="#1A1A1A" font-weight="bold" text-anchor="start">Conferencia numerica dos indices</text>
+<text x="48" y="166" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#555555" font-weight="normal" text-anchor="start" font-style="italic">SeedCalc 39/39 e GerminaR 27/27 dentro de 1e-8</text>
+<line x1="48" y1="211" x2="1152" y2="211" stroke="#CCCCCC" stroke-width="2"/>
+<rect x="48" y="231" width="10" height="24" rx="0" fill="#009E73" stroke="none" stroke-width="1"/>
+<text x="68" y="251" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#009E73" font-weight="bold" text-anchor="start">MESMAS CONTAGENS, TODOS OS PACOTES</text>
+<text x="48" y="317" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#1A1A1A" font-weight="normal" text-anchor="start">SeedCalc 2.0.0: 39 de 39</text>
+<rect x="478" y="295" width="564" height="34" rx="4" fill="#EEEEEE" stroke="none" stroke-width="1"/>
+<rect x="478" y="295" width="564" height="34" rx="4" fill="#009E73" stroke="none" stroke-width="1"/>
+<text x="1054" y="317" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#1A1A1A" font-weight="bold" text-anchor="start">1,000</text>
+<text x="48" y="371" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#1A1A1A" font-weight="normal" text-anchor="start">GerminaR 2.1.8: 27 de 27</text>
+<rect x="478" y="349" width="564" height="34" rx="4" fill="#EEEEEE" stroke="none" stroke-width="1"/>
+<rect x="478" y="349" width="564" height="34" rx="4" fill="#009E73" stroke="none" stroke-width="1"/>
+<text x="1054" y="371" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#1A1A1A" font-weight="bold" text-anchor="start">1,000</text>
+<text x="48" y="425" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#1A1A1A" font-weight="normal" text-anchor="start">germinationmetrics: 30 de 42</text>
+<rect x="478" y="403" width="564" height="34" rx="4" fill="#EEEEEE" stroke="none" stroke-width="1"/>
+<rect x="478" y="403" width="403" height="34" rx="4" fill="#E69F00" stroke="none" stroke-width="1"/>
+<text x="1054" y="425" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#1A1A1A" font-weight="bold" text-anchor="start">0,714</text>
+<rect x="48" y="459" width="10" height="24" rx="0" fill="#009E73" stroke="none" stroke-width="1"/>
+<text x="68" y="479" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#009E73" font-weight="bold" text-anchor="start">AS 12 DIVERGENCIAS SAO DE DEFINICAO</text>
+<circle cx="54" cy="517" r="5" fill="#009E73"/>
+<text x="76" y="523" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">Base do T50 (Farooq e a nossa; Coolbear difere) e ancora (0,0) na interpolacao.</text>
+<circle cx="54" cy="554" r="5" fill="#009E73"/>
+<text x="76" y="560" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">Variancia do tempo com G-1; Timson na forma Khan &amp; Ungar; CV do tempo em proporcao vs %</text>
+<text x="76" y="591" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">(fator 100 exato).</text>
+<circle cx="54" cy="622" r="5" fill="#009E73"/>
+<text x="76" y="628" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">Casamento por definicao, nao por nome: ger_CVG do GerminaR e o CV do tempo; ger_GSP e o</text>
+<text x="76" y="659" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">CVG de Kotowski.</text>
+<circle cx="54" cy="690" r="5" fill="#009E73"/>
+<text x="76" y="696" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">Nenhuma divergencia foi escondida nem corrigida para forcar igualdade.</text>
+<rect x="48" y="729" width="10" height="24" rx="0" fill="#009E73" stroke="none" stroke-width="1"/>
+<text x="68" y="749" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#009E73" font-weight="bold" text-anchor="start">O QUE ISSO GARANTE</text>
+<circle cx="54" cy="787" r="5" fill="#009E73"/>
+<text x="76" y="793" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">Formula certa nao basta: implementacao conferida contra tres pacotes, com tolerancia</text>
+<text x="76" y="824" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">declarada antes.</text>
+<circle cx="54" cy="855" r="5" fill="#009E73"/>
+<text x="76" y="861" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">Divergencia de definicao documentada vira escolha consciente do usuario, nao surpresa</text>
+<text x="76" y="892" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">no manuscrito.</text>
+<circle cx="54" cy="923" r="5" fill="#009E73"/>
+<text x="76" y="929" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">Ao citar um indice, cite a definicao (base do T50, forma do Timson), nao so a sigla.</text>
+<rect x="48" y="962" width="10" height="24" rx="0" fill="#009E73" stroke="none" stroke-width="1"/>
+<text x="68" y="982" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#009E73" font-weight="bold" text-anchor="start">FUNCOES RELACIONADAS</text>
+<rect x="48" y="1022" width="152" height="40" rx="8" fill="#FFFFFF" stroke="#009E73" stroke-width="1.8"/>
+<text x="124" y="1049" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#009E73" font-weight="bold" text-anchor="middle">GF_indices()</text>
+<text x="48" y="1080" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="start">Ver tambem: infografico(s) 5, 23.</text>
+<rect x="48" y="1116" width="1104" height="94" rx="10" fill="#F7F7F7" stroke="#009E73" stroke-width="2"/>
+<rect x="48" y="1116" width="10" height="94" rx="4" fill="#009E73" stroke="none" stroke-width="1"/>
+<text x="80" y="1154" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="bold" text-anchor="start">Conferir contra o ecossistema, com tolerancia declarada antes, e o que separa indice</text>
+<text x="80" y="1183" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="bold" text-anchor="start">certo de indice plausivel.</text>
+<line x1="48" y1="1482" x2="1152" y2="1482" stroke="#CCCCCC" stroke-width="2"/>
+<rect x="48" y="1498" width="210" height="36" rx="8" fill="#009E73" stroke="none" stroke-width="1"/>
+<text x="153" y="1523" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#FFFFFF" font-weight="bold" text-anchor="middle">QUANTITATIVO</text>
+<text x="278" y="1523" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="start">Numeros congelados dos relatorios das Fases 2-6; fonte abaixo e no catalogo.</text>
+<text x="48" y="1564" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#555555" font-weight="normal" text-anchor="start">Fonte: FASE2-relatorio.md secao 2: SeedCalc 2.0.0 39/39 (dif. rel. max. 2,4e-16); GerminaR 2.1.8 27/27 (max. 1,389e-16);</text>
+<text x="48" y="1584" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#555555" font-weight="normal" text-anchor="start">germinationmetrics 0.1.10 30/42, divergencias de definicao documentadas; tolerancia relativa 1e-8 declarada antes.</text>
+<text x="48" y="1676" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#555555" font-weight="normal" text-anchor="start">germinaFlow 0.5.0 - GF_indices()</text>
+<text x="1152" y="1676" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#555555" font-weight="normal" text-anchor="end">2026-12-14</text>
+</svg>

@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1700" viewBox="0 0 1200 1700">
+<rect width="1200" height="1700" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1200" height="14" rx="0" fill="#E69F00" stroke="none" stroke-width="1"/>
+<text x="48" y="58" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="bold" text-anchor="start">INFOGRAFICO 17 / 24</text>
+<text x="1152" y="58" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#A66E00" font-weight="bold" text-anchor="end">Hidrotermotempo, vigor e poder</text>
+<text x="48" y="118" font-family="DejaVu Sans, sans-serif" font-size="37" fill="#1A1A1A" font-weight="bold" text-anchor="start">Recuperacao hidrotermal e o par Tb x Theta</text>
+<text x="48" y="166" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#555555" font-weight="normal" text-anchor="start" font-style="italic">Realizacoes unicas: o que cobriu, o que nao cobriu</text>
+<line x1="48" y1="211" x2="1152" y2="211" stroke="#CCCCCC" stroke-width="2"/>
+<rect x="48" y="231" width="10" height="24" rx="0" fill="#A66E00" stroke="none" stroke-width="1"/>
+<text x="68" y="251" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#A66E00" font-weight="bold" text-anchor="start">VERDADE CONHECIDA, IC BOOTSTRAP POR UNIDADE</text>
+<text x="48" y="303" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#1A1A1A" font-weight="normal" text-anchor="start">termico: Tb estimado</text>
+<line x1="694" y1="295" x2="818" y2="295" stroke="#D55E00" stroke-width="3.5"/>
+<line x1="694" y1="286" x2="694" y2="304" stroke="#D55E00" stroke-width="3"/>
+<line x1="818" y1="286" x2="818" y2="304" stroke="#D55E00" stroke-width="3"/>
+<circle cx="756" cy="295" r="8" fill="#D55E00" stroke="none" stroke-width="1"/>
+<text x="48" y="355" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#1A1A1A" font-weight="normal" text-anchor="start">HTTEM: Tb estimado</text>
+<line x1="722" y1="347" x2="1026" y2="347" stroke="#D55E00" stroke-width="3.5"/>
+<line x1="722" y1="338" x2="722" y2="356" stroke="#D55E00" stroke-width="3"/>
+<line x1="1026" y1="338" x2="1026" y2="356" stroke="#D55E00" stroke-width="3"/>
+<circle cx="874" cy="347" r="8" fill="#D55E00" stroke="none" stroke-width="1"/>
+<text x="48" y="407" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#1A1A1A" font-weight="normal" text-anchor="start">HTTnorm.M: Tb estimado</text>
+<line x1="474" y1="399" x2="894" y2="399" stroke="#009E73" stroke-width="3.5"/>
+<line x1="474" y1="390" x2="474" y2="408" stroke="#009E73" stroke-width="3"/>
+<line x1="894" y1="390" x2="894" y2="408" stroke="#009E73" stroke-width="3"/>
+<circle cx="684" cy="399" r="8" fill="#009E73" stroke="none" stroke-width="1"/>
+<line x1="694" y1="273" x2="694" y2="421" stroke="#D55E00" stroke-width="2.5" stroke-dasharray="6 4"/>
+<text x="694" y="453" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#D55E00" font-weight="bold" text-anchor="middle">referencia = 5</text>
+<text x="750" y="481" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#555555" font-weight="normal" text-anchor="middle">Tb estimado, IC bootstrap (verdade = 5)</text>
+<circle cx="54" cy="505" r="5" fill="#A66E00"/>
+<text x="76" y="511" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">Tb e Theta sao correlacionados: errar um compensa o outro — nao cobriram juntos em 2 de</text>
+<text x="76" y="542" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">4 recuperacoes.</text>
+<circle cx="54" cy="573" r="5" fill="#A66E00"/>
+<text x="76" y="579" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">Hidrotempo e HTTnorm.M cobriram todos os parametros nestas realizacoes (B = 99;</text>
+<text x="76" y="610" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">HTTnorm.M B = 19).</text>
+<circle cx="54" cy="641" r="5" fill="#A66E00"/>
+<text x="76" y="647" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">HTTnorm.BS e fracamente identificado no subconjunto de hordeum: relatado, nao</text>
+<text x="76" y="678" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">mascarado; preferir HTTnorm.M.</text>
+<circle cx="54" cy="709" r="5" fill="#A66E00"/>
+<text x="76" y="715" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">Sem estudo de cobertura confirmatorio nesta fase — e realizacao unica, nao garantia de</text>
+<text x="76" y="746" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">95%.</text>
+<rect x="48" y="779" width="10" height="24" rx="0" fill="#A66E00" stroke="none" stroke-width="1"/>
+<text x="68" y="799" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#A66E00" font-weight="bold" text-anchor="start">LEITURA HONESTA</text>
+<circle cx="54" cy="837" r="5" fill="#A66E00"/>
+<text x="76" y="843" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">IC que nao cobre em realizacao unica nao condena o metodo — mas o par Tb x Theta pede</text>
+<text x="76" y="874" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">cautela e mais replicacao.</text>
+<circle cx="54" cy="905" r="5" fill="#A66E00"/>
+<text x="76" y="911" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">Custo importa: bootstrap de modelos normais hidrotermais e caro; B pequeno declarado e</text>
+<text x="76" y="942" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">melhor que B escondido.</text>
+<circle cx="54" cy="973" r="5" fill="#A66E00"/>
+<text x="76" y="979" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">Sem cobertura confirmatoria, nao venda 95% como garantia para Tb/Theta.</text>
+<rect x="48" y="1012" width="10" height="24" rx="0" fill="#A66E00" stroke="none" stroke-width="1"/>
+<text x="68" y="1032" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#A66E00" font-weight="bold" text-anchor="start">FUNCOES RELACIONADAS</text>
+<rect x="48" y="1072" width="203" height="40" rx="8" fill="#FFFFFF" stroke="#A66E00" stroke-width="1.8"/>
+<text x="150" y="1099" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#A66E00" font-weight="bold" text-anchor="middle">GF_hydrothermal()</text>
+<text x="48" y="1130" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="start">Ver tambem: infografico(s) 16, 15.</text>
+<line x1="48" y1="1482" x2="1152" y2="1482" stroke="#CCCCCC" stroke-width="2"/>
+<rect x="48" y="1498" width="210" height="36" rx="8" fill="#009E73" stroke="none" stroke-width="1"/>
+<text x="153" y="1523" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#FFFFFF" font-weight="bold" text-anchor="middle">QUANTITATIVO</text>
+<text x="278" y="1523" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="start">Numeros congelados dos relatorios das Fases 2-6; fonte abaixo e no catalogo.</text>
+<text x="48" y="1564" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#555555" font-weight="normal" text-anchor="start">Fonte: FASE5-relatorio.md secao 2: hidrotempo cobriu todos os parametros; termico Tb 5-&gt;5,400 [5,005;5,795] e ThetaT</text>
+<text x="48" y="1584" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#555555" font-weight="normal" text-anchor="start">60-&gt;56,91 nao cobriram; HTTEM Tb 5-&gt;6,154 e ThetaHT 25-&gt;22,58 nao cobriram; HTTnorm.M cobriu todos.</text>
+<text x="48" y="1676" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#555555" font-weight="normal" text-anchor="start">germinaFlow 0.5.0 - GF_hydrothermal()</text>
+<text x="1152" y="1676" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#555555" font-weight="normal" text-anchor="end">2026-12-14</text>
+</svg>

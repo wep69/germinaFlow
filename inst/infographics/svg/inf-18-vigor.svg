@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1700" viewBox="0 0 1200 1700">
+<rect width="1200" height="1700" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1200" height="14" rx="0" fill="#E69F00" stroke="none" stroke-width="1"/>
+<text x="48" y="58" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="bold" text-anchor="start">INFOGRAFICO 18 / 24</text>
+<text x="1152" y="58" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#A66E00" font-weight="bold" text-anchor="end">Hidrotermotempo, vigor e poder</text>
+<text x="48" y="118" font-family="DejaVu Sans, sans-serif" font-size="37" fill="#1A1A1A" font-weight="bold" text-anchor="start">Vigor de plantulas ligado a germinacao</text>
+<text x="48" y="166" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#555555" font-weight="normal" text-anchor="start" font-style="italic">Sako/Castan por unidade, conferido contra o SeedCalc</text>
+<line x1="48" y1="211" x2="1152" y2="211" stroke="#CCCCCC" stroke-width="2"/>
+<rect x="48" y="231" width="10" height="24" rx="0" fill="#A66E00" stroke="none" stroke-width="1"/>
+<text x="68" y="251" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#A66E00" font-weight="bold" text-anchor="start">COMPRIMENTO VIRA INDICE — POR UNIDADE</text>
+<rect x="48" y="295" width="1104" height="340" rx="10" fill="#F7F7F7" stroke="#CCCCCC" stroke-width="1"/>
+<line x1="108" y1="485" x2="588" y2="485" stroke="#555555" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="108" y="473" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#555555" font-weight="normal" text-anchor="start">superficie</text>
+<polyline points="348,485 342,395 318,345" fill="none" stroke="#009E73" stroke-width="5"/>
+<polyline points="348,485 358,385 392,357" fill="none" stroke="#009E73" stroke-width="5"/>
+<circle cx="348" cy="479" r="10" fill="#E69F00" stroke="none" stroke-width="1"/>
+<polyline points="348,485 330,538 302,581" fill="none" stroke="#E69F00" stroke-width="4"/>
+<polyline points="348,485 342,552 334,607" fill="none" stroke="#E69F00" stroke-width="4"/>
+<polyline points="348,485 357,546 370,595" fill="none" stroke="#E69F00" stroke-width="4"/>
+<polyline points="348,485 369,531 400,569" fill="none" stroke="#E69F00" stroke-width="4"/>
+<text x="63" y="375" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#009E73" font-weight="bold" text-anchor="start">parte aerea (shoot)</text>
+<text x="468" y="581" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#D55E00" font-weight="bold" text-anchor="start">raiz (root)</text>
+<text x="668" y="361" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#0072B2" font-weight="bold" text-anchor="start">growth = 100 x (0,9 raiz + 0,1 parte</text>
+<text x="668" y="387" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#0072B2" font-weight="bold" text-anchor="start">aerea)</text>
+<text x="668" y="423" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#0072B2" font-weight="bold" text-anchor="start">vigor = 0,7 growth + 0,3 uniformidade</text>
+<text x="668" y="491" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#555555" font-weight="normal" text-anchor="start">Indices de Sako/Castan como no SeedCalc,</text>
+<text x="668" y="517" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#555555" font-weight="normal" text-anchor="start">agregados por unidade experimental:</text>
+<text x="668" y="543" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#555555" font-weight="normal" text-anchor="start">plântulas sao individuos medidos, nunca</text>
+<text x="668" y="569" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#555555" font-weight="normal" text-anchor="start">replicas.</text>
+<circle cx="54" cy="659" r="5" fill="#A66E00"/>
+<text x="76" y="665" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">Diferenca maxima contra o SeedCalc = 0 em growth, uniformidades e vigor (8 unidades,</text>
+<text x="76" y="696" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">com plantulas mortas).</text>
+<circle cx="54" cy="727" r="5" fill="#A66E00"/>
+<text x="76" y="733" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">Tabela conjunta por celula/lote: capacidade (d), velocidade (e/T50), uniformidade (b) e</text>
+<text x="76" y="764" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">vigor lado a lado.</text>
+<circle cx="54" cy="795" r="5" fill="#A66E00"/>
+<text x="76" y="801" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">Correlacao pooled (0,939) e inflada pelo tratamento; cell-centred (0,544) e a leitura</text>
+<text x="76" y="832" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">defensavel.</text>
+<circle cx="54" cy="863" r="5" fill="#A66E00"/>
+<text x="76" y="869" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">Indefinido e NA com motivo (sem plantulas, 1 plantula para SD/CV) — nunca zero</text>
+<text x="76" y="900" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">disfarcado.</text>
+<rect x="48" y="933" width="10" height="24" rx="0" fill="#A66E00" stroke="none" stroke-width="1"/>
+<text x="68" y="953" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#A66E00" font-weight="bold" text-anchor="start">VIGOR NA DECISAO</text>
+<circle cx="54" cy="991" r="5" fill="#A66E00"/>
+<text x="76" y="997" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">Lote com germinacao alta e vigor baixo pode falhar no estabelecimento: a tabela</text>
+<text x="76" y="1028" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">conjunta mostra os dois.</text>
+<circle cx="54" cy="1059" r="5" fill="#A66E00"/>
+<text x="76" y="1065" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">Uniformidade penaliza plantulas mortas e dispersao: stand desuniforme custa colheita.</text>
+<circle cx="54" cy="1096" r="5" fill="#A66E00"/>
+<text x="76" y="1102" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">Compare vigor com GF_compare() na mesma familia/escala declarada dos demais estimandos.</text>
+<rect x="48" y="1135" width="10" height="24" rx="0" fill="#A66E00" stroke="none" stroke-width="1"/>
+<text x="68" y="1155" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#A66E00" font-weight="bold" text-anchor="start">FUNCOES RELACIONADAS</text>
+<rect x="48" y="1195" width="132" height="40" rx="8" fill="#FFFFFF" stroke="#A66E00" stroke-width="1.8"/>
+<text x="114" y="1222" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#A66E00" font-weight="bold" text-anchor="middle">GF_vigor()</text>
+<rect x="194" y="1195" width="152" height="40" rx="8" fill="#FFFFFF" stroke="#A66E00" stroke-width="1.8"/>
+<text x="270" y="1222" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#A66E00" font-weight="bold" text-anchor="middle">GF_compare()</text>
+<rect x="360" y="1195" width="172" height="40" rx="8" fill="#FFFFFF" stroke="#A66E00" stroke-width="1.8"/>
+<text x="446" y="1222" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#A66E00" font-weight="bold" text-anchor="middle">GF_bootstrap()</text>
+<text x="48" y="1253" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="start">Ver tambem: infografico(s) 5, 12.</text>
+<line x1="48" y1="1482" x2="1152" y2="1482" stroke="#CCCCCC" stroke-width="2"/>
+<rect x="48" y="1498" width="210" height="36" rx="8" fill="#009E73" stroke="none" stroke-width="1"/>
+<text x="153" y="1523" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#FFFFFF" font-weight="bold" text-anchor="middle">QUANTITATIVO</text>
+<text x="278" y="1523" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="start">Numeros congelados dos relatorios das Fases 2-6; fonte abaixo e no catalogo.</text>
+<text x="48" y="1564" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#555555" font-weight="normal" text-anchor="start">Fonte: FASE5-relatorio.md secao 3: cross-check GF_vigor() vs SeedCalc PlantCalc() em 8 unidades, diferenca absoluta maxima 0;</text>
+<text x="48" y="1584" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#555555" font-weight="normal" text-anchor="start">correlacao vigor x germinabilidade entre unidades (n = 16): pooled r = 0,939, cell-centred 0,544.</text>
+<text x="48" y="1676" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#555555" font-weight="normal" text-anchor="start">germinaFlow 0.5.0 - GF_vigor(); GF_compare(); GF_bootstrap()</text>
+<text x="1152" y="1676" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#555555" font-weight="normal" text-anchor="end">2026-12-14</text>
+</svg>

@@ -1,0 +1,99 @@
+Package: germinaFlow
+Type: Package
+Version: 0.6.0
+Date: 2026-12-14
+Title: Germination Assays with Declared Experimental Design
+Description: Design-aware analysis of seed germination, emergence and
+    vigor assays. The experimental design (completely randomized,
+    randomized complete block, or factorial), the experimental unit
+    (dish, tray, roll or plot) and the germination denominator (seeds
+    sown or viable seeds) are declared once in 'GF_data()' and carried
+    through every analysis, so that uncertainty is quantified between
+    experimental units and never between seeds within a unit. This
+    version provides the canonical interval-censored data structure
+    (partial counts per inspection interval, with the final
+    right-censored row at 'Inf' for seeds that did not germinate), a
+    pre-flight diagnostic of censoring, plateau, identifiability and
+    replication ('GF_preflight()'), and the classical germination
+    indices (germinability, Maguire speed index, Timson index, mean
+    germination time and rate, variance and coefficient of variation
+    of germination time, Kotowski velocity coefficient, interpolated
+    T10/T50/T90, uniformity, synchrony and uncertainty) per
+    experimental unit with between-unit confidence intervals by
+    bootstrap resampling of units within design cells
+    ('GF_indices()'). Undefined indices are reported as 'NA' with a
+    recorded reason, never as disguised zeros. 'GF_tte()' fits an
+    interval-censored time-to-event model with a never-germinating
+    fraction (germinable fraction, model median and uniformity per
+    design cell, with between-unit bootstrap intervals), orchestrating
+    the validated 'drcte' engine as an optional 'Suggests' with
+    graceful degradation; 'GF_curve()' provides the descriptive
+    four-parameter Hill curve with an explicit censoring caveat, and
+    'GF_tte_diag()' an independent Turnbull and no-cure AFT diagnostic
+    via 'survival'. 'GF_hydrothermal()' fits hydrotime, thermal-time
+    and hydrothermal-time models (Bradford 2002; Onofri et al. 2018)
+    orchestrating 'drcSeedGerm' through 'drcte::drmte()' with partial
+    interval counts, data-derived starting values, declared
+    physiological bounds and unit/block bootstrap intervals for the
+    physiological parameters. 'GF_vigor()' aggregates seedling
+    shoot/root lengths to the experimental unit (Sako/Castan growth,
+    uniformity and vigor indices with between-unit uncertainty) and
+    joins capacity, speed, uniformity and vigor per design cell with
+    trait correlations estimated between units. 'GF_power()' plans
+    units per cell, seeds per unit and assay duration by simulation
+    with known truth, a declared decision rule, Monte Carlo
+    intervals and recorded fit failures. 'GF_table()' gives the
+    consolidated interpretation table per cell/estimand (estimates,
+    intervals, interval method, units and flags) as the accessible
+    textual version of every figure, and 'GF_plot()' returns editable
+    'ggplot2' figures (cumulative and partial curves with between-unit
+    bands, model curves with bootstrap bands, estimand and contrast
+    forests with the correct reference line, hydrothermal response,
+    vigor and power curves) in the Okabe-Ito colourblind-safe palette
+    with alt text generated from the data drawn ('GF_plot_alt_text()',
+    'GF_save_plot()' with '.alt.txt' sidecar). Grouping letters await a
+    public estimands-plus-covariance entry point in 'ScottKnottX'.
+    'GF_report_bundle()' writes a self-contained HTML report
+    (design, tables, figures with alt text, intervals, pre-flight,
+    session info; no raw data by default). Twelve detailed
+    vignettes, infographics with an atlas, cheatsheets, a cookbook
+    with executed evidence and a verified reference companion are
+    included. 'germinaFlow' is not
+    'GerminaR' (Lozano-Isla et al. 2019) and not
+    'germinationmetrics'; it complements those index calculators with
+    declared design and between-unit uncertainty. Methods follow
+    Ranal & Santana (2006) <doi:10.1590/S0100-84042006000100002>,
+    Maguire (1962) <doi:10.2135/cropsci1962.0011183X000200020033x> and
+    Onofri, Mesgaran & Ritz (2022) <doi:10.1017/wsc.2022.8> and
+    Onofri et al. (2018) <doi:10.1016/j.eja.2018.08.011>.
+Authors@R: c(
+    person("Walter Esfrain", "Pereira", role = c("aut", "cre", "cph"),
+           email = "walterufpb@yahoo.com.br",
+           comment = c(ORCID = "0000-0003-1085-0191")),
+    person("Magali Haidee", "Pereira Martinez", role = "aut",
+           comment = c(ORCID = "0009-0009-5419-959X"))
+    )
+License: GPL (>= 2)
+Depends: R (>= 4.1.0)
+Imports:
+    ggplot2,
+    graphics,
+    grDevices,
+    methods,
+    stats,
+    survival,
+    tools,
+    utils
+Suggests:
+    drcte,
+    drcSeedGerm,
+    knitr,
+    rmarkdown,
+    ScottKnottX,
+    testthat (>= 3.0.0)
+URL: https://github.com/wep69/germinaFlow
+BugReports: https://github.com/wep69/germinaFlow/issues
+Encoding: UTF-8
+VignetteBuilder: knitr
+Config/testthat/edition: 3
+Config/roxygen2/version: 8.1.2

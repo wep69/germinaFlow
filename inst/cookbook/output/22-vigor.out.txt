@@ -1,0 +1,10 @@
+    lot cell        index     mean       sd n_units n_defined ci_lower ci_upper
+8  lotA lotA growth_index 684.5669 33.49533       5         5 647.2378 721.8959
+11 lotA lotA  vigor_index 735.3971 17.09588       5         5 716.0381 754.7562
+19 lotB lotB growth_index 503.3895 13.20695       5         5 488.5158 518.2631
+22 lotB lotB  vigor_index 607.6695 10.46359       5         5 595.7655 619.5735
+   conf.level ci_method context   B B.used B.failed seed
+8        0.95         t  blocks 199    199        0    2
+11       0.95         t  blocks 199    199        0    2
+19       0.95         t  blocks 199    199        0    2
+22       0.95         t  blocks 199    199        0    2

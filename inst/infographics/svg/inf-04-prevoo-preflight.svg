@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1700" viewBox="0 0 1200 1700">
+<rect width="1200" height="1700" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1200" height="14" rx="0" fill="#0072B2" stroke="none" stroke-width="1"/>
+<text x="48" y="58" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="bold" text-anchor="start">INFOGRAFICO 04 / 24</text>
+<text x="1152" y="58" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#0072B2" font-weight="bold" text-anchor="end">Dados e delineamento</text>
+<text x="48" y="118" font-family="DejaVu Sans, sans-serif" font-size="37" fill="#1A1A1A" font-weight="bold" text-anchor="start">Pre-voo: GF_preflight() antes de analisar</text>
+<text x="48" y="166" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#555555" font-weight="normal" text-anchor="start" font-style="italic">Censura, plato, identificabilidade e replicacao em uma olhada</text>
+<line x1="48" y1="211" x2="1152" y2="211" stroke="#CCCCCC" stroke-width="2"/>
+<rect x="48" y="231" width="10" height="24" rx="0" fill="#0072B2" stroke="none" stroke-width="1"/>
+<text x="68" y="251" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#0072B2" font-weight="bold" text-anchor="start">O QUE ELE CHECA</text>
+<circle cx="54" cy="289" r="5" fill="#0072B2"/>
+<text x="76" y="295" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">Fracoes germinada e censurada por celula; duracao do ensaio contra a censura.</text>
+<circle cx="54" cy="326" r="5" fill="#0072B2"/>
+<text x="76" y="332" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">Plato final operacional e casos extremos: 0% ou 100% ja na primeira inspecao.</text>
+<circle cx="54" cy="363" r="5" fill="#0072B2"/>
+<text x="76" y="369" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">Unidades por celula, com flags para bootstrap e para erro-padrao sandwich.</text>
+<circle cx="54" cy="400" r="5" fill="#0072B2"/>
+<text x="76" y="406" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">Intervalos de inspecao irregulares e celulas sem nenhuma germinacao.</text>
+<rect x="48" y="459" width="345" height="142" rx="10" fill="#F7F7F7" stroke="#CCCCCC" stroke-width="1"/>
+<rect x="48" y="459" width="345" height="8" rx="3" fill="#0072B2" stroke="none" stroke-width="1"/>
+<text x="62" y="497" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#1A1A1A" font-weight="bold" text-anchor="start">1. Dados</text>
+<text x="62" y="527" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="start">GF_data() declara desenho,</text>
+<text x="62" y="550" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="start">unidade e denominador</text>
+<line x1="397" y1="530" x2="423" y2="530" stroke="#555555" stroke-width="2.5"/>
+<line x1="423" y1="530" x2="413" y2="536" stroke="#555555" stroke-width="2.5"/>
+<line x1="423" y1="530" x2="413" y2="524" stroke="#555555" stroke-width="2.5"/>
+<rect x="427" y="459" width="345" height="142" rx="10" fill="#F7F7F7" stroke="#CCCCCC" stroke-width="1"/>
+<rect x="427" y="459" width="345" height="8" rx="3" fill="#E69F00" stroke="none" stroke-width="1"/>
+<text x="441" y="497" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#1A1A1A" font-weight="bold" text-anchor="start">2. Pre-voo</text>
+<text x="441" y="527" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="start">GF_preflight() sinaliza</text>
+<text x="441" y="550" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="start">censura, plato e replicacao</text>
+<line x1="777" y1="530" x2="803" y2="530" stroke="#555555" stroke-width="2.5"/>
+<line x1="803" y1="530" x2="792" y2="536" stroke="#555555" stroke-width="2.5"/>
+<line x1="803" y1="530" x2="792" y2="524" stroke="#555555" stroke-width="2.5"/>
+<rect x="807" y="459" width="345" height="142" rx="10" fill="#F7F7F7" stroke="#CCCCCC" stroke-width="1"/>
+<rect x="807" y="459" width="345" height="8" rx="3" fill="#009E73" stroke="none" stroke-width="1"/>
+<text x="821" y="497" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#1A1A1A" font-weight="bold" text-anchor="start">3. Rota</text>
+<text x="821" y="527" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="start">recomendacao registrada:</text>
+<text x="821" y="550" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="start">indices, tempo-ate-evento ou</text>
+<text x="821" y="573" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="start">hidrotermal</text>
+<rect x="48" y="611" width="10" height="24" rx="0" fill="#0072B2" stroke="none" stroke-width="1"/>
+<text x="68" y="631" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#0072B2" font-weight="bold" text-anchor="start">POR QUE IMPORTA</text>
+<text x="48" y="675" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">A recomendacao de rota fica registrada no objeto, com o motivo. Ensaio curto sem plato</text>
+<text x="48" y="706" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">pede tempo-ate-evento com P(t_fim); ensaio com plato e replicacao pede indices ou modelo</text>
+<text x="48" y="737" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">completo. Nenhuma flag e silenciosa.</text>
+<rect x="48" y="766" width="10" height="24" rx="0" fill="#0072B2" stroke="none" stroke-width="1"/>
+<text x="68" y="786" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#0072B2" font-weight="bold" text-anchor="start">SINAIS DE ALERTA</text>
+<circle cx="54" cy="824" r="5" fill="#0072B2"/>
+<text x="76" y="830" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">Censura alta + sem plato: d nao identificado; reporte P(t_fim) e considere ensaio mais</text>
+<text x="76" y="861" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">longo.</text>
+<circle cx="54" cy="892" r="5" fill="#0072B2"/>
+<text x="76" y="898" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">Poucas unidades por celula: IC bootstrap fragil — o pre-voo sinaliza antes da analise,</text>
+<text x="76" y="929" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">nao depois.</text>
+<circle cx="54" cy="960" r="5" fill="#0072B2"/>
+<text x="76" y="966" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">100% na primeira inspecao: velocidade nao e estimavel nessa grade; inspecoes mais cedo</text>
+<text x="76" y="997" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">no proximo ensaio.</text>
+<rect x="48" y="1030" width="10" height="24" rx="0" fill="#0072B2" stroke="none" stroke-width="1"/>
+<text x="68" y="1050" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#0072B2" font-weight="bold" text-anchor="start">FUNCOES RELACIONADAS</text>
+<rect x="48" y="1090" width="172" height="40" rx="8" fill="#FFFFFF" stroke="#0072B2" stroke-width="1.8"/>
+<text x="134" y="1117" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#0072B2" font-weight="bold" text-anchor="middle">GF_preflight()</text>
+<rect x="234" y="1090" width="121" height="40" rx="8" fill="#FFFFFF" stroke="#0072B2" stroke-width="1.8"/>
+<text x="294" y="1117" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#0072B2" font-weight="bold" text-anchor="middle">GF_data()</text>
+<text x="48" y="1148" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="start">Ver tambem: infografico(s) 1, 10.</text>
+<rect x="48" y="1184" width="1104" height="94" rx="10" fill="#F7F7F7" stroke="#0072B2" stroke-width="2"/>
+<rect x="48" y="1184" width="10" height="94" rx="4" fill="#0072B2" stroke="none" stroke-width="1"/>
+<text x="80" y="1222" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="bold" text-anchor="start">Diagnosticar antes de modelar: o pre-voo custa segundos e evita estimar um plato que</text>
+<text x="80" y="1251" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="bold" text-anchor="start">o ensaio nao viu.</text>
+<line x1="48" y1="1536" x2="1152" y2="1536" stroke="#CCCCCC" stroke-width="2"/>
+<rect x="48" y="1552" width="210" height="36" rx="8" fill="#555555" stroke="none" stroke-width="1"/>
+<text x="153" y="1577" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#FFFFFF" font-weight="bold" text-anchor="middle">ESQUEMATICO</text>
+<text x="278" y="1577" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="start">Diagrama conceitual: sem valores numericos de ensaio.</text>
+<text x="48" y="1676" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#555555" font-weight="normal" text-anchor="start">germinaFlow 0.5.0 - GF_preflight(); GF_data()</text>
+<text x="1152" y="1676" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#555555" font-weight="normal" text-anchor="end">2026-12-14</text>
+</svg>

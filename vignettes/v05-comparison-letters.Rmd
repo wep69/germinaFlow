@@ -1,0 +1,176 @@
+---
+title: "Treatment Comparison and Grouping Letters"
+output: rmarkdown::html_vignette
+bibliography: references.bib
+link-citations: true
+vignette: >
+  %\VignetteIndexEntry{Treatment Comparison and Grouping Letters}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>",
+                      fig.width = 7, fig.height = 5)
+has_drcte <- requireNamespace("drcte", quietly = TRUE)
+```
+
+## Compare estimands, on declared scales, with a declared family
+
+A treatment comparison in germination is not one number. Capacity
+$d$ lives on a logit scale (odds ratio), speed $e$ and uniformity
+$b$ on log scales (ratios), $P(t)$ on a logit scale, and each
+contrast also has a natural-scale difference. `GF_compare()`
+reports both, from **one** bootstrap distribution (the stored
+`GF_tte()` bootstrap, or a supplied `GF_bootstrap()`), with
+multiplicity adjustment over a declared family [@onofri2022]. What it does not
+yet deliver is grouping letters --- for a stated reason, with the
+interface ready (below).
+
+## Learning objectives
+
+1. run `GF_compare()` on time-to-event, index and vigor objects;
+2. read primary (ratio/odds-ratio) and difference scales, adjusted
+   $p$-values and the family definition;
+3. handle excluded contrasts (unidentified $d$) honestly;
+4. state exactly why letters are pending and what to report
+   meanwhile.
+
+## Data: simulated, truth declared
+
+CRD, three dormancy-breaking treatments, 8 dishes $\times$ 25
+seeds, daily to day 14. Truth: control $d = 0.35$, $e = 6$;
+scarified $d = 0.85$, $e = 4$; GA $d = 0.65$, $e = 5$; $b = 3$
+common.
+
+```{r simulate}
+library(germinaFlow)
+sim_cell <- function(d, e, b, nunits, n = 25, days = 14) {
+  do.call(rbind, lapply(seq_len(nunits), function(u) {
+    uu <- runif(n)
+    tt <- ifelse(uu < d, e * (uu / (d - uu))^(1 / b), Inf)
+    data.frame(unit_id = paste0("u", u), time = seq_len(days),
+               count = tabulate(ceiling(tt[tt <= days]), nbins = days),
+               n_seeds = n)
+  }))
+}
+set.seed(20261214)
+truth <- list(control = c(0.35, 6, 3), scarified = c(0.85, 4, 3),
+              GA = c(0.65, 5, 3))
+df <- do.call(rbind, Map(function(nm, p) {
+  z <- sim_cell(p[1], p[2], p[3], nunits = 8)
+  z$treatment <- nm; z$unit_id <- paste(nm, z$unit_id, sep = "-"); z
+}, names(truth), truth))
+gf <- GF_data(df, design = ~ treatment)
+GF_preflight(gf)
+```
+
+## Step 1: fit, then compare
+
+```{r compare, eval=has_drcte}
+fit <- GF_tte(gf, params_by = c("d", "e"), B = 99, seed = 1)
+cmp <- GF_compare(fit, estimands = c("d", "e", "P(14)"), seed = 1)
+cmp$contrasts[, c("estimand", "contrast", "primary_type", "primary",
+                  "primary_ci_lower", "primary_ci_upper",
+                  "difference", "p_value", "p_adjusted", "adjust",
+                  "family_size")]
+GF_plot(cmp)
+```
+
+```{r read-cmp, eval=has_drcte, echo=FALSE}
+ct <- cmp$contrasts
+row <- function(est, con) ct[ct$estimand == est &
+                             ct$contrast == con, ]
+```
+
+```{r prose-1, echo=FALSE, results='asis'}
+cat(if (has_drcte) sprintf("Reading one row completely: for $d$, scarified vs control, the primary contrast is an odds ratio of %.2f (95%% interval %.2f--%.2f; truth: odds 0.85/0.15 divided by 0.35/0.65 = %.2f), the natural-scale difference is %.3f, and the Holm-adjusted $p$ over the declared family of %d contrasts is %.3g. Note the adjusted $p$ beside an interval far from 1: the bootstrap $p$-value is at its resolution floor ($2/(B+1)$ with $B = 99$), so Holm over 9 contrasts cannot go below about 0.18 here --- increase $B$ when $p$-value resolution matters, and read the interval as the primary evidence. The forest plot draws the reference line at 1 for odds ratios/ratios and at 0 for differences --- check which scale a panel is on before reading it. The $t$-inflated interval is the 'GF_compare()' default (Phase 4 coverage 0.951 for $d$ at nominal 95%% in CRD simulations), unlike the percentile default still used by 'GF_tte()'/'GF_indices()' themselves.", row("d","scarified vs control")$primary, row("d","scarified vs control")$primary_ci_lower, row("d","scarified vs control")$primary_ci_upper, (0.85/0.15)/(0.35/0.65), row("d","scarified vs control")$difference, row("d","scarified vs control")$family_size, row("d","scarified vs control")$p_adjusted) else "The 'drcte' engine is not installed, so the model-based comparison was skipped. 'GF_compare()' also works on 'GF_indices()' and 'GF_vigor()' objects without the engine; see Step 3.")
+```
+
+Family scope is a decision: `family_scope = "all"` (default) puts
+every estimand $\times$ pair contrast in one Holm family;
+`"per_estimand"` adjusts within each estimand. Either is
+defensible; switching after seeing $p$-values is not. Report the
+family size printed in the table.
+
+## Step 2: excluded contrasts are reported, not dropped
+
+If a cell's $d$ is not identified (model curve below 90% of its
+plateau at $t_{end}$), contrasts on $d$ involving it are excluded
+by default, listed in `$excluded` with the reason, and $P(t_{end})$
+is the comparison to headline. `allow_unidentified_d = TRUE`
+overrides --- an explicit, reportable choice, never a silent one.
+Degenerate bootstrap contrasts (zero bootstrap SD, e.g. a
+parameter held common by design) are flagged with zero-width
+intervals rather than presented as precision.
+
+## Step 3: comparisons without the engine
+
+Indices and vigor objects compare through the same machinery
+(unit bootstrap, $t$ intervals, Holm), which is the right tool
+when the question is about the index itself:
+
+```{r compare-idx}
+idx <- GF_indices(gf, B = 499, seed = 1)
+cmp_idx <- GF_compare(idx, estimands = c("grp", "mgt"), seed = 1)
+cmp_idx$contrasts[, c("estimand", "contrast", "difference",
+                      "difference_ci_lower", "difference_ci_upper",
+                      "p_adjusted")]
+```
+
+## Step 4: grouping letters --- pending, by design
+
+The format seed science publishes is Scott-Knott grouping letters
+over treatment means. Letters over germination estimands need the
+estimand vector **and its covariance** on a declared scale
+(logit for $d$, log for $e$), fed to a partition engine.
+`germinaFlow` already computes exactly that input
+(`$letters_input`: theta, vcov, labels, scale per estimand, from
+the same bootstrap distribution as the contrasts). What does not
+exist yet is the public entry point in `ScottKnottX` ---
+proposed as `SK_estimands(theta, vcov, labels, scale)` ---
+wrapping its internal generalised partition engine. The installed
+`ScottKnottX` does not export it, and `germinaFlow` does not
+reimplement Scott-Knott. So today:
+
+```{r letters, eval=has_drcte}
+cmp_letters <- GF_compare(fit, estimands = "d", letters = TRUE,
+                          seed = 1)
+cmp_letters$letters_status$summary
+names(cmp_letters$letters_input)
+```
+
+```{r prose-2, echo=FALSE, results='asis'}
+cat(if (has_drcte) "The call returns the estimands, contrasts and intervals, records in '$letters_status' exactly what is missing, and carries the ready theta/vcov in '$letters_input'. Adding 'SK_estimands()' to 'ScottKnottX' is a pending maintainer decision in that package's own phase; it has not been implemented here, and no letters in any vignette table should be read as Scott-Knott output." else "Without the engine this step is skipped; the letters status described in the text is what 'GF_compare(letters = TRUE)' records.")
+```
+
+Until letters exist, report estimands with intervals and the
+adjusted contrasts. Do not hand-assign letters from overlapping
+intervals: overlap rules are not a partition procedure and do not
+control the error rate letters claim.
+
+## Common mistakes
+
+1. **Comparing final percentages** when $d$ is flagged: compare
+   $P(t_{end})$ (Step 2).
+2. **Reading an odds ratio as a risk ratio** near $d = 1$: report
+   the natural-scale difference alongside.
+3. **Undeclared multiplicity family**, or `adjust = "none"` by
+   default in a table of dozens of contrasts.
+4. **Hand-made letters** from interval overlap (above).
+5. **Mixing bootstrap sources** across contrasts: one distribution,
+   recorded per row (`source`, `B.used`).
+
+## Reporting checklist
+
+- [ ] Estimands and scales (primary type + difference), pairs
+  (`all`/`reference`/list), reference cell if any.
+- [ ] Adjustment method, family scope and family size.
+- [ ] Interval method ($t$ default), bootstrap context, $B$,
+  `B.used`, seed, source object.
+- [ ] Excluded contrasts and reasons; any
+  `allow_unidentified_d = TRUE` override declared.
+- [ ] Letters: status stated honestly (pending `SK_estimands()`),
+  no hand-assigned letters.
+
+## References

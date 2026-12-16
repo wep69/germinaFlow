@@ -1,0 +1,16 @@
+germinaFlow data (declared design)
+  design:      factorial RCBD (factorial in randomized complete blocks)
+  treatment:   lot x treatment
+  block:       block
+  units:       20 experimental units in 4 design cell(s)
+  inspections: 10 time(s), last at 10
+  denominator: sown (seeds sown); input counts: partial
+  germinated:  845 of 1000 (84.5%); removed: 0; right-censored (t_end = Inf): 155
+germinaFlow pre-flight
+  20 units in 4 cell(s) (min 5/cell); last inspection t = 10; denominator: sown
+  mean final germinated 84.5%; mean right-censored 15.5%; plateau: NO (55% of units)
+  flags:
+    [warning] no_final_plateau (assay): Only 55% of units have zero new germinations in the last 2 inspection(s) and 5 seed(s) germinated at the last inspection (t = 10): the germinable fraction d is confounded with speed.
+    [info] zero_at_first_inspection (unit): 20 unit(s) had 0% germination at the first inspection.
+    [info] few_units_sandwich (cell): Smallest design cell has 5 unit(s) (< 10): cluster-robust sandwich standard errors are anticonservative with so few clusters; prefer unit bootstrap.
+  recommendation: time_to_event -- Plateau absent and mean censoring 15.5%: final percentage confounds the germinable fraction with speed; use an interval-censored time-to-event model with a never-germinating fraction (later phase), with indices as description only. 

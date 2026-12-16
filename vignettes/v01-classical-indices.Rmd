@@ -1,0 +1,229 @@
+---
+title: "Classical Germination Indices and Their Limits"
+output: rmarkdown::html_vignette
+bibliography: references.bib
+link-citations: true
+vignette: >
+  %\VignetteIndexEntry{Classical Germination Indices and Their Limits}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>",
+                      fig.width = 7, fig.height = 5)
+has_drcte <- requireNamespace("drcte", quietly = TRUE)
+```
+
+## Why indices still matter --- and where they stop
+
+Classical indices [@ranalSantana2006; @maguire1962; @timson1965;
+@labouriau1983] are the language seed science publishes in:
+germinability, speed indices, mean germination time, interpolated
+quantiles, synchrony and uncertainty. `GF_indices()` computes them
+**per experimental unit** and summarises them per design cell with
+intervals obtained by resampling units within cells, so an index
+finally comes with the uncertainty of the design that produced it.
+
+What indices cannot do is separate capacity from speed under
+censoring. Every index is a function of the counts observed by the
+last inspection; seeds that would germinate on day 15 of a 14-day
+assay are invisible to all of them. This vignette shows the indices,
+reads them step by step, and then demonstrates their limit on data
+with known truth.
+
+## Learning objectives
+
+1. compute the index set per unit and per cell, with definitions;
+2. state the basis of each quantile (`t50` of final germinated vs
+   `t50_of_denominator`);
+3. recognise undefined indices (`NA` with a reason) and why a zero
+   would be a lie;
+4. decide, from the pre-flight, when indices are description only.
+
+## Data: simulated, truth declared
+
+CRD, two treatments, 6 dishes $\times$ 50 seeds, daily inspections
+to day 14. Truth (log-logistic): A: $d = 0.60$, $e = 4$, $b = 3$;
+B: $d = 0.90$, $e = 7$, $b = 3$. B germinates more but slower.
+
+```{r simulate}
+library(germinaFlow)
+sim_cell <- function(d, e, b, nunits, n = 50, days = 14) {
+  do.call(rbind, lapply(seq_len(nunits), function(u) {
+    uu <- runif(n)
+    tt <- ifelse(uu < d, e * (uu / (d - uu))^(1 / b), Inf)
+    data.frame(unit_id = paste0("u", u), time = seq_len(days),
+               count = tabulate(ceiling(tt[tt <= days]), nbins = days),
+               n_seeds = n)
+  }))
+}
+set.seed(99)
+df <- do.call(rbind, Map(function(nm, p) {
+  z <- sim_cell(p[1], p[2], p[3], nunits = 6)
+  z$treatment <- nm; z$unit_id <- paste(nm, z$unit_id, sep = "-"); z
+}, c("A", "B"), list(c(0.60, 4, 3), c(0.90, 7, 3))))
+gf <- GF_data(df, design = ~ treatment)
+GF_preflight(gf)
+```
+
+## Step 1: the index set, with definitions
+
+```{r indices}
+idx <- GF_indices(gf, B = 499, seed = 1)
+idx$definitions
+```
+
+The definitions table is part of the output on purpose: index names
+are not standardised across the literature (the same name can hide a
+different denominator), so the package prints the formula it used.
+Key entries: `grp` germinability (%), `gsi` Maguire speed index
+[@maguire1962], `timson` Timson index [@timson1965], `mgt`/`mgr`
+mean germination time/rate [@labouriau1983], `var_time`, `sd_time`,
+`cv_time`, `cvg` Kotowski velocity coefficient, `t10`/`t50`/`t90`
+interpolated quantiles, `uniformity`, `synchrony` (Primack's $Z$
+adapted to germination [@primack1980; @ranalSantana2006]) and
+`uncertainty` (information entropy in bits
+[@labouriauValadares1976]).
+
+## Step 2: per-unit values first, cell summary second
+
+```{r by-unit}
+head(idx$by_unit[idx$by_unit$index %in% c("grp", "mgt", "t50"), ], 12)
+idx$summary[idx$summary$index %in% c("grp", "gsi", "mgt", "t50",
+                                     "t50_of_denominator",
+                                     "synchrony", "uncertainty"),
+            c("cell", "index", "mean", "sd", "n_units", "n_defined",
+              "ci_lower", "ci_upper", "method")]
+```
+
+```{r read-indices, echo=FALSE}
+s <- idx$summary
+get <- function(cell, ix) s$mean[s$cell == cell & s$index == ix]
+```
+
+Reading against the truth: `grp` averages
+`r sprintf("%.1f%%", get("A","grp"))` in A and
+`r sprintf("%.1f%%", get("B","grp"))` in B. Neither number is $d$
+(0.60 and 0.90): `grp` is germination **by day 14**, so B's slower
+speed ($e = 7$) has already taxed its higher capacity. The
+interpolated `t50` (`r sprintf("%.2f", get("A","t50"))` d in A,
+`r sprintf("%.2f", get("B","t50"))` d in B) is the time to 50% of
+the seeds that germinated *by the end of the assay* --- a moving
+target that depends on duration --- whereas `t50_of_denominator` is
+the time to 50% of seeds sown, undefined when final germination
+never reaches 50%. Neither is the model median $e$ (4 and 7 d),
+which is a property of the germinable fraction (v03). Speed indices
+(`gsi`, `mgt`) rank A faster, correctly, but they mix capacity into
+speed: a treatment can win on `gsi` by germinating more, earlier,
+or both, and the index does not say which.
+
+## Step 3: undefined is information
+
+A unit with no germination has `grp = 0` and `gsi = 0` (defined)
+but undefined `mgt`, `t50`, `synchrony` and `uncertainty`.
+`GF_indices()` records those as `NA` with a reason in `$undefined`
+instead of inventing zeros that would drag cell means:
+
+```{r undefined}
+small <- data.frame(
+  unit_id = rep(c("A-1", "A-2", "B-1", "B-2"), each = 4),
+  treatment = rep(c("A", "B"), each = 8), time = rep(1:4, 4),
+  count = c(1, 3, 2, 0,  0, 0, 0, 0,  0, 5, 5, 0,  0, 5, 5, 0),
+  n_seeds = 10)
+idx_small <- GF_indices(GF_data(small, design = ~ treatment),
+                        B = 199, seed = 1)
+idx_small$undefined
+idx_small$summary[idx_small$summary$index == "mgt",
+                  c("cell", "mean", "n_units", "n_defined")]
+```
+
+Note `n_defined < n_units` in cell A: the mean `mgt` is over the
+units where it exists, and the table says so. Averaging in a fake
+zero would report a faster, wrong mean with no trace.
+
+## Step 4: the limit, demonstrated
+
+Truncate the same assay at day 7 and recompute. Nothing about the
+seeds changed; only the window did:
+
+```{r truncate}
+gf7 <- GF_data(df[df$time <= 7, ], design = ~ treatment)
+idx7 <- GF_indices(gf7, B = 499, seed = 1)
+cmp <- merge(idx$summary[idx$summary$index %in% c("grp", "t50"),
+                         c("cell", "index", "mean")],
+             idx7$summary[idx7$summary$index %in% c("grp", "t50"),
+                          c("cell", "index", "mean")],
+             by = c("cell", "index"), suffixes = c("_14d", "_7d"))
+cmp
+```
+
+```{r read-truncate, echo=FALSE}
+g <- function(cell, ix, col) cmp[cmp$cell == cell & cmp$index == ix, col]
+```
+
+At day 7, `grp` in B falls from
+`r sprintf("%.1f%%", g("B","grp","mean_14d"))` to
+`r sprintf("%.1f%%", g("B","grp","mean_7d"))`, and its `t50` moves
+from `r sprintf("%.2f", g("B","t50","mean_14d"))` to
+`r sprintf("%.2f", g("B","t50","mean_7d"))` days --- the truncated
+assay makes B look *faster* by `t50` precisely because its slow
+seeds are censored out of the basis. This is the censoring problem
+of v02 in miniature. Indices describe the observed window; they do
+not estimate the germinable fraction.
+
+The descriptive Hill curve `GF_curve()` [@elKassaby2008] has the
+same status: useful shape summary, explicit caveat, not inference.
+
+```{r curve}
+cv <- GF_curve(gf, B = 99, seed = 1)
+cv
+```
+
+## Interval method: an honest limitation
+
+The default `GF_indices()` interval is the unit-bootstrap
+**percentile** interval. In the Phase 4 coverage simulation it
+undercovered (nominal 95%, measured 0.828 for $d$ in the analogous
+time-to-event setting; the mechanism --- percentile intervals from
+few resampling entities --- is the same). The $t$-inflated interval
+(measured 0.951) is already the default in `GF_bootstrap()`,
+`GF_compare()`, `GF_hydrothermal()` and `GF_vigor()`; migrating the
+`GF_indices()`/`GF_tte()` default is a pending maintainer decision
+because it changes previously reported numbers. For publication,
+request the $t$ interval explicitly where available
+(`GF_bootstrap(idx, method = "t")`, v08) and state the method.
+
+```{r figure, fig.cap="Forest plot of germinability (grp) by cell, with between-unit intervals."}
+GF_plot(idx, index = "grp")
+```
+
+## Common mistakes
+
+1. **ANOVA on percentages or indices as the primary inference** when
+   censoring is heavy or the plateau is absent (v02). Indices are
+   description; the model is inference.
+2. **Reporting `t50` without its basis.** Final-germinated basis and
+   denominator basis answer different questions and diverge exactly
+   when germination is low.
+3. **Replacing undefined indices by zero** (or dropping the unit
+   silently). Report `n_defined` and the reason.
+4. **Comparing speed indices across assays of different duration or
+   inspection schedules.** `gsi`/`timson` inherit the schedule.
+5. **Pooling seeds for the interval.** The resampling entity is the
+   unit within its design cell (v04).
+
+## Reporting checklist
+
+- [ ] Index definitions/formulas as printed by the package, with the
+  quantile basis and denominator.
+- [ ] Units per cell, seeds per unit, inspection schedule, duration.
+- [ ] Per-cell mean, interval, interval method, $B$, seed,
+  `n_units` and `n_defined` per index.
+- [ ] Undefined indices and their reasons; no disguised zeros.
+- [ ] Pre-flight censoring/plateau statement: are indices
+  description only here?
+- [ ] If capacity/speed claims are made, the time-to-event estimands
+  that support them (v02, v03), not indices alone.
+
+## References

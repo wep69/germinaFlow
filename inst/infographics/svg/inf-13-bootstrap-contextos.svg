@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1700" viewBox="0 0 1200 1700">
+<rect width="1200" height="1700" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1200" height="14" rx="0" fill="#56B4E9" stroke="none" stroke-width="1"/>
+<text x="48" y="58" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="bold" text-anchor="start">INFOGRAFICO 13 / 24</text>
+<text x="1152" y="58" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1F7FB8" font-weight="bold" text-anchor="end">Comparacao e incerteza</text>
+<text x="48" y="118" font-family="DejaVu Sans, sans-serif" font-size="37" fill="#1A1A1A" font-weight="bold" text-anchor="start">Bootstrap em contextos</text>
+<text x="48" y="166" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#555555" font-weight="normal" text-anchor="start" font-style="italic">Reamostrar o que? A resposta muda a pergunta</text>
+<line x1="48" y1="211" x2="1152" y2="211" stroke="#CCCCCC" stroke-width="2"/>
+<rect x="48" y="231" width="10" height="24" rx="0" fill="#1F7FB8" stroke="none" stroke-width="1"/>
+<text x="68" y="251" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1F7FB8" font-weight="bold" text-anchor="start">SEIS CONTEXTOS, SEIS PERGUNTAS</text>
+<rect x="48" y="295" width="353" height="158" rx="10" fill="#F7F7F7" stroke="#CCCCCC" stroke-width="1"/>
+<rect x="48" y="295" width="353" height="8" rx="3" fill="#0072B2" stroke="none" stroke-width="1"/>
+<text x="62" y="331" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#1A1A1A" font-weight="bold" text-anchor="start">units</text>
+<text x="62" y="355" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="start">unidades dentro da celula:</text>
+<text x="62" y="378" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="start">incerteza entre unidades</text>
+<text x="62" y="401" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="start">(inferencial)</text>
+<rect x="423" y="295" width="353" height="158" rx="10" fill="#F7F7F7" stroke="#CCCCCC" stroke-width="1"/>
+<rect x="423" y="295" width="353" height="8" rx="3" fill="#009E73" stroke="none" stroke-width="1"/>
+<text x="437" y="331" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#1A1A1A" font-weight="bold" text-anchor="start">blocks</text>
+<text x="437" y="355" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="start">blocos inteiros no DBC: respeita</text>
+<text x="437" y="378" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="start">o desenho bloqueado</text>
+<rect x="799" y="295" width="353" height="158" rx="10" fill="#F7F7F7" stroke="#CCCCCC" stroke-width="1"/>
+<rect x="799" y="295" width="353" height="8" rx="3" fill="#56B4E9" stroke="none" stroke-width="1"/>
+<text x="813" y="331" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#1A1A1A" font-weight="bold" text-anchor="start">strata</text>
+<text x="813" y="355" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="start">dentro de estratos declarados,</text>
+<text x="813" y="378" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="start">sem misturar ambientes</text>
+<rect x="48" y="475" width="353" height="158" rx="10" fill="#F7F7F7" stroke="#CCCCCC" stroke-width="1"/>
+<rect x="48" y="475" width="353" height="8" rx="3" fill="#D55E00" stroke="none" stroke-width="1"/>
+<text x="62" y="511" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#1A1A1A" font-weight="bold" text-anchor="start">seeds</text>
+<text x="62" y="535" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="start">sementes: so diagnostico de</text>
+<text x="62" y="558" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="start">pseudorreplicacao, nao</text>
+<text x="62" y="581" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="start">inferencial</text>
+<rect x="423" y="475" width="353" height="158" rx="10" fill="#F7F7F7" stroke="#CCCCCC" stroke-width="1"/>
+<rect x="423" y="475" width="353" height="8" rx="3" fill="#E69F00" stroke="none" stroke-width="1"/>
+<text x="437" y="511" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#1A1A1A" font-weight="bold" text-anchor="start">parametric</text>
+<text x="437" y="535" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="start">do modelo ajustado: incerteza</text>
+<text x="437" y="558" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="start">sob o modelo</text>
+<rect x="799" y="475" width="353" height="158" rx="10" fill="#F7F7F7" stroke="#CCCCCC" stroke-width="1"/>
+<rect x="799" y="475" width="353" height="8" rx="3" fill="#CC79A7" stroke="none" stroke-width="1"/>
+<text x="813" y="511" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#1A1A1A" font-weight="bold" text-anchor="start">permutation</text>
+<text x="813" y="535" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="start">distribuicao nula para teste; IC</text>
+<text x="813" y="558" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="start">= NA</text>
+<circle cx="54" cy="657" r="5" fill="#1F7FB8"/>
+<text x="76" y="663" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">Cada contexto documenta unidade de reamostragem, o que mede e o que nao mede.</text>
+<circle cx="54" cy="694" r="5" fill="#1F7FB8"/>
+<text x="76" y="700" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">Metodos: t-inflado (padrao), percentil, normal e BCa (units/blocks);</text>
+<text x="76" y="731" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">B/seed/B.used/B.failed registrados.</text>
+<circle cx="54" cy="762" r="5" fill="#1F7FB8"/>
+<text x="76" y="768" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">Contexto nao-inferencial e sinalizado na tabela, no grafico e no alt text — nunca</text>
+<text x="76" y="799" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">disfarcado de IC.</text>
+<rect x="48" y="832" width="10" height="24" rx="0" fill="#1F7FB8" stroke="none" stroke-width="1"/>
+<text x="68" y="852" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1F7FB8" font-weight="bold" text-anchor="start">ESCOLHENDO O CONTEXTO</text>
+<circle cx="54" cy="890" r="5" fill="#1F7FB8"/>
+<text x="76" y="896" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">DIC: units. DBC: blocks. Ambientes/estratos declarados: strata, sem misturar.</text>
+<circle cx="54" cy="927" r="5" fill="#1F7FB8"/>
+<text x="76" y="933" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">parametric responde &#x27;se o modelo estiver certo&#x27;; units responde &#x27;entre unidades reais&#x27;.</text>
+<circle cx="54" cy="964" r="5" fill="#1F7FB8"/>
+<text x="76" y="970" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">permutation testa hipotese nula; nao produz IC — IC = NA e honestidade, nao falha.</text>
+<rect x="48" y="1003" width="10" height="24" rx="0" fill="#1F7FB8" stroke="none" stroke-width="1"/>
+<text x="68" y="1023" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1F7FB8" font-weight="bold" text-anchor="start">FUNCOES RELACIONADAS</text>
+<rect x="48" y="1063" width="172" height="40" rx="8" fill="#FFFFFF" stroke="#1F7FB8" stroke-width="1.8"/>
+<text x="134" y="1090" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#1F7FB8" font-weight="bold" text-anchor="middle">GF_bootstrap()</text>
+<rect x="234" y="1063" width="152" height="40" rx="8" fill="#FFFFFF" stroke="#1F7FB8" stroke-width="1.8"/>
+<text x="310" y="1090" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#1F7FB8" font-weight="bold" text-anchor="middle">GF_compare()</text>
+<text x="48" y="1121" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="start">Ver tambem: infografico(s) 14, 15.</text>
+<line x1="48" y1="1536" x2="1152" y2="1536" stroke="#CCCCCC" stroke-width="2"/>
+<rect x="48" y="1552" width="210" height="36" rx="8" fill="#555555" stroke="none" stroke-width="1"/>
+<text x="153" y="1577" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#FFFFFF" font-weight="bold" text-anchor="middle">ESQUEMATICO</text>
+<text x="278" y="1577" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="start">Diagrama conceitual: sem valores numericos de ensaio.</text>
+<text x="48" y="1676" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#555555" font-weight="normal" text-anchor="start">germinaFlow 0.5.0 - GF_bootstrap(); GF_compare()</text>
+<text x="1152" y="1676" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#555555" font-weight="normal" text-anchor="end">2026-12-14</text>
+</svg>

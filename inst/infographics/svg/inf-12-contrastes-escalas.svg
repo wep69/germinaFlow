@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1700" viewBox="0 0 1200 1700">
+<rect width="1200" height="1700" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1200" height="14" rx="0" fill="#56B4E9" stroke="none" stroke-width="1"/>
+<text x="48" y="58" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="bold" text-anchor="start">INFOGRAFICO 12 / 24</text>
+<text x="1152" y="58" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1F7FB8" font-weight="bold" text-anchor="end">Comparacao e incerteza</text>
+<text x="48" y="118" font-family="DejaVu Sans, sans-serif" font-size="37" fill="#1A1A1A" font-weight="bold" text-anchor="start">Comparacao: contrastes e escalas</text>
+<text x="48" y="166" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#555555" font-weight="normal" text-anchor="start" font-style="italic">Razao de chances para d, razao para e, diferenca sempre ao lado</text>
+<line x1="48" y1="211" x2="1152" y2="211" stroke="#CCCCCC" stroke-width="2"/>
+<rect x="48" y="231" width="10" height="24" rx="0" fill="#1F7FB8" stroke="none" stroke-width="1"/>
+<text x="68" y="251" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1F7FB8" font-weight="bold" text-anchor="start">ESCALA DE INFERENCIA DECLARADA</text>
+<rect x="48" y="295" width="353" height="150" rx="10" fill="#F7F7F7" stroke="#CCCCCC" stroke-width="1"/>
+<rect x="48" y="295" width="353" height="8" rx="3" fill="#0072B2" stroke="none" stroke-width="1"/>
+<text x="62" y="331" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#1A1A1A" font-weight="bold" text-anchor="start">logit</text>
+<text x="62" y="355" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="start">d, P(t), germinabilidade,</text>
+<text x="62" y="378" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="start">sincronia: contraste = razao de</text>
+<text x="62" y="401" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="start">chances (OR)</text>
+<rect x="423" y="295" width="353" height="150" rx="10" fill="#F7F7F7" stroke="#CCCCCC" stroke-width="1"/>
+<rect x="423" y="295" width="353" height="8" rx="3" fill="#009E73" stroke="none" stroke-width="1"/>
+<text x="437" y="331" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#1A1A1A" font-weight="bold" text-anchor="start">log</text>
+<text x="437" y="355" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="start">e/T50, quantis, b e indices</text>
+<text x="437" y="378" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="start">positivos: contraste = razao</text>
+<rect x="799" y="295" width="353" height="150" rx="10" fill="#F7F7F7" stroke="#CCCCCC" stroke-width="1"/>
+<rect x="799" y="295" width="353" height="8" rx="3" fill="#CC79A7" stroke="none" stroke-width="1"/>
+<text x="813" y="331" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#1A1A1A" font-weight="bold" text-anchor="start">identidade</text>
+<text x="813" y="355" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="start">incerteza U e uniformidades:</text>
+<text x="813" y="378" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="start">contraste = diferenca</text>
+<circle cx="54" cy="469" r="5" fill="#1F7FB8"/>
+<text x="76" y="475" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">A diferenca na escala natural vai sempre ao lado do contraste primario — OR sem</text>
+<text x="76" y="506" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">diferenca esconde magnitude.</text>
+<circle cx="54" cy="537" r="5" fill="#1F7FB8"/>
+<text x="76" y="543" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">Familia declarada (pares x estimandos) com Holm por padrao; Bonferroni simultaneo, BH</text>
+<text x="76" y="574" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">ou nenhum disponiveis.</text>
+<circle cx="54" cy="605" r="5" fill="#1F7FB8"/>
+<text x="76" y="611" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">Fonte unica de incerteza por linha, registrada: bootstrap do ajuste, objeto</text>
+<text x="76" y="642" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">GF_bootstrap() ou bootstrap novo. Sandwich nunca misturado.</text>
+<circle cx="54" cy="673" r="5" fill="#1F7FB8"/>
+<text x="76" y="679" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">Guarda de meia semente no logit registrada por contraste; celula com d nao identificado</text>
+<text x="76" y="710" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">sai para $excluded com motivo.</text>
+<rect x="48" y="743" width="10" height="24" rx="0" fill="#1F7FB8" stroke="none" stroke-width="1"/>
+<text x="68" y="763" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1F7FB8" font-weight="bold" text-anchor="start">COMO LER UM CONTRASTE</text>
+<circle cx="54" cy="801" r="5" fill="#1F7FB8"/>
+<text x="76" y="807" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">OR de d maior que 1: chances de germinar maiores no comparador; confira a diferenca</text>
+<text x="76" y="838" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">natural ao lado.</text>
+<circle cx="54" cy="869" r="5" fill="#1F7FB8"/>
+<text x="76" y="875" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">Razao de e menor que 1: germinacao mais rapida (mediana menor), nao pior.</text>
+<circle cx="54" cy="906" r="5" fill="#1F7FB8"/>
+<text x="76" y="912" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">p ajustado sem familia declarada nao significa nada: pares x estimandos definem a</text>
+<text x="76" y="943" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">familia.</text>
+<rect x="48" y="976" width="10" height="24" rx="0" fill="#1F7FB8" stroke="none" stroke-width="1"/>
+<text x="68" y="996" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1F7FB8" font-weight="bold" text-anchor="start">FUNCOES RELACIONADAS</text>
+<rect x="48" y="1036" width="152" height="40" rx="8" fill="#FFFFFF" stroke="#1F7FB8" stroke-width="1.8"/>
+<text x="124" y="1063" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#1F7FB8" font-weight="bold" text-anchor="middle">GF_compare()</text>
+<rect x="214" y="1036" width="132" height="40" rx="8" fill="#FFFFFF" stroke="#1F7FB8" stroke-width="1.8"/>
+<text x="280" y="1063" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#1F7FB8" font-weight="bold" text-anchor="middle">GF_table()</text>
+<rect x="360" y="1036" width="121" height="40" rx="8" fill="#FFFFFF" stroke="#1F7FB8" stroke-width="1.8"/>
+<text x="420" y="1063" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#1F7FB8" font-weight="bold" text-anchor="middle">GF_plot()</text>
+<text x="48" y="1094" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="start">Ver tambem: infografico(s) 13, 14.</text>
+<rect x="48" y="1130" width="1104" height="94" rx="10" fill="#F7F7F7" stroke="#56B4E9" stroke-width="2"/>
+<rect x="48" y="1130" width="10" height="94" rx="4" fill="#56B4E9" stroke="none" stroke-width="1"/>
+<text x="80" y="1168" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="bold" text-anchor="start">Letras de agrupamento dependem de rota publica no ScottKnottX (decisao pendente);</text>
+<text x="80" y="1197" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="bold" text-anchor="start">theta/vcov ja saem prontos de GF_compare().</text>
+<line x1="48" y1="1536" x2="1152" y2="1536" stroke="#CCCCCC" stroke-width="2"/>
+<rect x="48" y="1552" width="210" height="36" rx="8" fill="#555555" stroke="none" stroke-width="1"/>
+<text x="153" y="1577" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#FFFFFF" font-weight="bold" text-anchor="middle">ESQUEMATICO</text>
+<text x="278" y="1577" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="start">Diagrama conceitual: sem valores numericos de ensaio.</text>
+<text x="48" y="1676" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#555555" font-weight="normal" text-anchor="start">germinaFlow 0.5.0 - GF_compare(); GF_table(); GF_plot()</text>
+<text x="1152" y="1676" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#555555" font-weight="normal" text-anchor="end">2026-12-14</text>
+</svg>

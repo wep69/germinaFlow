@@ -1,0 +1,25 @@
+NULL
+$requested
+[1] TRUE
+
+$scottknottx_installed
+[1] TRUE
+
+$scottknottx_version
+[1] "0.3.0"
+
+$sk_estimands_exported
+[1] FALSE
+
+$summary
+[1] "not available: ScottKnottX 0.3.0 does not export SK_estimands(); estimands + intervals returned, theta/vcov ready in $letters_input"
+
+$detail
+[1] "Grouping letters need a public estimands-plus-covariance entry point in ScottKnottX, proposed as SK_estimands(theta, vcov, labels, scale) wrapping its internal generalized partition engine. That entry point does not exist in the installed ScottKnottX (checked at runtime: version 0.3.0, exports: boxplot.SK, plot.SK, print.SK, SK, SK_bootstrap_ci, SK_diagnostics, SK_interaction, SK_plot, SK_plot_alt_text, SK_preflight, SK_save_plot, SK_sensitivity, SK_table, summary.SK, theme_sk_publication, xtable, xtable.SK), and germinaFlow does not reimplement Scott-Knott. Pending decision: add SK_estimands() to ScottKnottX in its own phase. Until then report the estimands, contrasts and intervals; $letters_input carries theta/vcov/labels/scale per estimand from the same bootstrap distribution as the contrasts."
+
+        A         B 
+0.3791981 1.8331809 
+
+[stderr]
+Warning message:
+letters = TRUE but not available: ScottKnottX 0.3.0 does not export SK_estimands(); estimands + intervals returned, theta/vcov ready in $letters_input. 

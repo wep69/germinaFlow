@@ -1,0 +1,7 @@
+   cell index      mean  ci_lower  ci_upper    method
+1     A   grp 56.000000 50.000000 61.333333 bootstrap
+4     A   mgt  4.725187  4.600753  4.869363 bootstrap
+11    A   t50  4.041270  3.815278  4.233651 bootstrap
+17    B   grp 79.333333 72.633333 85.333333 bootstrap
+20    B   mgt  6.523022  6.118856  6.935438 bootstrap
+27    B   t50  5.594373  5.142286  6.073565 bootstrap

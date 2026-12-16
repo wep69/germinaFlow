@@ -1,0 +1,243 @@
+  cell n_units n_units_vigor germinability_pct germinability_ci_lower
+1    A       6             6          56.00000               49.63333
+2    B       6             6          79.33333               72.66667
+  germinability_ci_upper mean_germ_time maguire_gsi synchrony mean_total
+1               61.03333       4.725187    3.226190 0.2018840   8.266261
+2               85.33333       6.523022    3.290959 0.1919533  11.466420
+  mean_total_ci_lower mean_total_ci_upper growth_index growth_index_ci_lower
+1            7.458777            9.073745     479.4431              432.6091
+2           10.454686           12.478154     665.0524              606.3718
+  growth_index_ci_upper uniformity_1 uniformity_1_ci_lower
+1              526.2772     835.3574              814.6795
+2              723.7329     792.3291              747.0164
+  uniformity_1_ci_upper vigor_index vigor_index_ci_lower vigor_index_ci_upper
+1              856.0353    586.2174             548.3781             624.0568
+2              837.6418    703.2354             661.7093             744.7615
+   source                                              cell    estimand
+1   vigor                mean_total x growth_index (pooled) correlation
+2   vigor          mean_total x growth_index (cell_centred) correlation
+3   vigor                mean_total x uniformity_1 (pooled) correlation
+4   vigor          mean_total x uniformity_1 (cell_centred) correlation
+5   vigor                 mean_total x vigor_index (pooled) correlation
+6   vigor           mean_total x vigor_index (cell_centred) correlation
+7   vigor           mean_total x germinability_pct (pooled) correlation
+8   vigor     mean_total x germinability_pct (cell_centred) correlation
+9   vigor              mean_total x mean_germ_time (pooled) correlation
+10  vigor        mean_total x mean_germ_time (cell_centred) correlation
+11  vigor                 mean_total x maguire_gsi (pooled) correlation
+12  vigor           mean_total x maguire_gsi (cell_centred) correlation
+13  vigor                   mean_total x synchrony (pooled) correlation
+14  vigor             mean_total x synchrony (cell_centred) correlation
+15  vigor              growth_index x uniformity_1 (pooled) correlation
+16  vigor        growth_index x uniformity_1 (cell_centred) correlation
+17  vigor               growth_index x vigor_index (pooled) correlation
+18  vigor         growth_index x vigor_index (cell_centred) correlation
+19  vigor         growth_index x germinability_pct (pooled) correlation
+20  vigor   growth_index x germinability_pct (cell_centred) correlation
+21  vigor            growth_index x mean_germ_time (pooled) correlation
+22  vigor      growth_index x mean_germ_time (cell_centred) correlation
+23  vigor               growth_index x maguire_gsi (pooled) correlation
+24  vigor         growth_index x maguire_gsi (cell_centred) correlation
+25  vigor                 growth_index x synchrony (pooled) correlation
+26  vigor           growth_index x synchrony (cell_centred) correlation
+27  vigor               uniformity_1 x vigor_index (pooled) correlation
+28  vigor         uniformity_1 x vigor_index (cell_centred) correlation
+29  vigor         uniformity_1 x germinability_pct (pooled) correlation
+30  vigor   uniformity_1 x germinability_pct (cell_centred) correlation
+31  vigor            uniformity_1 x mean_germ_time (pooled) correlation
+32  vigor      uniformity_1 x mean_germ_time (cell_centred) correlation
+33  vigor               uniformity_1 x maguire_gsi (pooled) correlation
+34  vigor         uniformity_1 x maguire_gsi (cell_centred) correlation
+35  vigor                 uniformity_1 x synchrony (pooled) correlation
+36  vigor           uniformity_1 x synchrony (cell_centred) correlation
+37  vigor          vigor_index x germinability_pct (pooled) correlation
+38  vigor    vigor_index x germinability_pct (cell_centred) correlation
+39  vigor             vigor_index x mean_germ_time (pooled) correlation
+40  vigor       vigor_index x mean_germ_time (cell_centred) correlation
+41  vigor                vigor_index x maguire_gsi (pooled) correlation
+42  vigor          vigor_index x maguire_gsi (cell_centred) correlation
+43  vigor                  vigor_index x synchrony (pooled) correlation
+44  vigor            vigor_index x synchrony (cell_centred) correlation
+45  vigor       germinability_pct x mean_germ_time (pooled) correlation
+46  vigor germinability_pct x mean_germ_time (cell_centred) correlation
+47  vigor          germinability_pct x maguire_gsi (pooled) correlation
+48  vigor    germinability_pct x maguire_gsi (cell_centred) correlation
+49  vigor            germinability_pct x synchrony (pooled) correlation
+50  vigor      germinability_pct x synchrony (cell_centred) correlation
+51  vigor             mean_germ_time x maguire_gsi (pooled) correlation
+52  vigor       mean_germ_time x maguire_gsi (cell_centred) correlation
+53  vigor               mean_germ_time x synchrony (pooled) correlation
+54  vigor         mean_germ_time x synchrony (cell_centred) correlation
+55  vigor                  maguire_gsi x synchrony (pooled) correlation
+56  vigor            maguire_gsi x synchrony (cell_centred) correlation
+      estimate    ci_lower  ci_upper conf.level
+1   1.00000000          NA        NA         NA
+2   1.00000000          NA        NA         NA
+3  -0.45282603 -0.81494239 0.1635886       0.95
+4   0.05950570 -0.59231239 0.6642452       0.95
+5   0.98869248  0.95885939 0.9969261       0.95
+6   0.96680325  0.86173852 0.9923572       0.95
+7   0.61335988  0.06089316 0.8781467       0.95
+8  -0.41548087 -0.82839972 0.2900119       0.95
+9   0.84569720  0.52811423 0.9557355       0.95
+10  0.24725773 -0.45287161 0.7587603       0.95
+11 -0.12933261 -0.65464382 0.4802124       0.95
+12 -0.40694539 -0.82514908 0.2993923       0.95
+13 -0.15372556 -0.66863772 0.4608322       0.95
+14 -0.20157452 -0.73758857 0.4902759       0.95
+15 -0.45282603 -0.81494239 0.1635886       0.95
+16  0.05950570 -0.59231239 0.6642452       0.95
+17  0.98869248  0.95885939 0.9969261       0.95
+18  0.96680325  0.86173852 0.9923572       0.95
+19  0.61335988  0.06089316 0.8781467       0.95
+20 -0.41548087 -0.82839972 0.2900119       0.95
+21  0.84569720  0.52811423 0.9557355       0.95
+22  0.24725773 -0.45287161 0.7587603       0.95
+23 -0.12933261 -0.65464382 0.4802124       0.95
+24 -0.40694539 -0.82514908 0.2993923       0.95
+25 -0.15372556 -0.66863772 0.4608322       0.95
+26 -0.20157452 -0.73758857 0.4902759       0.95
+27 -0.31400396 -0.75233013 0.3170285       0.95
+28  0.31259947 -0.39471497 0.7872739       0.95
+29 -0.20587023 -0.69737724 0.4173398       0.95
+30  0.54286060 -0.13182256 0.8738169       0.95
+31 -0.38105205 -0.78359263 0.2468274       0.95
+32  0.35447447 -0.35420576 0.8045386       0.95
+33  0.10970550 -0.49538568 0.6431164       0.95
+34  0.18430107 -0.50378482 0.7292989       0.95
+35  0.41772274 -0.20542602 0.7998701       0.95
+36  0.45897208 -0.24001355 0.8445419       0.95
+37  0.61851292  0.06916111 0.8800331       0.95
+38 -0.25640061 -0.76287154 0.4450775       0.95
+39  0.83645430  0.50495024 0.9529158       0.95
+40  0.32602015 -0.38202469 0.7928894       0.95
+41 -0.11926893 -0.64876357 0.4880382       0.95
+42 -0.34006096 -0.79868068 0.3684559       0.95
+43 -0.09343868 -0.63337577 0.5076875       0.95
+44 -0.07432688 -0.67248225 0.5825623       0.95
+45  0.80695620  0.43408536 0.9437804       0.95
+46  0.19991959 -0.49158476 0.7368013       0.95
+47  0.52650917 -0.06791350 0.8450628       0.95
+48  0.83470476  0.43224650 0.9598696       0.95
+49  0.11330880 -0.49262745 0.6452510       0.95
+50  0.30084430 -0.40561300 0.7822897       0.95
+51 -0.03602922 -0.59757465 0.5492289       0.95
+52 -0.27124390 -0.76946005 0.4321934       0.95
+53 -0.28496907 -0.73815045 0.3454248       0.95
+54 -0.56283909 -0.88045223 0.1034464       0.95
+55  0.38086947 -0.24702790 0.7835102       0.95
+56  0.38794912 -0.31979005 0.8178138       0.95
+                              ci_method n_units flag           trait_1
+1                                  none      12             mean_total
+2                                  none      12             mean_total
+3  Fisher z, between experimental units      12             mean_total
+4  Fisher z, between experimental units      12             mean_total
+5  Fisher z, between experimental units      12             mean_total
+6  Fisher z, between experimental units      12             mean_total
+7  Fisher z, between experimental units      12             mean_total
+8  Fisher z, between experimental units      12             mean_total
+9  Fisher z, between experimental units      12             mean_total
+10 Fisher z, between experimental units      12             mean_total
+11 Fisher z, between experimental units      12             mean_total
+12 Fisher z, between experimental units      12             mean_total
+13 Fisher z, between experimental units      12             mean_total
+14 Fisher z, between experimental units      12             mean_total
+15 Fisher z, between experimental units      12           growth_index
+16 Fisher z, between experimental units      12           growth_index
+17 Fisher z, between experimental units      12           growth_index
+18 Fisher z, between experimental units      12           growth_index
+19 Fisher z, between experimental units      12           growth_index
+20 Fisher z, between experimental units      12           growth_index
+21 Fisher z, between experimental units      12           growth_index
+22 Fisher z, between experimental units      12           growth_index
+23 Fisher z, between experimental units      12           growth_index
+24 Fisher z, between experimental units      12           growth_index
+25 Fisher z, between experimental units      12           growth_index
+26 Fisher z, between experimental units      12           growth_index
+27 Fisher z, between experimental units      12           uniformity_1
+28 Fisher z, between experimental units      12           uniformity_1
+29 Fisher z, between experimental units      12           uniformity_1
+30 Fisher z, between experimental units      12           uniformity_1
+31 Fisher z, between experimental units      12           uniformity_1
+32 Fisher z, between experimental units      12           uniformity_1
+33 Fisher z, between experimental units      12           uniformity_1
+34 Fisher z, between experimental units      12           uniformity_1
+35 Fisher z, between experimental units      12           uniformity_1
+36 Fisher z, between experimental units      12           uniformity_1
+37 Fisher z, between experimental units      12            vigor_index
+38 Fisher z, between experimental units      12            vigor_index
+39 Fisher z, between experimental units      12            vigor_index
+40 Fisher z, between experimental units      12            vigor_index
+41 Fisher z, between experimental units      12            vigor_index
+42 Fisher z, between experimental units      12            vigor_index
+43 Fisher z, between experimental units      12            vigor_index
+44 Fisher z, between experimental units      12            vigor_index
+45 Fisher z, between experimental units      12      germinability_pct
+46 Fisher z, between experimental units      12      germinability_pct
+47 Fisher z, between experimental units      12      germinability_pct
+48 Fisher z, between experimental units      12      germinability_pct
+49 Fisher z, between experimental units      12      germinability_pct
+50 Fisher z, between experimental units      12      germinability_pct
+51 Fisher z, between experimental units      12         mean_germ_time
+52 Fisher z, between experimental units      12         mean_germ_time
+53 Fisher z, between experimental units      12         mean_germ_time
+54 Fisher z, between experimental units      12         mean_germ_time
+55 Fisher z, between experimental units      12            maguire_gsi
+56 Fisher z, between experimental units      12            maguire_gsi
+             trait_2        scope
+1       growth_index       pooled
+2       growth_index cell_centred
+3       uniformity_1       pooled
+4       uniformity_1 cell_centred
+5        vigor_index       pooled
+6        vigor_index cell_centred
+7  germinability_pct       pooled
+8  germinability_pct cell_centred
+9     mean_germ_time       pooled
+10    mean_germ_time cell_centred
+11       maguire_gsi       pooled
+12       maguire_gsi cell_centred
+13         synchrony       pooled
+14         synchrony cell_centred
+15      uniformity_1       pooled
+16      uniformity_1 cell_centred
+17       vigor_index       pooled
+18       vigor_index cell_centred
+19 germinability_pct       pooled
+20 germinability_pct cell_centred
+21    mean_germ_time       pooled
+22    mean_germ_time cell_centred
+23       maguire_gsi       pooled
+24       maguire_gsi cell_centred
+25         synchrony       pooled
+26         synchrony cell_centred
+27       vigor_index       pooled
+28       vigor_index cell_centred
+29 germinability_pct       pooled
+30 germinability_pct cell_centred
+31    mean_germ_time       pooled
+32    mean_germ_time cell_centred
+33       maguire_gsi       pooled
+34       maguire_gsi cell_centred
+35         synchrony       pooled
+36         synchrony cell_centred
+37 germinability_pct       pooled
+38 germinability_pct cell_centred
+39    mean_germ_time       pooled
+40    mean_germ_time cell_centred
+41       maguire_gsi       pooled
+42       maguire_gsi cell_centred
+43         synchrony       pooled
+44         synchrony cell_centred
+45    mean_germ_time       pooled
+46    mean_germ_time cell_centred
+47       maguire_gsi       pooled
+48       maguire_gsi cell_centred
+49         synchrony       pooled
+50         synchrony cell_centred
+51       maguire_gsi       pooled
+52       maguire_gsi cell_centred
+53         synchrony       pooled
+54         synchrony cell_centred
+55         synchrony       pooled
+56         synchrony cell_centred

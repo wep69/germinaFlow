@@ -1,0 +1,171 @@
+---
+title: "Ecological Case Study: Dormancy and Dormancy-Breaking Treatments"
+output: rmarkdown::html_vignette
+bibliography: references.bib
+link-citations: true
+vignette: >
+  %\VignetteIndexEntry{Ecological Case Study: Dormancy and Dormancy-Breaking Treatments}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>",
+                      fig.width = 7, fig.height = 5)
+has_drcte <- requireNamespace("drcte", quietly = TRUE)
+```
+
+## The question
+
+A native species with physical dormancy: most seeds are viable but
+will not germinate untreated. Three treatments --- control,
+mechanical scarification, gibberellic acid (GA) --- in a CRD with
+dishes. The ecological questions are capacity questions (what
+fraction of the seed lot is germinable under each treatment?),
+speed questions (how fast, once dormancy is broken?), and a
+uniformity question (does scarification synchronise emergence?)
+[@ranalSantana2006; @onofri2010].
+Final percentage alone cannot answer any of them cleanly, because
+the control's plateau is low **and** late.
+
+**Data status: simulated, truth declared.** No field data are
+presented as if real. Truth (log-logistic, daily inspections to
+day 14, 8 dishes $\times$ 25 seeds): control $d = 0.25$, $e = 6$,
+$b = 2.5$; scarified $d = 0.85$, $e = 4$, $b = 4$ (more, faster,
+more uniform); GA $d = 0.65$, $e = 5$, $b = 3$. Denominator: seeds
+sown (viability not assayed separately --- so $d$ here is
+germinable fraction of sown seeds, and dormancy vs death inside
+$1-d$ is **not** separated by this design; say so in any report).
+
+## Learning objectives
+
+Run the full workflow end to end --- declare, pre-flight,
+describe, model, compare, table, figure --- and write the
+interpretation a reviewer can audit.
+
+```{r simulate}
+library(germinaFlow)
+sim_cell <- function(d, e, b, nunits, n = 25, days = 14) {
+  do.call(rbind, lapply(seq_len(nunits), function(u) {
+    uu <- runif(n)
+    tt <- ifelse(uu < d, e * (uu / (d - uu))^(1 / b), Inf)
+    data.frame(unit_id = paste0("u", u), time = seq_len(days),
+               count = tabulate(ceiling(tt[tt <= days]), nbins = days),
+               n_seeds = n)
+  }))
+}
+set.seed(20261214)
+truth <- list(control = c(0.25, 6, 2.5), scarified = c(0.85, 4, 4),
+              GA = c(0.65, 5, 3))
+df <- do.call(rbind, Map(function(nm, p) {
+  z <- sim_cell(p[1], p[2], p[3], nunits = 8)
+  z$treatment <- nm; z$unit_id <- paste(nm, z$unit_id, sep = "-"); z
+}, names(truth), truth))
+gf <- GF_data(df, design = ~ treatment)
+gf
+```
+
+## Step 1: pre-flight
+
+```{r preflight}
+pf <- GF_preflight(gf)
+pf
+GF_plot(pf)
+```
+
+Expect heavy right-censoring (the control is mostly dormant) and
+a recommendation for time-to-event inference with indices as
+description. If the pre-flight instead recommended indices only,
+that would be the finding to report --- the workflow follows the
+diagnostic, not habit.
+
+## Step 2: description
+
+```{r indices}
+idx <- GF_indices(gf, B = 499, seed = 1)
+idx$summary[idx$summary$index %in% c("grp", "mgt", "t50",
+                                     "synchrony"),
+            c("cell", "index", "mean", "ci_lower", "ci_upper",
+              "n_units", "n_defined")]
+GF_plot(gf)
+```
+
+Note the control's interpolated `t50`: time to 50% of the few
+seeds that germinated --- a descriptive number about a selected
+subset, not comparable with the scarified `t50` as a speed
+measure (v01). The model median $e$ is the comparable speed
+estimand.
+
+## Step 3: model
+
+```{r tte, eval=has_drcte}
+fit <- GF_tte(gf, params_by = c("d", "e", "b"), B = 199, seed = 1)
+GF_table(fit)[, c("cell", "estimand", "estimate", "ci_lower",
+                  "ci_upper", "ci_method", "flag")]
+GF_plot(fit)
+```
+
+```{r read-fit, eval=has_drcte, echo=FALSE}
+est <- fit$estimands
+get <- function(cell, w) est$estimate[est$cell == cell &
+                                      est$estimand == w]
+```
+
+```{r prose-1, echo=FALSE, results='asis'}
+cat(if (has_drcte) sprintf("Against the declared truth: $\\hat d$ = %.3f (control, truth 0.25), %.3f (scarified, 0.85), %.3f (GA, 0.65); $\\hat e$ = %.2f, %.2f, %.2f days (truths 6, 4, 5); $\\hat b$ = %.2f, %.2f, %.2f (truths 2.5, 4, 3). Scarification thus acts on all three axes --- capacity, speed and uniformity --- while GA is intermediate on each. Any cell flagged for unidentified $d$ must be headlined by $P(14)$ instead; check the flag column before writing the abstract. Intervals in this table are the 'GF_tte()' percentile default, which undercovers with few units (measured 0.828 for $d$ at nominal 95%%, Phase 4); the $t$-inflated intervals from 'GF_bootstrap(fit, method = \"t\")' are the ones to publish, and the comparison below already uses $t$.", get("control","d"), get("scarified","d"), get("GA","d"), get("control","e"), get("scarified","e"), get("GA","e"), get("control","b"), get("scarified","b"), get("GA","b")) else "The 'drcte' engine is not installed, so modelling and comparison were skipped; description above stands, and no capacity claim should be headlined from percentages under this censoring.")
+```
+
+## Step 4: comparison
+
+```{r compare, eval=has_drcte}
+cmp <- GF_compare(fit, estimands = c("d", "e", "b", "P(14)"),
+                  letters = TRUE, seed = 1)
+cmp$contrasts[, c("estimand", "contrast", "primary_type",
+                  "primary", "primary_ci_lower",
+                  "primary_ci_upper", "difference", "p_adjusted",
+                  "family_size")]
+GF_plot(cmp)
+cmp$letters_status$summary
+```
+
+Letters were requested and are **not available**: they await the
+public `SK_estimands()` entry point in `ScottKnottX` (v05). The
+table above --- estimands, odds ratios/ratios, differences,
+Holm-adjusted $p$-values over the declared family --- is the
+reportable comparison. Do not convert it into hand-made letters.
+
+## Step 5: what would change the design
+
+- **Viability assay** (e.g. tetrazolium on the censored seeds)
+  would let the denominator become viable seeds and separate
+  dormancy from death inside $1-d$ --- a different, often better,
+  estimand, declared in `GF_data(denominator = "viable")`.
+- **Longer assay** if the control's $d$ is flagged: duration is
+  planned with `GF_power()` (v08), not extended until the curve
+  "looks flat".
+- **More dishes, not more seeds per dish**, if intervals are too
+  wide for the ecological decision (v04, v08).
+
+## Common mistakes (case-specific)
+
+1. Calling $1-\hat d$ "dormancy" when viability was not assayed:
+   it is dormant + dead + too-slow, in unknown proportions.
+2. Comparing interpolated `t50` across treatments with very
+   different $d$ (selected-subset bias, Step 2).
+3. Headlining final percentages under heavy censoring because
+   "the control plateaued" --- check the flag, not the eyeball.
+4. Reporting letters that do not exist yet (Step 4).
+
+## Reporting checklist
+
+- [ ] Species/lot provenance (here: simulated, truth declared),
+  denominator and viability handling.
+- [ ] Design: CRD, dishes per treatment, seeds per dish,
+  inspections, duration, removals rule.
+- [ ] Pre-flight outcome; indices as description with methods.
+- [ ] Model estimands $d/e/b/P(14)$ with $t$ intervals (or
+  percentile flagged), flags honoured.
+- [ ] Contrasts with scales, Holm family, letters status stated.
+- [ ] Figure + alt text and matching `GF_table()`; session info.
+
+## References

@@ -1,0 +1,206 @@
+---
+title: "State of the Art: germinaFlow Among Germination Packages"
+output: rmarkdown::html_vignette
+bibliography: references.bib
+link-citations: true
+vignette: >
+  %\VignetteIndexEntry{State of the Art: germinaFlow Among Germination Packages}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>",
+                      fig.width = 7, fig.height = 5)
+has_drcte <- requireNamespace("drcte", quietly = TRUE)
+```
+
+## Positioning in one paragraph
+
+`germinaFlow` does not reimplement time-to-event or
+hydrothermal-time estimation, and it is not another index
+calculator. It is the **design-aware, auditable layer** over
+validated engines: the experimental design, unit and denominator
+are declared once and carried through indices, models,
+comparisons, bootstrap contexts, vigor, planning, tables and
+figures. The engines are `drcte` [@drcte; @onofri2022] and
+`drcSeedGerm` [@drcSeedGerm; @onofri2018] (`Suggests`, graceful
+degradation); the index tradition it complements is `GerminaR`
+[@lozanoIsla2019; @germinaR], `SeedCalc` [@seedcalc] and
+`germinationmetrics` [@germinationmetrics]. Name proximity to
+`GerminaR` is a search/citation hazard this vignette exists to
+disambiguate: different package, different question.
+
+Versions below were verified on CRAN on 2026-12-14 (Phase 1
+diagnosis): `drcte` 1.0.65, `drcSeedGerm` 1.0.1, `GerminaR`
+2.1.8, `SeedCalc` 2.0.0, `germinationmetrics` 0.1.10. Re-verify
+before quoting them in a manuscript; packages move.
+
+## What each package is for
+
+- **`drcte`** --- the time-to-event engine: interval-censored
+  likelihood, never-germinating fraction $d$, parameter structures
+  by group (`pmodels`), cluster-robust/permutation machinery by
+  unit (`units=`), restricted and unrestricted quantiles. If you
+  need a new distribution or a custom parameter structure, this
+  is the level to work at. What it does not know is your design:
+  blocks, factorials and strata are encoded by the user in group
+  labels and model formulas, with no declared unit/denominator
+  carried through reporting.
+- **`drcSeedGerm`** --- hydrotime/hydrothermal-time models on top
+  of `drcte`/`drc` [@onofri2018]. `GF_hydrothermal()` orchestrates
+  it with data-derived starts, declared bounds and design-aware
+  bootstrap (v06).
+- **`GerminaR`** --- indices, graphics, ANOVA-based comparisons of
+  indices and the interactive GerminaQuant app
+  [@lozanoIsla2019]. Excellent for index workflows and teaching;
+  the inference is ANOVA on indices/percentages, with the
+  censoring limits of v01/v02.
+- **`SeedCalc`** --- classical germination/emergence indices and
+  seedling vigor indices, in the Brazilian seed-science tradition
+  [@ranalSantana2006; @sako2001; @castan2018]. The vigor
+  definitions `GF_vigor()` follows come from this lineage; the
+  difference is aggregation to the declared unit with
+  between-unit intervals and the joint germination--vigor table.
+- **`germinationmetrics`** --- a broad index catalogue plus Hill
+  curve fitting on cumulative counts [@elKassaby2008]. Descriptive
+  curve, same caveat as `GF_curve()`: least squares on cumulative
+  totals is not censored inference.
+
+## Capability matrix (Phase 1 diagnosis, condensed)
+
+| Capability | drcte | drcSeedGerm | GerminaR | SeedCalc | germinationmetrics | germinaFlow |
+|:-----------|:-----:|:-----------:|:--------:|:--------:|:------------------:|:-----------:|
+| Interval censoring in likelihood | ● | ● | ○ | ○ | ○ | ● (via drcte) |
+| Never-germinating fraction $d$ | ● | ● | ○ | ○ | ◐ Hill asymptote | ● (via drcte) |
+| Declared design (block/factorial/unit/denominator) | ○ | ○ | ○ | ○ | ○ | ● |
+| Indices with between-unit intervals | ○ | ○ | ◐ | ◐ | ◐ | ● |
+| Bootstrap in declared contexts | ◐ unit | ◐ | ○ | ○ | ○ | ● |
+| Pre-flight censoring/identifiability | ○ | ○ | ○ | ○ | ○ | ● |
+| Hydrothermal-time parameters | ◐ | ● | ○ | ○ | ○ | ● (via drcSeedGerm) |
+| Vigor joined to germination, between-unit | ○ | ○ | ○ | ◐ indices | ○ | ● |
+| Grouping letters on estimands | ○ | ○ | ◐ ANOVA-based | ○ | ○ | ◐ pending `SK_estimands()` |
+| Planning/power with known truth | ○ | ○ | ○ | ○ | ○ | ● |
+| Consolidated table + alt-text figures | ○ | ○ | ◐ graphics | ○ | ◐ graphics | ● |
+
+● present, ◐ partial/indirect, ○ absent --- as verified
+2026-12-14; treat as a dated snapshot, not a permanent ranking.
+
+## The gaps germinaFlow was built to close
+
+The Phase 1 diagnosis recorded nine gaps (L1--L9): undeclared
+design; indices without between-unit uncertainty; no bootstrap
+contexts; no estimand grouping letters; no censoring/
+identifiability pre-flight; hydrothermal models without starting
+values or auditable reporting; vigor disconnected from
+germination; fragmented presentation without accessibility; and
+no known-truth examples. Each maps to a vignette here (v04, v01,
+v08, v05, v02, v06, v07, v00, and the simulated-truth discipline
+throughout). One gap remains open by design: letters await the
+public `SK_estimands()` entry point in `ScottKnottX` (v05) ---
+`germinaFlow` supplies theta/vcov on declared scales and does not
+reimplement Scott-Knott.
+
+## Executed cross-check: three readings of the same assay
+
+Simulated truth: A $d = 0.60$, $e = 4$; B $d = 0.90$, $e = 7$;
+$b = 3$; 6 dishes $\times$ 50 seeds, daily to day 14. The same
+data read as indices (description), Hill curve (description) and
+time-to-event model (inference):
+
+```{r crosscheck}
+library(germinaFlow)
+sim_cell <- function(d, e, b, nunits, n = 50, days = 14) {
+  do.call(rbind, lapply(seq_len(nunits), function(u) {
+    uu <- runif(n)
+    tt <- ifelse(uu < d, e * (uu / (d - uu))^(1 / b), Inf)
+    data.frame(unit_id = paste0("u", u), time = seq_len(days),
+               count = tabulate(ceiling(tt[tt <= days]), nbins = days),
+               n_seeds = n)
+  }))
+}
+set.seed(99)
+df <- do.call(rbind, Map(function(nm, p) {
+  z <- sim_cell(p[1], p[2], p[3], nunits = 6)
+  z$treatment <- nm; z$unit_id <- paste(nm, z$unit_id, sep = "-"); z
+}, c("A", "B"), list(c(0.60, 4, 3), c(0.90, 7, 3))))
+gf <- GF_data(df, design = ~ treatment)
+idx <- GF_indices(gf, B = 499, seed = 1)
+idx$summary[idx$summary$index %in% c("grp", "t50"),
+            c("cell", "index", "mean", "ci_lower", "ci_upper")]
+cv <- GF_curve(gf, B = 99, seed = 1)
+cv
+dg <- GF_tte_diag(gf)
+dg
+```
+
+```{r crosscheck-tte, eval=has_drcte}
+fit <- GF_tte(gf, B = 99, seed = 1)
+GF_table(fit)[GF_table(fit)$estimand %in% c("d", "e", "P(14)"),
+              c("cell", "estimand", "estimate", "ci_lower",
+                "ci_upper", "flag")]
+```
+
+The three readings disagree in instructive ways: final `grp`
+understates B's capacity (slow seeds censored), the Hill
+asymptote approximates $d$ without a censoring likelihood, the
+no-cure AFT median is inflated by the cure fraction it cannot
+represent, and only the time-to-event model separates $d$ from
+$e$ --- while flagging B's $d$ as not yet identified at day 14.
+Numerical equivalence of `GF_tte()` with `drcte::drmte()` called
+directly (maximum coefficient difference 0 in the Phase 3
+validation) is the orchestration contract: same engine, declared
+design around it.
+
+## Known limitations, collected
+
+Honest limitations are part of the state of the art, including
+ours:
+
+- **Letters pending** `SK_estimands()` in `ScottKnottX` (v05).
+- **Percentile defaults** in `GF_tte()`/`GF_indices()` undercover
+  (0.828 for $d$ at nominal 95%); $t$-inflated intervals (0.951)
+  are default in the newer functions; migration is a pending
+  maintainer decision (v08).
+- **Blocked/factorial coverage** below nominal even with $t$
+  (0.906/0.874; v04, v10).
+- **`HTTnorm.BS` weakly identified**; prefer HTTnorm.M (v06).
+- **No confirmatory coverage** for the $T_b \times \theta$
+  hydrothermal pair; report jointly (v06).
+- **No certification**: official lot decisions remain with
+  accredited laboratories and testing rules (v07).
+- Engines are `Suggests`: without `drcte`/`drcSeedGerm`,
+  modelling functions degrade gracefully and say what to install;
+  indices, diagnostics, vigor and tables still run.
+
+## Choosing a package
+
+- Indices for a report/teaching, app included: `GerminaR`,
+  `SeedCalc`, `germinationmetrics` --- cite the definitions you
+  used.
+- New time-to-event distribution/structure, engine-level work:
+  `drcte` (and `drcSeedGerm` for hydrothermal forms).
+- A designed assay (blocks/factorial, declared unit) where
+  capacity/speed/uniformity, uncertainty between units,
+  comparisons, vigor and planning must be auditable end to end:
+  `germinaFlow`, orchestrating the engines above.
+
+## Common mistakes
+
+1. Citing `germinaFlow` as `GerminaR` (or vice versa): check the
+   name, the authors and the estimands.
+2. Quoting the capability matrix without its verification date.
+3. Presenting Hill-asymptote or final percentage as $d$.
+4. Assuming orchestration means reimplementation: equivalence
+   with the engine is tested; cite both layers.
+
+## Reporting checklist
+
+- [ ] Packages and versions for every layer used (indices,
+  engine, design layer), with verification dates for comparisons.
+- [ ] Which package computed which number in the results table.
+- [ ] Limitations above stated where they touch the claims.
+- [ ] Definitions/formulas for indices; model/distribution for
+  estimands; design declaration for intervals.
+
+## References

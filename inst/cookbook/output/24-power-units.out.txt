@@ -1,0 +1,28 @@
+  units_per_cell seeds_per_unit power  mc_lower  mc_upper n_failed
+1              4             25 0.415 0.3459337 0.4866247        0
+2              4             50 0.470 0.3992329 0.5416695        0
+3              6             25 0.685 0.6157223 0.7486947        0
+4              6             50 0.765 0.7000381 0.8219293        0
+5              8             25 0.800 0.7377736 0.8531055        0
+6              8             50 0.870 0.8153477 0.9132916        0
+$units_per_cell
+[1] 8
+
+$seeds_per_unit
+[1] 25
+
+$duration
+[1] 10
+
+$power
+[1] 0.8
+
+$mc_lower
+[1] 0.7377736
+
+$mc_upper
+[1] 0.8531055
+
+$note
+[1] "Smallest scenario (ordered by units, then seeds, then duration) reaching power >= 0.80; Monte Carlo interval [0.738, 0.853] -- confirm with larger NREP before committing resources."
+

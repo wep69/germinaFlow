@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1700" viewBox="0 0 1200 1700">
+<rect width="1200" height="1700" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1200" height="14" rx="0" fill="#56B4E9" stroke="none" stroke-width="1"/>
+<text x="48" y="58" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="bold" text-anchor="start">INFOGRAFICO 14 / 24</text>
+<text x="1152" y="58" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1F7FB8" font-weight="bold" text-anchor="end">Comparacao e incerteza</text>
+<text x="48" y="118" font-family="DejaVu Sans, sans-serif" font-size="37" fill="#1A1A1A" font-weight="bold" text-anchor="start">Cobertura de IC: percentil subcobre, t corrige</text>
+<text x="48" y="166" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#555555" font-weight="normal" text-anchor="start" font-style="italic">Com poucas unidades, o percentil promete 95% e entrega 83%</text>
+<line x1="48" y1="211" x2="1152" y2="211" stroke="#CCCCCC" stroke-width="2"/>
+<rect x="48" y="231" width="10" height="24" rx="0" fill="#1F7FB8" stroke="none" stroke-width="1"/>
+<text x="68" y="251" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1F7FB8" font-weight="bold" text-anchor="start">COBERTURA MEDIDA (NOMINAL 0,95)</text>
+<text x="48" y="317" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#1A1A1A" font-weight="normal" text-anchor="start">percentil: d</text>
+<rect x="478" y="295" width="564" height="34" rx="4" fill="#EEEEEE" stroke="none" stroke-width="1"/>
+<rect x="478" y="295" width="467" height="34" rx="4" fill="#D55E00" stroke="none" stroke-width="1"/>
+<text x="1054" y="317" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#1A1A1A" font-weight="bold" text-anchor="start">0,828</text>
+<text x="48" y="371" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#1A1A1A" font-weight="normal" text-anchor="start">percentil: e</text>
+<rect x="478" y="349" width="564" height="34" rx="4" fill="#EEEEEE" stroke="none" stroke-width="1"/>
+<rect x="478" y="349" width="471" height="34" rx="4" fill="#D55E00" stroke="none" stroke-width="1"/>
+<text x="1054" y="371" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#1A1A1A" font-weight="bold" text-anchor="start">0,835</text>
+<text x="48" y="425" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#1A1A1A" font-weight="normal" text-anchor="start">percentil: P(14)</text>
+<rect x="478" y="403" width="564" height="34" rx="4" fill="#EEEEEE" stroke="none" stroke-width="1"/>
+<rect x="478" y="403" width="465" height="34" rx="4" fill="#D55E00" stroke="none" stroke-width="1"/>
+<text x="1054" y="425" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#1A1A1A" font-weight="bold" text-anchor="start">0,825</text>
+<text x="48" y="479" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#1A1A1A" font-weight="normal" text-anchor="start">t-inflado: d</text>
+<rect x="478" y="457" width="564" height="34" rx="4" fill="#EEEEEE" stroke="none" stroke-width="1"/>
+<rect x="478" y="457" width="536" height="34" rx="4" fill="#009E73" stroke="none" stroke-width="1"/>
+<text x="1054" y="479" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#1A1A1A" font-weight="bold" text-anchor="start">0,951</text>
+<text x="48" y="533" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#1A1A1A" font-weight="normal" text-anchor="start">t-inflado: e</text>
+<rect x="478" y="511" width="564" height="34" rx="4" fill="#EEEEEE" stroke="none" stroke-width="1"/>
+<rect x="478" y="511" width="524" height="34" rx="4" fill="#009E73" stroke="none" stroke-width="1"/>
+<text x="1054" y="533" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#1A1A1A" font-weight="bold" text-anchor="start">0,929</text>
+<text x="48" y="587" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#1A1A1A" font-weight="normal" text-anchor="start">t-inflado: P(14)</text>
+<rect x="478" y="565" width="564" height="34" rx="4" fill="#EEEEEE" stroke="none" stroke-width="1"/>
+<rect x="478" y="565" width="529" height="34" rx="4" fill="#009E73" stroke="none" stroke-width="1"/>
+<text x="1054" y="587" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#1A1A1A" font-weight="bold" text-anchor="start">0,938</text>
+<line x1="1014" y1="287" x2="1014" y2="605" stroke="#D55E00" stroke-width="2.5" stroke-dasharray="6 4"/>
+<text x="1014" y="633" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#D55E00" font-weight="bold" text-anchor="middle">nominal 0,95</text>
+<circle cx="54" cy="657" r="5" fill="#1F7FB8"/>
+<text x="76" y="663" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">Com 4 unidades/celula (o padrao da area), o percentil cai para 0,77-0,83; o t-inflado</text>
+<text x="76" y="694" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">fica em 0,949 para d.</text>
+<circle cx="54" cy="725" r="5" fill="#1F7FB8"/>
+<text x="76" y="731" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">Funcoes novas nascem com t-inflado; migrar o padrao percentil de GF_tte()/GF_indices()</text>
+<text x="76" y="762" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">muda numeros e e decisao registrada pendente.</text>
+<circle cx="54" cy="793" r="5" fill="#1F7FB8"/>
+<text x="76" y="799" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">Subcobertura medida e documentada vale mais que cobertura presumida.</text>
+<rect x="48" y="832" width="10" height="24" rx="0" fill="#1F7FB8" stroke="none" stroke-width="1"/>
+<text x="68" y="852" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1F7FB8" font-weight="bold" text-anchor="start">O QUE FAZER COM ISSO</text>
+<circle cx="54" cy="890" r="5" fill="#1F7FB8"/>
+<text x="76" y="896" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">Prefira o intervalo t-inflado com poucas unidades; percentil so com replicacao folgada.</text>
+<circle cx="54" cy="927" r="5" fill="#1F7FB8"/>
+<text x="76" y="933" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">Reporte o metodo de IC junto do intervalo: &#x27;IC95 t-inflado (bootstrap de unidades, B =</text>
+<text x="76" y="964" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">...)&#x27; .</text>
+<circle cx="54" cy="995" r="5" fill="#1F7FB8"/>
+<text x="76" y="1001" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">Cobertura e propriedade do procedimento, medida por simulacao — nao promessa de cada</text>
+<text x="76" y="1032" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">IC.</text>
+<rect x="48" y="1065" width="10" height="24" rx="0" fill="#1F7FB8" stroke="none" stroke-width="1"/>
+<text x="68" y="1085" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1F7FB8" font-weight="bold" text-anchor="start">FUNCOES RELACIONADAS</text>
+<rect x="48" y="1125" width="152" height="40" rx="8" fill="#FFFFFF" stroke="#1F7FB8" stroke-width="1.8"/>
+<text x="124" y="1152" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#1F7FB8" font-weight="bold" text-anchor="middle">GF_compare()</text>
+<rect x="214" y="1125" width="172" height="40" rx="8" fill="#FFFFFF" stroke="#1F7FB8" stroke-width="1.8"/>
+<text x="300" y="1152" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#1F7FB8" font-weight="bold" text-anchor="middle">GF_bootstrap()</text>
+<rect x="400" y="1125" width="111" height="40" rx="8" fill="#FFFFFF" stroke="#1F7FB8" stroke-width="1.8"/>
+<text x="456" y="1152" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#1F7FB8" font-weight="bold" text-anchor="middle">GF_tte()</text>
+<rect x="525" y="1125" width="152" height="40" rx="8" fill="#FFFFFF" stroke="#1F7FB8" stroke-width="1.8"/>
+<text x="601" y="1152" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#1F7FB8" font-weight="bold" text-anchor="middle">GF_indices()</text>
+<text x="48" y="1183" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="start">Ver tambem: infografico(s) 13, 15.</text>
+<line x1="48" y1="1482" x2="1152" y2="1482" stroke="#CCCCCC" stroke-width="2"/>
+<rect x="48" y="1498" width="210" height="36" rx="8" fill="#009E73" stroke="none" stroke-width="1"/>
+<text x="153" y="1523" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#FFFFFF" font-weight="bold" text-anchor="middle">QUANTITATIVO</text>
+<text x="278" y="1523" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="start">Numeros congelados dos relatorios das Fases 2-6; fonte abaixo e no catalogo.</text>
+<text x="48" y="1564" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#555555" font-weight="normal" text-anchor="start">Fonte: FASE4-relatorio.md secao 2: DIC agrupado, percentil d 0,828 [0,805-0,850], e 0,835, b 0,836, P(14) 0,825; t-inflado d</text>
+<text x="48" y="1584" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#555555" font-weight="normal" text-anchor="start">0,951, e 0,929, b 0,933, P(14) 0,938 (B = 99; NREP = 200 nos cenarios principais).</text>
+<text x="48" y="1676" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#555555" font-weight="normal" text-anchor="start">germinaFlow 0.5.0 - GF_compare(); GF_bootstrap(); GF_tte(); GF_indices()</text>
+<text x="1152" y="1676" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#555555" font-weight="normal" text-anchor="end">2026-12-14</text>
+</svg>

@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1700" viewBox="0 0 1200 1700">
+<rect width="1200" height="1700" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1200" height="14" rx="0" fill="#CC79A7" stroke="none" stroke-width="1"/>
+<text x="48" y="58" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="bold" text-anchor="start">INFOGRAFICO 21 / 24</text>
+<text x="1152" y="58" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#A85B8A" font-weight="bold" text-anchor="end">Relato e pacote</text>
+<text x="48" y="118" font-family="DejaVu Sans, sans-serif" font-size="37" fill="#1A1A1A" font-weight="bold" text-anchor="start">Tabelas, graficos e alt text auditaveis</text>
+<text x="48" y="166" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#555555" font-weight="normal" text-anchor="start" font-style="italic">GF_table() e a versao textual; GF_plot() e editavel; alt text vem dos dados</text>
+<line x1="48" y1="211" x2="1152" y2="211" stroke="#CCCCCC" stroke-width="2"/>
+<rect x="48" y="231" width="10" height="24" rx="0" fill="#A85B8A" stroke="none" stroke-width="1"/>
+<text x="68" y="251" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#A85B8A" font-weight="bold" text-anchor="start">TRES VISTAS DO MESMO OBJETO</text>
+<rect x="48" y="295" width="345" height="142" rx="10" fill="#F7F7F7" stroke="#CCCCCC" stroke-width="1"/>
+<rect x="48" y="295" width="345" height="8" rx="3" fill="#0072B2" stroke="none" stroke-width="1"/>
+<text x="62" y="333" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#1A1A1A" font-weight="bold" text-anchor="start">GF_table()</text>
+<text x="62" y="363" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="start">formato longo unificado:</text>
+<text x="62" y="386" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="start">estimativa, IC, metodo, n, flag</text>
+<line x1="397" y1="366" x2="423" y2="366" stroke="#555555" stroke-width="2.5"/>
+<line x1="423" y1="366" x2="413" y2="372" stroke="#555555" stroke-width="2.5"/>
+<line x1="423" y1="366" x2="413" y2="360" stroke="#555555" stroke-width="2.5"/>
+<rect x="427" y="295" width="345" height="142" rx="10" fill="#F7F7F7" stroke="#CCCCCC" stroke-width="1"/>
+<rect x="427" y="295" width="345" height="8" rx="3" fill="#009E73" stroke="none" stroke-width="1"/>
+<text x="441" y="333" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#1A1A1A" font-weight="bold" text-anchor="start">GF_plot()</text>
+<text x="441" y="363" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="start">ggplot editavel, Okabe-Ito +</text>
+<text x="441" y="386" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="start">forma/linha, banda entre</text>
+<text x="441" y="409" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="start">unidades</text>
+<line x1="777" y1="366" x2="803" y2="366" stroke="#555555" stroke-width="2.5"/>
+<line x1="803" y1="366" x2="792" y2="372" stroke="#555555" stroke-width="2.5"/>
+<line x1="803" y1="366" x2="792" y2="360" stroke="#555555" stroke-width="2.5"/>
+<rect x="807" y="295" width="345" height="142" rx="10" fill="#F7F7F7" stroke="#CCCCCC" stroke-width="1"/>
+<rect x="807" y="295" width="345" height="8" rx="3" fill="#CC79A7" stroke="none" stroke-width="1"/>
+<text x="821" y="333" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#1A1A1A" font-weight="bold" text-anchor="start">alt text</text>
+<text x="821" y="363" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="start">gerado dos dados desenhados;</text>
+<text x="821" y="386" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="start">sidecar .alt.txt ao salvar</text>
+<circle cx="54" cy="461" r="5" fill="#A85B8A"/>
+<text x="76" y="467" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">Numeros copiados dos objetos, nunca recomputados com outro metodo; cada coluna definida</text>
+<text x="76" y="498" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">em atributos da tabela.</text>
+<circle cx="54" cy="529" r="5" fill="#A85B8A"/>
+<text x="76" y="535" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">Flags explicitos: d nao identificado, parametro no bordo, indice indefinido com motivo,</text>
+<text x="76" y="566" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">IC degenerado, contexto nao-inferencial.</text>
+<circle cx="54" cy="597" r="5" fill="#A85B8A"/>
+<text x="76" y="603" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">Floresta de contrastes: referencia 1 para OR/razao, 0 para diferenca; excluidos citados</text>
+<text x="76" y="634" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">na caption.</text>
+<circle cx="54" cy="665" r="5" fill="#A85B8A"/>
+<text x="76" y="671" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">Indefinido aparece como linha anotada na figura — nunca omitido em silencio.</text>
+<rect x="48" y="704" width="10" height="24" rx="0" fill="#A85B8A" stroke="none" stroke-width="1"/>
+<text x="68" y="724" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#A85B8A" font-weight="bold" text-anchor="start">ACESSIBILIDADE NA PRATICA</text>
+<circle cx="54" cy="762" r="5" fill="#A85B8A"/>
+<text x="76" y="768" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">Alt text carrega valores por celula/estimando: quem nao ve a figura le o mesmo numero.</text>
+<circle cx="54" cy="799" r="5" fill="#A85B8A"/>
+<text x="76" y="805" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">GF_save_plot() escreve o sidecar .alt.txt ao lado do PNG/PDF/SVG — arquive os dois</text>
+<text x="76" y="836" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">juntos.</text>
+<circle cx="54" cy="867" r="5" fill="#A85B8A"/>
+<text x="76" y="873" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">Mais de 8 series: cores deixam de ser Okabe-Ito e o pacote avisa; facete ou filtre.</text>
+<rect x="48" y="906" width="10" height="24" rx="0" fill="#A85B8A" stroke="none" stroke-width="1"/>
+<text x="68" y="926" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#A85B8A" font-weight="bold" text-anchor="start">FUNCOES RELACIONADAS</text>
+<rect x="48" y="966" width="132" height="40" rx="8" fill="#FFFFFF" stroke="#A85B8A" stroke-width="1.8"/>
+<text x="114" y="993" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#A85B8A" font-weight="bold" text-anchor="middle">GF_table()</text>
+<rect x="194" y="966" width="121" height="40" rx="8" fill="#FFFFFF" stroke="#A85B8A" stroke-width="1.8"/>
+<text x="254" y="993" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#A85B8A" font-weight="bold" text-anchor="middle">GF_plot()</text>
+<rect x="329" y="966" width="213" height="40" rx="8" fill="#FFFFFF" stroke="#A85B8A" stroke-width="1.8"/>
+<text x="436" y="993" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#A85B8A" font-weight="bold" text-anchor="middle">GF_plot_alt_text()</text>
+<rect x="556" y="966" width="172" height="40" rx="8" fill="#FFFFFF" stroke="#A85B8A" stroke-width="1.8"/>
+<text x="642" y="993" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#A85B8A" font-weight="bold" text-anchor="middle">GF_save_plot()</text>
+<text x="48" y="1024" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="start">Ver tambem: infografico(s) 24, 22.</text>
+<rect x="48" y="1060" width="1104" height="65" rx="10" fill="#F7F7F7" stroke="#CC79A7" stroke-width="2"/>
+<rect x="48" y="1060" width="10" height="65" rx="4" fill="#CC79A7" stroke="none" stroke-width="1"/>
+<text x="80" y="1098" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="bold" text-anchor="start">Figura densa demais? A tabela e o alt text sao autoritativos; a figura e o panorama.</text>
+<line x1="48" y1="1536" x2="1152" y2="1536" stroke="#CCCCCC" stroke-width="2"/>
+<rect x="48" y="1552" width="210" height="36" rx="8" fill="#555555" stroke="none" stroke-width="1"/>
+<text x="153" y="1577" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#FFFFFF" font-weight="bold" text-anchor="middle">ESQUEMATICO</text>
+<text x="278" y="1577" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="start">Diagrama conceitual: sem valores numericos de ensaio.</text>
+<text x="48" y="1676" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#555555" font-weight="normal" text-anchor="start">germinaFlow 0.5.0 - GF_table(); GF_plot(); GF_plot_alt_text(); GF_save_plot()</text>
+<text x="1152" y="1676" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#555555" font-weight="normal" text-anchor="end">2026-12-14</text>
+</svg>

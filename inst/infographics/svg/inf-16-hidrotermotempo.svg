@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1700" viewBox="0 0 1200 1700">
+<rect width="1200" height="1700" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1200" height="14" rx="0" fill="#E69F00" stroke="none" stroke-width="1"/>
+<text x="48" y="58" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="bold" text-anchor="start">INFOGRAFICO 16 / 24</text>
+<text x="1152" y="58" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#A66E00" font-weight="bold" text-anchor="end">Hidrotermotempo, vigor e poder</text>
+<text x="48" y="118" font-family="DejaVu Sans, sans-serif" font-size="37" fill="#1A1A1A" font-weight="bold" text-anchor="start">Hidrotermotempo: Tb, Psi_b(50) e theta_HT</text>
+<text x="48" y="166" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#555555" font-weight="normal" text-anchor="start" font-style="italic">Limiares fisiologicos, nao so curvas ajustadas</text>
+<line x1="48" y1="211" x2="1152" y2="211" stroke="#CCCCCC" stroke-width="2"/>
+<rect x="48" y="231" width="10" height="24" rx="0" fill="#A66E00" stroke="none" stroke-width="1"/>
+<text x="68" y="251" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#A66E00" font-weight="bold" text-anchor="start">DOIS LIMIARES E UMA CONSTANTE</text>
+<rect x="48" y="295" width="1104" height="360" rx="10" fill="#F7F7F7" stroke="#CCCCCC" stroke-width="1"/>
+<text x="338" y="335" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#0072B2" font-weight="bold" text-anchor="middle">Hidrotempo</text>
+<line x1="128" y1="355" x2="128" y2="595" stroke="#555555" stroke-width="1.5"/>
+<line x1="128" y1="595" x2="548" y2="595" stroke="#555555" stroke-width="1.5"/>
+<text x="338" y="625" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="middle">potencial hidrico Psi (MPa)</text>
+<text x="120" y="369" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="end">taxa 1/t50</text>
+<polyline points="204,595 296,534 380,479 464,424 535,377" fill="none" stroke="#0072B2" stroke-width="4"/>
+<circle cx="204" cy="595" r="7" fill="#0072B2" stroke="none" stroke-width="1"/>
+<circle cx="296" cy="534" r="7" fill="#0072B2" stroke="none" stroke-width="1"/>
+<circle cx="380" cy="479" r="7" fill="#0072B2" stroke="none" stroke-width="1"/>
+<circle cx="464" cy="424" r="7" fill="#0072B2" stroke="none" stroke-width="1"/>
+<circle cx="535" cy="377" r="7" fill="#0072B2" stroke="none" stroke-width="1"/>
+<line x1="204" y1="595" x2="204" y2="535" stroke="#D55E00" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="204" y="651" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#D55E00" font-weight="bold" text-anchor="middle">Psi_b(50)</text>
+<text x="862" y="335" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#009E73" font-weight="bold" text-anchor="middle">Termotempo (subotimo)</text>
+<line x1="652" y1="355" x2="652" y2="595" stroke="#555555" stroke-width="1.5"/>
+<line x1="652" y1="595" x2="1072" y2="595" stroke="#555555" stroke-width="1.5"/>
+<text x="862" y="625" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="middle">temperatura T</text>
+<text x="644" y="369" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="end">taxa 1/t50</text>
+<polyline points="715,595 820,532 925,469 1030,406" fill="none" stroke="#009E73" stroke-width="4"/>
+<circle cx="715" cy="595" r="7" fill="#009E73" stroke="none" stroke-width="1"/>
+<circle cx="820" cy="532" r="7" fill="#009E73" stroke="none" stroke-width="1"/>
+<circle cx="925" cy="469" r="7" fill="#009E73" stroke="none" stroke-width="1"/>
+<circle cx="1030" cy="406" r="7" fill="#009E73" stroke="none" stroke-width="1"/>
+<line x1="715" y1="595" x2="715" y2="535" stroke="#D55E00" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="715" y="651" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#D55E00" font-weight="bold" text-anchor="middle">T_b</text>
+<circle cx="54" cy="679" r="5" fill="#A66E00"/>
+<text x="76" y="685" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">Psi_b(50): potencial hidrico base mediano — abaixo dele, metade da fracao germinavel</text>
+<text x="76" y="716" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">nao germina.</text>
+<circle cx="54" cy="747" r="5" fill="#A66E00"/>
+<text x="76" y="753" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">Tb: temperatura base — abaixo dela, a taxa de germinacao zera no regime subotimo.</text>
+<circle cx="54" cy="784" r="5" fill="#A66E00"/>
+<text x="76" y="790" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">theta_HT: constante hidrotermal — o acumulo (Psi - Psi_b)(T - Tb) x tempo necessario</text>
+<text x="76" y="821" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">para germinar.</text>
+<circle cx="54" cy="852" r="5" fill="#A66E00"/>
+<text x="76" y="858" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">Parametrizacao sem confusao: Psi_b (limiar) nao e Psi_b(50); o derivado Psi_b(50) =</text>
+<text x="76" y="889" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">Psi_b + sigma*log(2) tem IC proprio e rotulo.</text>
+<rect x="48" y="922" width="10" height="24" rx="0" fill="#A66E00" stroke="none" stroke-width="1"/>
+<text x="68" y="942" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#A66E00" font-weight="bold" text-anchor="start">DESENHO DO ENSAIO HIDROTERMAL</text>
+<circle cx="54" cy="980" r="5" fill="#A66E00"/>
+<text x="76" y="986" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">Cruze niveis de Psi e T: sem cruzamento, limiares se confundem e as guardas avisam.</text>
+<circle cx="54" cy="1017" r="5" fill="#A66E00"/>
+<text x="76" y="1023" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">Faixa estreita de Psi/T extrapola Tb e Psi_b(50): o pacote sinaliza parametro</text>
+<text x="76" y="1054" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">extrapolado.</text>
+<circle cx="54" cy="1085" r="5" fill="#A66E00"/>
+<text x="76" y="1091" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">Variantes oferecidas sao as que os modelos suportam com starts/bounds defensaveis;</text>
+<text x="76" y="1122" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">excluidas tem motivo executado.</text>
+<rect x="48" y="1155" width="10" height="24" rx="0" fill="#A66E00" stroke="none" stroke-width="1"/>
+<text x="68" y="1175" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#A66E00" font-weight="bold" text-anchor="start">FUNCOES RELACIONADAS</text>
+<rect x="48" y="1215" width="203" height="40" rx="8" fill="#FFFFFF" stroke="#A66E00" stroke-width="1.8"/>
+<text x="150" y="1242" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#A66E00" font-weight="bold" text-anchor="middle">GF_hydrothermal()</text>
+<text x="48" y="1273" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="start">Ver tambem: infografico(s) 17, 23.</text>
+<rect x="48" y="1309" width="1104" height="94" rx="10" fill="#F7F7F7" stroke="#E69F00" stroke-width="2"/>
+<rect x="48" y="1309" width="10" height="94" rx="4" fill="#E69F00" stroke="none" stroke-width="1"/>
+<text x="80" y="1347" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="bold" text-anchor="start">Starts derivados dos dados, multi-start com logLik e bounds fisiologicos</text>
+<text x="80" y="1376" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="bold" text-anchor="start">registrados: parametro no bordo sai como nao identificado, nunca como pontual.</text>
+<line x1="48" y1="1536" x2="1152" y2="1536" stroke="#CCCCCC" stroke-width="2"/>
+<rect x="48" y="1552" width="210" height="36" rx="8" fill="#555555" stroke="none" stroke-width="1"/>
+<text x="153" y="1577" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#FFFFFF" font-weight="bold" text-anchor="middle">ESQUEMATICO</text>
+<text x="278" y="1577" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="start">Diagrama conceitual: sem valores numericos de ensaio.</text>
+<text x="48" y="1676" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#555555" font-weight="normal" text-anchor="start">germinaFlow 0.5.0 - GF_hydrothermal()</text>
+<text x="1152" y="1676" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#555555" font-weight="normal" text-anchor="end">2026-12-14</text>
+</svg>

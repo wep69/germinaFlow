@@ -1,0 +1,6 @@
+   treatment cell index     mean       sd n_units n_defined ci_lower ci_upper
+1          A    A   grp 60.86957  8.24942       6         6 53.94928 66.34058
+17         B    B   grp 86.23188 10.07220       6         6 78.98551 92.75362
+   conf.level    method  B B.used B.failed seed
+1        0.95 bootstrap 99     99        0    1
+17       0.95 bootstrap 99     99        0    1

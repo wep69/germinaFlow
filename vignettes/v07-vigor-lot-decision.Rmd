@@ -1,0 +1,206 @@
+---
+title: "Vigor and the Seed-Lot Decision"
+output: rmarkdown::html_vignette
+bibliography: references.bib
+link-citations: true
+vignette: >
+  %\VignetteIndexEntry{Vigor and the Seed-Lot Decision}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>",
+                      fig.width = 7, fig.height = 5)
+has_drcte <- requireNamespace("drcte", quietly = TRUE)
+```
+
+## Germination is capacity; vigor is performance
+
+Two lots can both germinate 90% and differ decisively in the
+field: seedling growth rate and uniformity --- vigor --- separate
+lots that capacity cannot [@sako2001; @castan2018; @farooq2005].
+The statistical trap is the same as everywhere in this package:
+seedlings are measured one by one, but the lot/treatment was
+applied to the roll or dish. `GF_vigor()` therefore aggregates
+seedling shoot/root lengths **to the experimental unit first**
+(Sako/Castan growth, uniformity and vigor indices per unit), then
+summarises per design cell with between-unit intervals
+($t$-inflated bootstrap by default), and joins capacity, speed,
+uniformity and vigor per cell with trait correlations estimated
+**between units**.
+
+It does not certify lots. Official vigor/lot decisions follow
+accredited laboratory rules; this package quantifies the indices
+and their uncertainty so the decision --- whoever's rules govern
+it --- is made on honest numbers.
+
+## Learning objectives
+
+1. compute growth/uniformity/vigor indices per unit and per cell;
+2. join vigor to germination estimands and read between-unit
+   correlations (pooled vs cell-centred);
+3. handle units with no seedlings (`NA` with reason) and state
+   what a lot decision can and cannot claim.
+
+## Data: simulated, truth declared
+
+Scarification experiment (CRD, 6 dishes $\times$ 25 seeds, daily
+to day 14): control germinable fraction 0.35 with mean seedling
+total length 3.5 cm; scarified 0.85 and 6 cm. Seedling lengths are
+simulated per germinated seed, so units with more germination
+contribute more seedlings --- exactly the imbalance that makes
+seedling-level pooling wrong.
+
+```{r simulate}
+library(germinaFlow)
+set.seed(20261215)
+eco <- do.call(rbind, lapply(
+  list(control = c(0.35, 3.5), scarified = c(0.85, 6)),
+  function(p) do.call(rbind, lapply(1:6, function(u) {
+    g <- rbinom(1, 25, p[1])
+    tt <- ceiling(rlnorm(g, log(5), 0.4))
+    data.frame(unit = u, time = 1:14,
+               count = tabulate(tt[tt <= 14], nbins = 14),
+               n_seeds = 25, g = g, len = p[2])
+  }))))
+eco$treatment <- rep(c("control", "scarified"), each = 6 * 14)
+eco$unit_id <- paste(eco$treatment, eco$unit, sep = "-")
+gf <- GF_data(eco[, c("unit_id", "treatment", "time", "count",
+                      "n_seeds")], design = ~ treatment)
+units_eco <- unique(eco[, c("unit_id", "g", "len")])
+seedlings <- do.call(rbind, lapply(seq_len(nrow(units_eco)),
+  function(i) {
+    n <- units_eco$g[i]
+    if (n == 0) return(NULL)
+    total <- rlnorm(n, log(units_eco$len[i]), 0.25)
+    frac <- 0.38 + 0.02 * ((seq_len(n) + i) %% 3)
+    data.frame(unit_id = units_eco$unit_id[i],
+               shoot = total * frac, root = total * (1 - frac))
+  }))
+nrow(seedlings)
+```
+
+## Step 1: vigor per unit, then per cell
+
+```{r vigor}
+vig <- GF_vigor(seedlings, data = gf,
+                indices = GF_indices(gf, B = 499, seed = 1),
+                B = 499, seed = 1)
+vig$by_unit[, c("unit_id", "n_measured", "mean_shoot", "mean_root",
+                "growth_index", "uniformity_1", "vigor_index")]
+vig$summary[vig$summary$index %in% c("growth_index", "vigor_index"),
+            c("cell", "index", "mean", "ci_lower", "ci_upper",
+              "n_units", "ci_method")]
+```
+
+The growth index weights root over shoot
+($100\,(0.9\,\bar L_{root} + 0.1\,\bar L_{shoot})$ by default,
+`wr`/`wg` declared and recorded, following Sako et al.
+[-@sako2001] as adopted by Castan et al. [-@castan2018]);
+uniformity penalises within-unit length dispersion; the vigor
+index combines them. Change the weights and you change the
+estimand --- report them. A unit with no measured seedlings gets
+`NA` with a recorded reason in `$undefined`, never a zero vigor
+that would punish a cell twice for the same non-germination.
+
+```{r read-vigor, echo=FALSE}
+s <- vig$summary
+get <- function(cell, ix) s$mean[s$cell == cell & s$index == ix]
+```
+
+Mean vigor index is `r sprintf("%.0f", get("control","vigor_index"))`
+(control) vs `r sprintf("%.0f", get("scarified","vigor_index"))`
+(scarified), with between-unit intervals in the table --- the
+decision-relevant statement is the interval, not the ranking of
+two means from 6 dishes.
+
+## Step 2: the joint table --- capacity, speed, uniformity, vigor
+
+```{r joint}
+vig$joint
+GF_plot(vig, type = "joint")
+```
+
+The joint table puts germination estimands (from the supplied
+indices/time-to-event object, with **their** interval method
+labelled per row) next to vigor indices per cell. A lot decision
+reads across the row: capacity adequate but vigor low is a
+different lot from capacity low but seedlings vigorous, and
+neither is visible in germinability alone.
+
+## Step 3: correlations between units --- pooled is inflated
+
+```{r correlations}
+GF_table(vig, what = "correlations")[, c("estimand", "estimate",
+                                        "ci_lower", "ci_upper",
+                                        "flag")]
+GF_plot(vig, type = "correlations")
+```
+
+Correlations are estimated between units. Read the pooled and
+cell-centred versions together: pooling across treatments lets
+the treatment difference manufacture correlation (in the Phase 5
+validation, pooled $r = 0.939$ vs cell-centred $r = 0.544$ for
+vigor $\times$ germinability --- the pooled number mostly says
+"scarified differs from control", which we knew). The
+cell-centred correlation is the within-cell trait association;
+headline that one, or label the pooled one as confounded by
+design.
+
+## Step 4: comparing lots
+
+`GF_compare()` works on vigor objects with the same machinery as
+v05 (unit bootstrap, $t$ intervals, declared Holm family):
+
+```{r compare}
+cmp <- GF_compare(vig, estimands = c("growth_index",
+                                     "vigor_index"), seed = 1)
+cmp$contrasts[, c("estimand", "contrast", "difference",
+                  "difference_ci_lower", "difference_ci_upper",
+                  "p_adjusted")]
+```
+
+Grouping letters over vigor estimands are pending the same
+`SK_estimands()` entry point in `ScottKnottX` as in v05; report
+contrasts and intervals meanwhile, and do not hand-assign
+letters.
+
+## What a lot decision can claim
+
+With 6 units per cell, intervals are wide and that is the truth
+of the design: the assay can support "scarified exceeds control
+in vigor by an amount compatible with [interval]" and cannot
+support a fine ranking of similar lots. If the decision needs
+finer resolution, the answer is more units (v08), not seedling-
+level pooling. And no index here substitutes for the official
+test rules that define normal seedlings and lot tolerances.
+
+## Common mistakes
+
+1. **Pooling seedlings** across units for means/intervals:
+   pseudoreplication with extra steps (v04).
+2. **Zero vigor for empty units**, or dropping them silently:
+   `NA` with reason, `n_measured` reported.
+3. **Undeclared index weights** (`wr`, `wg`, uniformity variant,
+   length unit): the estimand is undefined without them.
+4. **Pooled trait correlations** headlined as biology when they
+   are treatment differences in disguise.
+5. **Certification language** ("lot approved") from research
+   indices: quantify, do not certify.
+
+## Reporting checklist
+
+- [ ] Seedlings measured per unit, length unit, shoot/root/total
+  definitions, measurement timing.
+- [ ] Index formulas/weights (`wr`, `wg`, uniformity variant) as
+  recorded.
+- [ ] Per-cell vigor means with between-unit intervals, method,
+  $B$, seed; undefined units and reasons.
+- [ ] Joint capacity/speed/uniformity/vigor table with interval
+  method labelled per source.
+- [ ] Correlations: pooled vs cell-centred labelled; between-unit
+  basis stated.
+- [ ] Decision claim matched to interval width and units per cell.
+
+## References

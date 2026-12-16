@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1700" viewBox="0 0 1200 1700">
+<rect width="1200" height="1700" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1200" height="14" rx="0" fill="#CC79A7" stroke="none" stroke-width="1"/>
+<text x="48" y="58" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="bold" text-anchor="start">INFOGRAFICO 24 / 24</text>
+<text x="1152" y="58" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#A85B8A" font-weight="bold" text-anchor="end">Relato e pacote</text>
+<text x="48" y="118" font-family="DejaVu Sans, sans-serif" font-size="37" fill="#1A1A1A" font-weight="bold" text-anchor="start">Checklist de relato de um ensaio de germinacao</text>
+<text x="48" y="166" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#555555" font-weight="normal" text-anchor="start" font-style="italic">O que o leitor precisa para reproduzir e julgar</text>
+<line x1="48" y1="211" x2="1152" y2="211" stroke="#CCCCCC" stroke-width="2"/>
+<rect x="48" y="231" width="10" height="24" rx="0" fill="#A85B8A" stroke="none" stroke-width="1"/>
+<text x="68" y="251" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#A85B8A" font-weight="bold" text-anchor="start">ANTES DE SUBMETER, CONFIRA</text>
+<rect x="48" y="275" width="26" height="26" rx="5" fill="#FFFFFF" stroke="#009E73" stroke-width="2.5"/>
+<polyline points="53,287 59,294 70,279" fill="none" stroke="#009E73" stroke-width="3.5"/>
+<text x="88" y="295" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#1A1A1A" font-weight="normal" text-anchor="start">Delineamento, unidade experimental e</text>
+<text x="88" y="319" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#1A1A1A" font-weight="normal" text-anchor="start">denominador declarados</text>
+<rect x="600" y="275" width="26" height="26" rx="5" fill="#FFFFFF" stroke="#009E73" stroke-width="2.5"/>
+<polyline points="605,287 611,294 622,279" fill="none" stroke="#009E73" stroke-width="3.5"/>
+<text x="640" y="295" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#1A1A1A" font-weight="normal" text-anchor="start">Inspecoes e duracao; plato observado ou</text>
+<text x="640" y="319" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#1A1A1A" font-weight="normal" text-anchor="start">P(t_fim) reportado</text>
+<rect x="48" y="337" width="26" height="26" rx="5" fill="#FFFFFF" stroke="#009E73" stroke-width="2.5"/>
+<polyline points="53,349 59,356 70,341" fill="none" stroke="#009E73" stroke-width="3.5"/>
+<text x="88" y="357" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#1A1A1A" font-weight="normal" text-anchor="start">Regra de remocoes e fracao censurada</text>
+<rect x="600" y="337" width="26" height="26" rx="5" fill="#FFFFFF" stroke="#009E73" stroke-width="2.5"/>
+<polyline points="605,349 611,356 622,341" fill="none" stroke="#009E73" stroke-width="3.5"/>
+<text x="640" y="357" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#1A1A1A" font-weight="normal" text-anchor="start">Estimandos rotulados: d, e (T50 de d), P(t),</text>
+<text x="640" y="381" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#1A1A1A" font-weight="normal" text-anchor="start">indices com base</text>
+<rect x="48" y="399" width="26" height="26" rx="5" fill="#FFFFFF" stroke="#009E73" stroke-width="2.5"/>
+<polyline points="53,411 59,418 70,403" fill="none" stroke="#009E73" stroke-width="3.5"/>
+<text x="88" y="419" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#1A1A1A" font-weight="normal" text-anchor="start">Metodo de IC, B/seed/B.failed e contexto de</text>
+<text x="88" y="443" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#1A1A1A" font-weight="normal" text-anchor="start">bootstrap</text>
+<rect x="600" y="399" width="26" height="26" rx="5" fill="#FFFFFF" stroke="#009E73" stroke-width="2.5"/>
+<polyline points="605,411 611,418 622,403" fill="none" stroke="#009E73" stroke-width="3.5"/>
+<text x="640" y="419" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#1A1A1A" font-weight="normal" text-anchor="start">Familia de contrastes e ajuste de</text>
+<text x="640" y="443" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#1A1A1A" font-weight="normal" text-anchor="start">multiplicidade</text>
+<rect x="48" y="461" width="26" height="26" rx="5" fill="#FFFFFF" stroke="#009E73" stroke-width="2.5"/>
+<polyline points="53,473 59,480 70,465" fill="none" stroke="#009E73" stroke-width="3.5"/>
+<text x="88" y="481" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#1A1A1A" font-weight="normal" text-anchor="start">Flags: d nao identificado, bordo, indefinidos</text>
+<text x="88" y="505" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#1A1A1A" font-weight="normal" text-anchor="start">com motivo</text>
+<rect x="600" y="461" width="26" height="26" rx="5" fill="#FFFFFF" stroke="#009E73" stroke-width="2.5"/>
+<polyline points="605,473 611,480 622,465" fill="none" stroke="#009E73" stroke-width="3.5"/>
+<text x="640" y="481" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#1A1A1A" font-weight="normal" text-anchor="start">Alt text e tabela que sustentam cada figura</text>
+<rect x="48" y="547" width="10" height="24" rx="0" fill="#A85B8A" stroke="none" stroke-width="1"/>
+<text x="68" y="567" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#A85B8A" font-weight="bold" text-anchor="start">LIMITACOES E DECISOES PENDENTES (DECLARADAS)</text>
+<circle cx="54" cy="605" r="5" fill="#A85B8A"/>
+<text x="76" y="611" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">Cobertura DBC/fatorial abaixo do nominal; HTTnorm.BS fracamente identificado; sem</text>
+<text x="76" y="642" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">cobertura confirmatoria Tb x Theta.</text>
+<circle cx="54" cy="673" r="5" fill="#A85B8A"/>
+<text x="76" y="679" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">Letras de agrupamento e migracao percentil-&gt;t aguardam decisao — registradas, nao</text>
+<text x="76" y="710" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">implementadas em silencio.</text>
+<rect x="48" y="743" width="10" height="24" rx="0" fill="#A85B8A" stroke="none" stroke-width="1"/>
+<text x="68" y="763" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#A85B8A" font-weight="bold" text-anchor="start">COMO USAR</text>
+<circle cx="54" cy="801" r="5" fill="#A85B8A"/>
+<text x="76" y="807" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">Rode o checklist sobre GF_table() + alt texts antes de escrever a secao de metodos.</text>
+<circle cx="54" cy="838" r="5" fill="#A85B8A"/>
+<text x="76" y="844" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">Cada item nao atendido vira limitacao declarada, nao omissao silenciosa.</text>
+<circle cx="54" cy="875" r="5" fill="#A85B8A"/>
+<text x="76" y="881" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">Revisor que reproduz e revisor convencido: seed, B e versoes no relato.</text>
+<rect x="48" y="914" width="10" height="24" rx="0" fill="#A85B8A" stroke="none" stroke-width="1"/>
+<text x="68" y="934" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#A85B8A" font-weight="bold" text-anchor="start">FUNCOES RELACIONADAS</text>
+<rect x="48" y="974" width="132" height="40" rx="8" fill="#FFFFFF" stroke="#A85B8A" stroke-width="1.8"/>
+<text x="114" y="1001" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#A85B8A" font-weight="bold" text-anchor="middle">GF_table()</text>
+<rect x="194" y="974" width="213" height="40" rx="8" fill="#FFFFFF" stroke="#A85B8A" stroke-width="1.8"/>
+<text x="300" y="1001" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#A85B8A" font-weight="bold" text-anchor="middle">GF_plot_alt_text()</text>
+<rect x="421" y="974" width="172" height="40" rx="8" fill="#FFFFFF" stroke="#A85B8A" stroke-width="1.8"/>
+<text x="507" y="1001" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#A85B8A" font-weight="bold" text-anchor="middle">GF_preflight()</text>
+<text x="48" y="1032" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="start">Ver tambem: infografico(s) 21, 4.</text>
+<line x1="48" y1="1536" x2="1152" y2="1536" stroke="#CCCCCC" stroke-width="2"/>
+<rect x="48" y="1552" width="210" height="36" rx="8" fill="#555555" stroke="none" stroke-width="1"/>
+<text x="153" y="1577" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#FFFFFF" font-weight="bold" text-anchor="middle">ESQUEMATICO</text>
+<text x="278" y="1577" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="start">Diagrama conceitual: sem valores numericos de ensaio.</text>
+<text x="48" y="1676" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#555555" font-weight="normal" text-anchor="start">germinaFlow 0.5.0 - GF_table(); GF_plot_alt_text(); GF_preflight()</text>
+<text x="1152" y="1676" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#555555" font-weight="normal" text-anchor="end">2026-12-14</text>
+</svg>

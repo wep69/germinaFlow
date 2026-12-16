@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1700" viewBox="0 0 1200 1700">
+<rect width="1200" height="1700" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1200" height="14" rx="0" fill="#D55E00" stroke="none" stroke-width="1"/>
+<text x="48" y="58" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="bold" text-anchor="start">INFOGRAFICO 08 / 24</text>
+<text x="1152" y="58" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#D55E00" font-weight="bold" text-anchor="end">Tempo-ate-evento</text>
+<text x="48" y="118" font-family="DejaVu Sans, sans-serif" font-size="37" fill="#1A1A1A" font-weight="bold" text-anchor="start">Tempo-ate-evento vs percentual final + ANOVA</text>
+<text x="48" y="166" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#555555" font-weight="normal" text-anchor="start" font-style="italic">O percentual final joga fora o tempo — e a censura</text>
+<line x1="48" y1="211" x2="1152" y2="211" stroke="#CCCCCC" stroke-width="2"/>
+<rect x="48" y="231" width="10" height="24" rx="0" fill="#D55E00" stroke="none" stroke-width="1"/>
+<text x="68" y="251" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#D55E00" font-weight="bold" text-anchor="start">O QUE CADA ROTA VE</text>
+<rect x="48" y="295" width="1104" height="370" rx="10" fill="#F7F7F7" stroke="#CCCCCC" stroke-width="1"/>
+<line x1="138" y1="319" x2="138" y2="619" stroke="#555555" stroke-width="1.5"/>
+<line x1="138" y1="619" x2="1022" y2="619" stroke="#555555" stroke-width="1.5"/>
+<text x="580" y="649" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="middle">tempo</text>
+<text x="130" y="333" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="end">F(t)</text>
+<polyline points="138,597 153,594 167,591 182,588 197,585 212,581 226,578 241,573 256,569 271,564 285,559 300,553 315,547 330,541 344,534 359,527 374,520 388,513 403,505 418,498 433,490 447,482 462,475 477,467 492,460 506,452 521,445 536,439 551,432 565,426 580,420 595,414 609,409 624,404 639,400 654,396 668,392 683,388 698,385 713,382 727,379 742,377 757,375 772,373 786,371 801,369 816,368 830,366 845,365 860,364 875,363 889,362 904,361 919,361 934,360 948,360 963,359 978,359 993,358 1007,358 1022,358" fill="none" stroke="#0072B2" stroke-width="4"/>
+<polyline points="138,616 153,615 167,615 182,615 197,614 212,613 226,613 241,612 256,611 271,610 285,609 300,608 315,607 330,605 344,604 359,602 374,600 388,598 403,596 418,594 433,591 447,588 462,585 477,582 492,578 506,574 521,570 536,566 551,561 565,556 580,551 595,546 609,541 624,536 639,530 654,525 668,520 683,514 698,509 713,504 727,499 742,494 757,489 772,485 786,480 801,476 816,473 830,469 845,466 860,463 875,460 889,457 904,455 919,453 934,451 948,449 963,447 978,446 993,445 1007,443 1022,442" fill="none" stroke="#D55E00" stroke-width="4" stroke-dasharray="10 6"/>
+<text x="774" y="349" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#0072B2" font-weight="bold" text-anchor="start">rapida, plato alto</text>
+<text x="668" y="589" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#D55E00" font-weight="bold" text-anchor="start">lenta, plato baixo</text>
+<circle cx="54" cy="689" r="5" fill="#D55E00"/>
+<text x="76" y="695" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">Percentual final + ANOVA: um numero por unidade; ignora quando germinou, a censura</text>
+<text x="76" y="726" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">intervalar e a fracao que nunca germina.</text>
+<circle cx="54" cy="757" r="5" fill="#D55E00"/>
+<text x="76" y="763" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">Tempo-ate-evento: usa todas as inspecoes, separa capacidade (d) de velocidade (e) e</text>
+<text x="76" y="794" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">uniformidade (b).</text>
+<circle cx="54" cy="825" r="5" fill="#D55E00"/>
+<text x="76" y="831" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">Dois tratamentos com o mesmo percentual final podem diferir em velocidade — e</text>
+<text x="76" y="862" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">vice-versa.</text>
+<circle cx="54" cy="893" r="5" fill="#D55E00"/>
+<text x="76" y="899" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">A curva de Hill sobre acumulados (GF_curve()) e so descritiva: minimos quadrados</text>
+<text x="76" y="930" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">ignoram a censura; a assintota nao e d identificado.</text>
+<rect x="48" y="963" width="10" height="24" rx="0" fill="#D55E00" stroke="none" stroke-width="1"/>
+<text x="68" y="983" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#D55E00" font-weight="bold" text-anchor="start">QUANDO CADA ROTA</text>
+<circle cx="54" cy="1021" r="5" fill="#D55E00"/>
+<text x="76" y="1027" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">Triagem rapida com plato claro: indices + comparacao resolvem e sao faceis de</text>
+<text x="76" y="1058" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">comunicar.</text>
+<circle cx="54" cy="1089" r="5" fill="#D55E00"/>
+<text x="76" y="1095" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">Dormencia, ensaio curto ou censura forte: tempo-ate-evento separa o que o percentual</text>
+<text x="76" y="1126" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">mistura.</text>
+<circle cx="54" cy="1157" r="5" fill="#D55E00"/>
+<text x="76" y="1163" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">As duas rotas sobre os mesmos dados declarados: a divergencia entre elas tambem e</text>
+<text x="76" y="1194" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">informacao.</text>
+<rect x="48" y="1227" width="10" height="24" rx="0" fill="#D55E00" stroke="none" stroke-width="1"/>
+<text x="68" y="1247" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#D55E00" font-weight="bold" text-anchor="start">FUNCOES RELACIONADAS</text>
+<rect x="48" y="1287" width="111" height="40" rx="8" fill="#FFFFFF" stroke="#D55E00" stroke-width="1.8"/>
+<text x="104" y="1314" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#D55E00" font-weight="bold" text-anchor="middle">GF_tte()</text>
+<rect x="173" y="1287" width="152" height="40" rx="8" fill="#FFFFFF" stroke="#D55E00" stroke-width="1.8"/>
+<text x="249" y="1314" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#D55E00" font-weight="bold" text-anchor="middle">GF_indices()</text>
+<rect x="339" y="1287" width="152" height="40" rx="8" fill="#FFFFFF" stroke="#D55E00" stroke-width="1.8"/>
+<text x="415" y="1314" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#D55E00" font-weight="bold" text-anchor="middle">GF_compare()</text>
+<text x="48" y="1345" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="start">Ver tambem: infografico(s) 7, 12.</text>
+<rect x="48" y="1381" width="1104" height="94" rx="10" fill="#F7F7F7" stroke="#D55E00" stroke-width="2"/>
+<rect x="48" y="1381" width="10" height="94" rx="4" fill="#D55E00" stroke="none" stroke-width="1"/>
+<text x="80" y="1419" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="bold" text-anchor="start">ANOVA sobre indices continua disponivel via GF_indices() + GF_compare(); a diferenca</text>
+<text x="80" y="1448" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="bold" text-anchor="start">e que agora a escolha e declarada, nao herdada.</text>
+<line x1="48" y1="1536" x2="1152" y2="1536" stroke="#CCCCCC" stroke-width="2"/>
+<rect x="48" y="1552" width="210" height="36" rx="8" fill="#555555" stroke="none" stroke-width="1"/>
+<text x="153" y="1577" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#FFFFFF" font-weight="bold" text-anchor="middle">ESQUEMATICO</text>
+<text x="278" y="1577" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="start">Diagrama conceitual: sem valores numericos de ensaio.</text>
+<text x="48" y="1676" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#555555" font-weight="normal" text-anchor="start">germinaFlow 0.5.0 - GF_tte(); GF_indices(); GF_compare()</text>
+<text x="1152" y="1676" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#555555" font-weight="normal" text-anchor="end">2026-12-14</text>
+</svg>

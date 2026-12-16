@@ -1,0 +1,13 @@
+         parameter   estimate   ci_lower   ci_upper identified
+1                G  0.8667037  0.7933659  0.9167441       TRUE
+2             Psib -1.4008500 -1.4321395 -1.3695605       TRUE
+3        sigmaPsib  0.2842907  0.1920278  0.4208827       TRUE
+4           thetaH  1.4847494  1.4021338  1.5722329       TRUE
+5                b  3.1811297  2.9362358  3.4464488       TRUE
+6 Psib50 (derived) -1.2037947 -1.2822682 -1.1253212       TRUE
+
+[stderr]
+Warning messages:
+1: Best in-bounds fit came from start "derived_threshold_shifted", not the first start ("derived"); all attempts are recorded in $starts$attempts. 
+2: engine warning: NaNs produced 
+3: Only 19 successful bootstrap refits: intervals are unreliable; increase B and check identifiability. 

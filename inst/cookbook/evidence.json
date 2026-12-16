@@ -1,0 +1,261 @@
+{
+  "package": "germinaFlow",
+  "version": "0.5.0",
+  "source": "release/germinaFlow_0.5.0.tar.gz installed in working/lib-fase7d",
+  "r_version": "R version 4.6.2 (2026-10-29)",
+  "generated": "2026-12-15",
+  "topics": {
+    "01-crd-data": {
+      "title": "Declare a completely randomized assay (partial counts)",
+      "status": "pass",
+      "exit_code": 0,
+      "elapsed_s": 3.44,
+      "code_sha256": "efa6c7b1ac03b935c35f23b86aad6914d7c233961b4f92a5b15105f15e0838f5",
+      "output_sha256": "82da0c4a6357be7ed249647bd47023045070645be4a5c0138dbce34bc738d93a",
+      "output_lines": 14
+    },
+    "02-cumulative": {
+      "title": "Cumulative counts are converted, never silently reinterpreted",
+      "status": "pass",
+      "exit_code": 0,
+      "elapsed_s": 5.22,
+      "code_sha256": "176e258e57d9305b3307e799a75dc4c26a71256616b02d1a505854d8d08efb6e",
+      "output_sha256": "c729b1dcfc3f0df3057dafdf4f98ad1014dd2de1788c214b4f9d3eb405bc1a85",
+      "output_lines": 40
+    },
+    "03-viable": {
+      "title": "Viable-seed denominator (tetrazolium-adjusted)",
+      "status": "pass",
+      "exit_code": 0,
+      "elapsed_s": 3.36,
+      "code_sha256": "3aeca625f06c4041ee7b8cbfaa4093b5f8a35f822e059b5d9e5f55b1d668d438",
+      "output_sha256": "4359fddf9a57e1f939a61926becd90255ab6c4fcf4907781e27c6038f68ebd34",
+      "output_lines": 6
+    },
+    "04-rcb-factorial": {
+      "title": "Randomized blocks and factorial designs",
+      "status": "pass",
+      "exit_code": 0,
+      "elapsed_s": 3.29,
+      "code_sha256": "6b027506f1ac97d216301729af34b94d5e0a892683a822c0b3471a2c5e8c046d",
+      "output_sha256": "cab247290a96669f7a553a1ca58ac0b2abf36f5b094d3dcfab2192c2b6fdfe14",
+      "output_lines": 16
+    },
+    "05-preflight": {
+      "title": "Pre-flight: censoring, plateau and replication before modelling",
+      "status": "pass",
+      "exit_code": 0,
+      "elapsed_s": 2.44,
+      "code_sha256": "c315c9bc48f8453c08d5eba06f9802da5528a3521c59ab7772e76e1e0d1e4dd0",
+      "output_sha256": "0ccab822d1f92eb415bfbdb4d94a2c9fd193e9bf8973a20fa0b86c5a237c9059",
+      "output_lines": 8
+    },
+    "06-preflight-short": {
+      "title": "A short assay cannot identify the germinable fraction",
+      "status": "pass",
+      "exit_code": 0,
+      "elapsed_s": 3.37,
+      "code_sha256": "15b72bd34cebcbd8c20e19d445f278f4c33ce738b47fb72186239df730133719",
+      "output_sha256": "a67c480cae3c2b4359b7928622432547ff88bfa6183453e3886f538d5d5a687d",
+      "output_lines": 10
+    },
+    "07-indices": {
+      "title": "Classical indices with between-unit intervals",
+      "status": "pass",
+      "exit_code": 0,
+      "elapsed_s": 4.97,
+      "code_sha256": "25f7b2c10e1daf0badc666b8097a1872e4c95c91d4f045231ee1ec0362a3398e",
+      "output_sha256": "87c9eca842adca0ab05908a519881e61372fdffc5ba059cde904af46e99195af",
+      "output_lines": 7
+    },
+    "08-indices-undefined": {
+      "title": "Undefined indices are NA with a reason, never disguised zeros",
+      "status": "pass",
+      "exit_code": 0,
+      "elapsed_s": 5.45,
+      "code_sha256": "8d91d2059c6123bfdbfd321d0770e59c0a1056e3be40668ec0abe5a2f64bdd5e",
+      "output_sha256": "f6cca5b0119ffa02b2bd5639e13e31cbfe44bdfa1e8cde2a3d9c5e429e013336",
+      "output_lines": 98
+    },
+    "09-quantile-basis": {
+      "title": "T50 of what? Declaring the quantile basis",
+      "status": "pass",
+      "exit_code": 0,
+      "elapsed_s": 5.19,
+      "code_sha256": "ffada30351999874d0fd98547d40a297a685c509caaa8f9a6b8ffba277a93413",
+      "output_sha256": "a839f6d14f680dd54995fa6e6a5b97711a157108bd79889bf8f097d48aab0a84",
+      "output_lines": 5
+    },
+    "10-curve-hill": {
+      "title": "The descriptive Hill curve \u2014 and its censoring caveat",
+      "status": "pass",
+      "exit_code": 0,
+      "elapsed_s": 3.14,
+      "code_sha256": "b43f0bcd51ae656b200ef58b9ea4828a925421a8751c49035a2b77d4f17c90d3",
+      "output_sha256": "0dfb46b9fcc5796b67a233d0a2d92ff44b1fbd5ad789ae19e0f6ee0239ec2c20",
+      "output_lines": 12
+    },
+    "11-tte-basic": {
+      "title": "Time-to-event model with a never-germinating fraction",
+      "status": "pass",
+      "exit_code": 0,
+      "elapsed_s": 16.99,
+      "code_sha256": "c3d015b6747a7c68d49c587b1be758079ac6751e2362aaba5a80a252627fe1fe",
+      "output_sha256": "738d49f74fcf460e2b836caa710c4ca809dd0eb35ccef512c494e601f33b371b",
+      "output_lines": 57
+    },
+    "12-tte-dist": {
+      "title": "Choosing the distribution and which parameters vary by cell",
+      "status": "pass",
+      "exit_code": 0,
+      "elapsed_s": 9.99,
+      "code_sha256": "ada7a6f0930b9fc12dfadbbdae80ddc81b1f69353e9162e9248852a26c5bd98f",
+      "output_sha256": "47b03267d5227ea2b1d9a6f6ffdaf9de80534cf17d7312a76cff244107895b77",
+      "output_lines": 15
+    },
+    "13-tte-diag": {
+      "title": "Independent diagnostic: Turnbull and no-cure AFT",
+      "status": "pass",
+      "exit_code": 0,
+      "elapsed_s": 2.42,
+      "code_sha256": "33025b409c89a62d38640aeb4bdb1f082711a89bd14aba18a9a539c708499b5c",
+      "output_sha256": "b2701ae8bdefa99427a89bf88bf9a08a4e7d16cf29c8368f8b96b0ddb87559c2",
+      "output_lines": 8
+    },
+    "14-compare-tte": {
+      "title": "Contrasts on d and e: odds ratios and median ratios",
+      "status": "pass",
+      "exit_code": 0,
+      "elapsed_s": 19.72,
+      "code_sha256": "9780853cf8c715bf4d23bee09b8877401d2556267565dffbe39248bb439d2b3b",
+      "output_sha256": "43ce7d074a94c7f978162e67fe329b961b98e13c02b7eb132fe3d0209d1a4423",
+      "output_lines": 21
+    },
+    "15-compare-indices": {
+      "title": "Comparing classical indices in a blocked factorial",
+      "status": "pass",
+      "exit_code": 0,
+      "elapsed_s": 3.94,
+      "code_sha256": "e96b0a6a703033e828cd3e4f1f94d629bd166bd1a16c17079c74b82459c7de0e",
+      "output_sha256": "82fc32c71bf4964cbfb448d517f177aeea5f13cc9defb9df71efa9f9ac834505",
+      "output_lines": 72
+    },
+    "16-letters-status": {
+      "title": "Grouping letters: prepared, not faked",
+      "status": "pass",
+      "exit_code": 0,
+      "elapsed_s": 10.22,
+      "code_sha256": "a0695d60a780ba6183681bce72e849f213b52bed7d8af7cb425904565584bc57",
+      "output_sha256": "6d9697d12c0e165c6bb67ebfbb099fe8b7dd6c2ee30d470085debb99a4490c89",
+      "output_lines": 25
+    },
+    "17-bootstrap-units": {
+      "title": "Bootstrap on the right unit",
+      "status": "pass",
+      "exit_code": 0,
+      "elapsed_s": 3.2,
+      "code_sha256": "63f382e0be519322ff59d38468afd74757a012974037035031e5ddd65a81fef3",
+      "output_sha256": "7d3a83cdefd50d31c2451e47795ebb090613bd1ed7779f8e99ef0bbbca4077db",
+      "output_lines": 10
+    },
+    "18-bootstrap-blocks": {
+      "title": "Whole-block bootstrap in blocked designs",
+      "status": "pass",
+      "exit_code": 0,
+      "elapsed_s": 3.77,
+      "code_sha256": "d9804b90b0a48e555300d5f2cf7f80bc0a9948205f568b0b299d3670aa65bd70",
+      "output_sha256": "8d82e7f3c5ac69d94236f5159df9318548ced7d939abb2afa279a9fca2161f32",
+      "output_lines": 19
+    },
+    "19-bootstrap-seeds": {
+      "title": "The seeds context is a diagnostic, not inference",
+      "status": "pass",
+      "exit_code": 0,
+      "elapsed_s": 5.41,
+      "code_sha256": "a0874fcb82e7f496bafedaa7e0f22b00033bc89e0b2a7b02f0972a6a26044bde",
+      "output_sha256": "32c071de70835f4941ed353d7435102c1a686c9640b78e4a9f70c4442a9afae1",
+      "output_lines": 11
+    },
+    "20-hydrotime": {
+      "title": "Hydrotime model over a water-potential gradient",
+      "status": "pass",
+      "exit_code": 0,
+      "elapsed_s": 13.83,
+      "code_sha256": "54a7b899d5f7b0be9d9c333ab216c737ea54c7fab5107bd9d7484bf8145daee2",
+      "output_sha256": "9195303510694043856953715da83201833fea9970f701654f8c79858387e610",
+      "output_lines": 13
+    },
+    "21-hydrothermal": {
+      "title": "Hydrothermal time over temperature x water potential",
+      "status": "pass",
+      "exit_code": 0,
+      "elapsed_s": 80.02,
+      "code_sha256": "f3aac0b82d5e6aacc0ef26b48f84eb1f9136874a073c01986b3f05ca96dbe1ff",
+      "output_sha256": "547a7aded68f725776810bb77a1d14005bc2df7b269453dfd1cfdcef7826ff66",
+      "output_lines": 14
+    },
+    "22-vigor": {
+      "title": "Seedling vigor aggregated to the experimental unit",
+      "status": "pass",
+      "exit_code": 0,
+      "elapsed_s": 7.1,
+      "code_sha256": "4543978fe17afa1e03ea85a52e17e115ff4153c8f5de143d3649aaee3bacf306",
+      "output_sha256": "6ca992d078a16a6d6479691df3071bd789a54a1c6417d297ac8b900467640959",
+      "output_lines": 10
+    },
+    "23-vigor-joint": {
+      "title": "Capacity, speed and vigor side by side, correlations between units",
+      "status": "pass",
+      "exit_code": 0,
+      "elapsed_s": 6.1,
+      "code_sha256": "545039e5fef019f3581e98eba62e5ef28bc188e9a114c723ca1b1ab8ebff490e",
+      "output_sha256": "bd93f557bbfa9228ebc025414e2656ee61e4a41b09de852b869040fd77ce4dc5",
+      "output_lines": 243
+    },
+    "24-power-units": {
+      "title": "Planning: how many units per cell?",
+      "status": "pass",
+      "exit_code": 0,
+      "elapsed_s": 34.99,
+      "code_sha256": "6fabd71b263bab5c66f1be43cec8d57d3dc85c90b56a5d23cfe72f20e74b3df4",
+      "output_sha256": "fea81e1e5b98355d803cb9f230910d7538b6e63b9c32ce5269eb550c2e8157ef",
+      "output_lines": 28
+    },
+    "25-power-duration": {
+      "title": "Planning duration: a short assay confounds d with speed",
+      "status": "pass",
+      "exit_code": 0,
+      "elapsed_s": 39.13,
+      "code_sha256": "6d2c3ed8fd440185dbfad2524160acec90a8ae09e3a6663d03a2abbcf590e826",
+      "output_sha256": "1507041e8a600f468a3594242600d5bf08e167597dd628e9d5f6584f2a3fe325",
+      "output_lines": 9
+    },
+    "26-plot-curves": {
+      "title": "Cumulative curves with between-unit bands and alt text",
+      "status": "pass",
+      "exit_code": 0,
+      "elapsed_s": 7.2,
+      "code_sha256": "8adbf74bcf45e170bc38da1a16bf1634d6ec4800b0681b72b75ad4283ea8432e",
+      "output_sha256": "c1c297991a454c90f606fabeea3f4bfaba4115140fc33a958db8e0303a665c9a",
+      "output_lines": 3
+    },
+    "27-plot-forest": {
+      "title": "Contrast forest with the correct reference line",
+      "status": "pass",
+      "exit_code": 0,
+      "elapsed_s": 35.67,
+      "code_sha256": "17a27b1c60a4ea6488772b38a39d2d9794bc88442310a5a9175f5f348eeab530",
+      "output_sha256": "81239398a9d4fbeeeca38715991d35f9981cbeb8cc3edfbfe31887f38cfebf05",
+      "output_lines": 3
+    },
+    "28-table-save": {
+      "title": "The consolidated table and saving a figure with its alt-text sidecar",
+      "status": "pass",
+      "exit_code": 0,
+      "elapsed_s": 10.09,
+      "code_sha256": "82eefaae0253a8285ea23c3c8bef534981bd33675220e056138533fee3371211",
+      "output_sha256": "43a48d2cd238ef286546e8998a6ca6800e9a45b34a985c44e9dfa18348b63c83",
+      "output_lines": 17
+    }
+  }
+}

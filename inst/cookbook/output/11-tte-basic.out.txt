@@ -1,0 +1,57 @@
+germinaFlow time-to-event fit (loglogistic; denominator: sown; block: none; removals: censor)
+  parameters by cell: d+e  
+ cell profile estimand  estimate  ci_lower  ci_upper    se_boot se_sandwich
+    A       1        d 0.5936797 0.5712419 0.6173755 0.01257073          NA
+    A       1        e 3.9554483 3.7818269 4.0722730 0.07902195          NA
+    A       1        b 4.9201725 4.6313727 5.2780532 0.17136312          NA
+    A       1      T50 3.9554483 3.7818269 4.0722730 0.07902195          NA
+    A       1    P(14) 0.5924998 0.5699904 0.6163750 0.01267404          NA
+    B       2        d 0.8621402 0.8312639 0.8937483 0.01664131          NA
+    B       2        e 6.1361878 5.9537647 6.2977275 0.09375923          NA
+    B       2        b 4.9201725 4.6313727 5.2780532 0.17136312          NA
+    B       2      T50 6.1361878 5.9537647 6.2977275 0.09375923          NA
+    B       2    P(14) 0.8474986 0.8175014 0.8813730 0.01649363          NA
+ identified
+       TRUE
+         NA
+         NA
+         NA
+         NA
+       TRUE
+         NA
+         NA
+         NA
+         NA
+  bootstrap: context units, B = 99, B.used = 99, B.failed = 0, seed = 1
+  sandwich: not available: cluster-robust sandwich from the engine is verified clean only for the saturated cell model (b, d, e by cell); with restricted pmodels it returns absurd SEs or fails, so bootstrap SEs are reported instead 
+  Full estimands (T10/T90, P(t)) in $estimands; engine fit in $fit.
+   cell estimand  estimate  ci_lower  ci_upper
+1     A        d 0.5936797 0.5712419 0.6173755
+2     A        e 3.9554483 3.7818269 4.0722730
+3     A        b 4.9201725 4.6313727 5.2780532
+4     A      T10 2.5307590 2.3744353 2.6416792
+5     A      T50 3.9554483 3.7818269 4.0722730
+6     A      T90 6.1821657 5.9251332 6.4534205
+7     A    P(14) 0.5924998 0.5699904 0.6163750
+8     B        d 0.8621402 0.8312639 0.8937483
+9     B        e 6.1361878 5.9537647 6.2977275
+10    B        b 4.9201725 4.6313727 5.2780532
+11    B      T10 3.9260309 3.7443394 4.1513953
+12    B      T50 6.1361878 5.9537647 6.2977275
+13    B      T90 9.5905513 9.3390268 9.8795013
+14    B    P(14) 0.8474986 0.8175014 0.8813730
+                                   ci_method
+1  bootstrap percentile (units, B.used = 99)
+2  bootstrap percentile (units, B.used = 99)
+3  bootstrap percentile (units, B.used = 99)
+4  bootstrap percentile (units, B.used = 99)
+5  bootstrap percentile (units, B.used = 99)
+6  bootstrap percentile (units, B.used = 99)
+7  bootstrap percentile (units, B.used = 99)
+8  bootstrap percentile (units, B.used = 99)
+9  bootstrap percentile (units, B.used = 99)
+10 bootstrap percentile (units, B.used = 99)
+11 bootstrap percentile (units, B.used = 99)
+12 bootstrap percentile (units, B.used = 99)
+13 bootstrap percentile (units, B.used = 99)
+14 bootstrap percentile (units, B.used = 99)

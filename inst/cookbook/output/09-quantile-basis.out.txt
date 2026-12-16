@@ -1,0 +1,5 @@
+         cell     mean
+final.11    A 4.041270
+final.27    B 5.594373
+denom.11    A 5.467262
+denom.27    B 6.418697

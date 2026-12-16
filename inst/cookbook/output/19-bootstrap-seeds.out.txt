@@ -1,0 +1,11 @@
+germinaFlow bootstrap (context: seeds ; method: t ; source: indices )
+  resampling unit: seed within unit (DIAGNOSTIC ONLY) 
+  measures: within-unit binomial noise only 
+  does not measure: between-unit variation -- pseudoreplication if used for inference 
+  ** NOT inferential (diagnostic/null distribution) **
+ label estimand estimate ci_lower ci_upper  se_boot B.used B.failed
+     A      grp 56.00000 45.18004 66.27835 4.129851    199        0
+     B      grp 79.33333 70.28996 86.16579 3.067085    199        0
+  B = 199, B.used = 199, B.failed = 0, seed = 1
+  warnings:
+    - context = "seeds" is a DIAGNOSTIC ONLY: resampling seeds within units ignores between-unit variation (pseudoreplication) and its intervals must not be used for inference. 

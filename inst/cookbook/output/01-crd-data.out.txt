@@ -1,0 +1,14 @@
+germinaFlow data (declared design)
+  design:      CRD (completely randomized design)
+  treatment:   treatment
+  units:       12 experimental units in 2 design cell(s)
+  inspections: 14 time(s), last at 14
+  denominator: sown (seeds sown); input counts: partial
+  germinated:  203 of 300 (67.7%); removed: 0; right-censored (t_end = Inf): 97
+   unit_id t_start t_end count removed treatment
+15     A-1      14   Inf     8       0         A
+30     A-2      14   Inf    11       0         A
+45     A-3      14   Inf    11       0         A
+60     A-4      14   Inf    13       0         A
+75     A-5      14   Inf    10       0         A
+90     A-6      14   Inf    13       0         A

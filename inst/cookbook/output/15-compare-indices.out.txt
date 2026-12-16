@@ -1,0 +1,72 @@
+  estimand      reference     comparator                         contrast
+1      grp lotA:untreated    lotA:primed    lotA:primed vs lotA:untreated
+2      grp lotA:untreated lotB:untreated lotB:untreated vs lotA:untreated
+3      grp lotA:untreated    lotB:primed    lotB:primed vs lotA:untreated
+4      grp    lotA:primed lotB:untreated    lotB:untreated vs lotA:primed
+5      grp    lotA:primed    lotB:primed       lotB:primed vs lotA:primed
+6      grp lotB:untreated    lotB:primed    lotB:primed vs lotB:untreated
+7      mgt lotA:untreated    lotA:primed    lotA:primed vs lotA:untreated
+8      mgt lotA:untreated lotB:untreated lotB:untreated vs lotA:untreated
+  estimate_reference estimate_comparator scale primary_type   primary
+1           90.40000           94.000000 logit   odds_ratio 1.6637168
+2           90.40000           69.200000 logit   odds_ratio 0.2385933
+3           90.40000           84.400000 logit   odds_ratio 0.5745405
+4           94.00000           69.200000 logit   odds_ratio 0.1434098
+5           94.00000           84.400000 logit   odds_ratio 0.3453355
+6           69.20000           84.400000 logit   odds_ratio 2.4080332
+7            5.05422            3.666809   log        ratio 0.7254945
+8            5.05422            5.293111   log        ratio 1.0472656
+  primary_ci_lower primary_ci_upper  difference difference_ci_lower
+1       0.66419107        4.1674057   3.6000000          -3.3066526
+2       0.12598668        0.4518473 -21.2000000         -29.0337522
+3       0.24632028        1.3401121  -6.0000000         -15.0658121
+4       0.08864361        0.2320118 -24.8000000         -31.1317411
+5       0.22109690        0.5393862  -9.6000000         -15.0997537
+6       1.86883172        3.1028069  15.2000000          12.5767878
+7       0.66463251        0.7919299  -1.3874111          -1.7762967
+8       1.01843067        1.0769170   0.2388909           0.1001896
+  difference_ci_upper ci_level                                  ci_type df
+1          10.5066526     0.95 nominal per-contrast t interval (df = 4)  4
+2         -13.3662478     0.95 nominal per-contrast t interval (df = 4)  4
+3           3.0658121     0.95 nominal per-contrast t interval (df = 4)  4
+4         -18.4682589     0.95 nominal per-contrast t interval (df = 4)  4
+5          -4.1002463     0.95 nominal per-contrast t interval (df = 4)  4
+6          17.8232122     0.95 nominal per-contrast t interval (df = 4)  4
+7          -0.9985254     0.95 nominal per-contrast t interval (df = 4)  4
+8           0.3775921     0.95 nominal per-contrast t interval (df = 4)  4
+  p_value p_adjusted adjust family_scope family_size B.used
+1    0.17       0.22   holm per_estimand           6    199
+2    0.01       0.06   holm per_estimand           6    199
+3    0.11       0.22   holm per_estimand           6    199
+4    0.01       0.06   holm per_estimand           6    199
+5    0.01       0.06   holm per_estimand           6    199
+6    0.01       0.06   holm per_estimand           6    199
+7    0.01       0.06   holm per_estimand           6    199
+8    0.01       0.06   holm per_estimand           6    199
+                                            source context
+1 GF_bootstrap drawn by GF_compare, context=blocks  blocks
+2 GF_bootstrap drawn by GF_compare, context=blocks  blocks
+3 GF_bootstrap drawn by GF_compare, context=blocks  blocks
+4 GF_bootstrap drawn by GF_compare, context=blocks  blocks
+5 GF_bootstrap drawn by GF_compare, context=blocks  blocks
+6 GF_bootstrap drawn by GF_compare, context=blocks  blocks
+7 GF_bootstrap drawn by GF_compare, context=blocks  blocks
+8 GF_bootstrap drawn by GF_compare, context=blocks  blocks
+  d_identified_reference d_identified_comparator n_clipped guard_reference
+1                     NA                      NA         0           0.002
+2                     NA                      NA         0           0.002
+3                     NA                      NA         0           0.002
+4                     NA                      NA         0           0.002
+5                     NA                      NA         0           0.002
+6                     NA                      NA         0           0.002
+7                     NA                      NA         0           0.002
+8                     NA                      NA         0           0.002
+  guard_comparator
+1            0.002
+2            0.002
+3            0.002
+4            0.002
+5            0.002
+6            0.002
+7            0.002
+8            0.002

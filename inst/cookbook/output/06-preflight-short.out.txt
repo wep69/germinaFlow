@@ -1,0 +1,10 @@
+germinaFlow pre-flight
+  12 units in 2 cell(s) (min 6/cell); last inspection t = 4; denominator: sown
+  mean final germinated 17.7%; mean right-censored 82.3%; plateau: NO (8% of units)
+  flags:
+    [warning] no_final_plateau (assay): Only 8% of units have zero new germinations in the last 2 inspection(s) and 37 seed(s) germinated at the last inspection (t = 4): the germinable fraction d is confounded with speed.
+    [info] zero_at_first_inspection (unit): 12 unit(s) had 0% germination at the first inspection.
+    [warning] no_germination_ever (unit): 1 unit(s) never germinated: time-based indices are undefined (NA) for them.
+    [info] few_units_sandwich (cell): Smallest design cell has 6 unit(s) (< 10): cluster-robust sandwich standard errors are anticonservative with so few clusters; prefer unit bootstrap.
+    [warning] high_censoring (assay): Mean right-censored fraction is 82.3% of the denominator at t = 4.
+  recommendation: time_to_event -- Plateau absent and mean censoring 82.3%: final percentage confounds the germinable fraction with speed; use an interval-censored time-to-event model with a never-germinating fraction (later phase), with indices as description only. 

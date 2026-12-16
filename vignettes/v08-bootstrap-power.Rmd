@@ -1,0 +1,208 @@
+---
+title: "Bootstrap in Contexts and Planning with Power"
+output: rmarkdown::html_vignette
+bibliography: references.bib
+link-citations: true
+vignette: >
+  %\VignetteIndexEntry{Bootstrap in Contexts and Planning with Power}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>",
+                      fig.width = 7, fig.height = 5)
+has_drcte <- requireNamespace("drcte", quietly = TRUE)
+```
+
+## Resample the entity the design randomised
+
+A bootstrap interval is only as honest as its resampling entity
+[@onofri2022].
+`GF_bootstrap()` makes the entity a declared **context**, because
+each context measures a different thing --- and two of them
+measure things that must never be reported as inference:
+
+| Context | Resamples | Measures | Inferential? |
+|:--------|:----------|:---------|:-------------|
+| `units` | whole units within cells | between-unit variation (CRD) | yes |
+| `blocks` | whole blocks | between-block variation (RCBD/factorial) | yes, with caveat |
+| `strata` | units within declared strata | between-unit, stratified | yes |
+| `parametric` | new assays from the fitted model | model-based sampling variation | yes, model-conditional |
+| `seeds` | seeds within units | within-unit binomial noise only | **no --- diagnostic** |
+| `permutation` | treatment labels under the null | null distribution | **no --- test, not interval** |
+
+`context = "auto"` (default) picks units or whole blocks from the
+declared design. The interval **method** is a separate declaration:
+`t` (default here; $t$-inflated bootstrap SD), `percentile`,
+`normal`, `bca`.
+
+## Learning objectives
+
+1. choose context + method and state what the interval does not
+   measure;
+2. quote the measured coverage evidence, including where it is
+   below nominal;
+3. plan units/seeds/duration with `GF_power()` under a declared
+   decision rule, with Monte Carlo intervals and recorded failures.
+
+## Coverage evidence (known-truth simulation, Phase 4)
+
+Nominal 95% intervals, CRD, log-logistic truth with between-unit
+heterogeneity, $B = 99$:
+
+- **Percentile undercovers:** $d$ 0.828 [Monte Carlo interval
+  0.805--0.850], $e$ 0.835, $b$ 0.836, $P(14)$ 0.825; with 4
+  units/cell, 0.77--0.83. Expected behaviour of percentile
+  intervals from few resampling entities --- now measured, not
+  presumed.
+- **$t$-inflated is near nominal in CRD:** $d$ 0.951, $e$ 0.929,
+  $b$ 0.933, $P(14)$ 0.938.
+- **Blocked/factorial remains below nominal even with $t$:**
+  0.906 (4 blocks), 0.874 (8 blocks). Whole blocks are few
+  entities and blocked refits are more fragile (refit failures
+  recorded per scenario). This is a declared limitation, not a
+  rounding error.
+
+Consequence, stated wherever defaults appear: `GF_bootstrap()`,
+`GF_compare()`, `GF_hydrothermal()` and `GF_vigor()` default to
+$t$; `GF_tte()` and `GF_indices()` still default to percentile,
+and migrating them (which changes earlier reported numbers) is a
+pending maintainer decision. Use `GF_bootstrap(..., method = "t")`
+for reported intervals from those objects.
+
+## Data: simulated, truth declared
+
+CRD, A: $d = 0.60$, $e = 4$; B: $d = 0.90$, $e = 7$; $b = 3$;
+6 dishes $\times$ 50 seeds, daily to day 14 (as v00/v02).
+
+```{r simulate}
+library(germinaFlow)
+sim_cell <- function(d, e, b, nunits, n = 50, days = 14) {
+  do.call(rbind, lapply(seq_len(nunits), function(u) {
+    uu <- runif(n)
+    tt <- ifelse(uu < d, e * (uu / (d - uu))^(1 / b), Inf)
+    data.frame(unit_id = paste0("u", u), time = seq_len(days),
+               count = tabulate(ceiling(tt[tt <= days]), nbins = days),
+               n_seeds = n)
+  }))
+}
+set.seed(99)
+df <- do.call(rbind, Map(function(nm, p) {
+  z <- sim_cell(p[1], p[2], p[3], nunits = 6)
+  z$treatment <- nm; z$unit_id <- paste(nm, z$unit_id, sep = "-"); z
+}, c("A", "B"), list(c(0.60, 4, 3), c(0.90, 7, 3))))
+gf <- GF_data(df, design = ~ treatment)
+```
+
+## Step 1: contexts side by side
+
+```{r contexts, eval=has_drcte}
+fit <- GF_tte(gf, B = 99, seed = 1)
+bt_units <- GF_bootstrap(fit, context = "units", method = "t",
+                         B = 99, seed = 1)
+bt_units
+bt_seeds <- GF_bootstrap(fit, context = "seeds", method = "t",
+                         B = 99, seed = 1)
+bt_seeds$summary[bt_seeds$summary$estimand == "d",
+                 c("label", "estimate", "ci_lower", "ci_upper")]
+bt_units$summary[bt_units$summary$estimand == "d",
+                 c("label", "estimate", "ci_lower", "ci_upper")]
+```
+
+The seeds-context printout carries its own warning and
+`inferential = FALSE`: it prices only binomial noise within
+dishes and ignores between-dish variation --- pseudoreplication
+(v04) quantified. `GF_compare()` refuses a seeds-context bootstrap
+with an actionable error. The permutation context likewise
+produces a null distribution for testing, not an interval for
+reporting; the parametric context is model-conditional and says
+so.
+
+```{r methods, eval=has_drcte}
+for (m in c("t", "percentile", "normal", "bca")) {
+  bt <- GF_bootstrap(fit, context = "units", method = m,
+                     B = 99, seed = 1)
+  r <- bt$summary[bt$summary$label == "A" &
+                  bt$summary$estimand == "d", ]
+  cat(sprintf("%-10s d_A = %.3f  [%.3f, %.3f]  B.used = %d\n",
+              m, r$estimate, r$ci_lower, r$ci_upper, r$B.used))
+}
+```
+
+Same bootstrap distribution, four interval recipes: with 6 units
+they differ visibly, and the coverage evidence above --- not
+aesthetics --- is the reason $t$ is the default here. Always
+record `B.used`/`B.failed`: a bootstrap that silently drops failed
+refits reports the precision of the assays that happened to fit.
+
+## Step 2: planning --- units, seeds, duration
+
+`GF_power()` simulates assays from declared truth (or a fitted
+object), applies a declared decision rule, and reports power (or
+precision) with Monte Carlo (Clopper--Pearson) intervals and
+recorded fit failures. Planning question: detect
+$\Delta d = 0.15$ from $d = 0.70$, $e = 5$, $b = 3$, with
+between-unit heterogeneity SD 0.5 on logit $d$ --- how many units,
+and do more seeds per unit substitute?
+
+```{r power}
+pw <- GF_power(d = 0.70, e = 5, b = 3, delta_d = 0.15,
+               units_per_cell = c(4, 6, 8, 12),
+               seeds_per_unit = c(25, 50), duration = 14,
+               sd_logit_d = 0.5, method = "unit_t",
+               NREP = 200, seed = 1)
+pw$table[, c("units_per_cell", "seeds_per_unit", "power",
+             "mc_lower", "mc_upper", "n_failed")]
+pw$recommendation
+GF_plot(pw)
+```
+
+```{r read-power, echo=FALSE}
+tb <- pw$table
+pw_at <- function(u, s) tb$power[tb$units_per_cell == u &
+                                 tb$seeds_per_unit == s]
+```
+
+Read the grid as a budget: power at 4 units $\times$ 50 seeds is
+`r sprintf("%.2f", pw_at(4, 50))`, at 8 $\times$ 25 it is
+`r sprintf("%.2f", pw_at(8, 25))` --- the same total seeds,
+bought as units instead of seeds per unit, and the Monte Carlo
+intervals say how much of that difference is simulation noise.
+`method = "unit_t"` is the fast planning approximation (no engine
+fits); `method = "sandwich"`/`"bootstrap"` fit the model per
+replicate and cost accordingly --- declare which you planned
+with, and verify the final design under the more exact rule when
+the decision is expensive. Duration is a planning dimension too:
+a short assay confounds $d$ with speed (v02), and the grid over
+`duration` prices that failure before the seeds are sown. A null
+check (`delta_d = 0`) should reject near $\alpha$; if it does
+not, the decision rule --- not the biology --- needs attention.
+
+## Common mistakes
+
+1. **Seeds-context intervals in a results table.** Diagnostic
+   only; the warning is part of the output.
+2. **Percentile by habit** with 4--6 units: measured coverage
+   ~0.83 at nominal 95%.
+3. **Blocked intervals quoted as nominal**: 0.906/0.874 measured;
+   state the caveat.
+4. **Power without Monte Carlo intervals, heterogeneity, or
+   failure counts** --- a point power from 40 replicates is a
+   guess with decimals.
+5. **Buying seeds instead of units** (above), or duration too
+   short to identify $d$ at any replication.
+
+## Reporting checklist
+
+- [ ] Bootstrap context, method, $B$, `B.used`, `B.failed`, seed;
+  what the context does not measure.
+- [ ] Coverage caveat matched to design (CRD vs blocked) and
+  method (percentile vs $t$).
+- [ ] Planning: truth/effect declared, heterogeneity SDs,
+  decision rule and method, grid, `NREP`, Monte Carlo intervals,
+  failures, recommendation rule.
+- [ ] Final design justified in units first, then seeds/unit,
+  then duration.
+
+## References

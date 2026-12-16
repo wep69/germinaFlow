@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1700" viewBox="0 0 1200 1700">
+<rect width="1200" height="1700" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1200" height="14" rx="0" fill="#D55E00" stroke="none" stroke-width="1"/>
+<text x="48" y="58" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="bold" text-anchor="start">INFOGRAFICO 10 / 24</text>
+<text x="1152" y="58" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#D55E00" font-weight="bold" text-anchor="end">Tempo-ate-evento</text>
+<text x="48" y="118" font-family="DejaVu Sans, sans-serif" font-size="37" fill="#1A1A1A" font-weight="bold" text-anchor="start">Plato e identificabilidade de d</text>
+<text x="48" y="166" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#555555" font-weight="normal" text-anchor="start" font-style="italic">G(t_fim) &gt;= 0,90: a fracao do plato ja observada</text>
+<line x1="48" y1="211" x2="1152" y2="211" stroke="#CCCCCC" stroke-width="2"/>
+<rect x="48" y="231" width="10" height="24" rx="0" fill="#D55E00" stroke="none" stroke-width="1"/>
+<text x="68" y="251" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#D55E00" font-weight="bold" text-anchor="start">SEM PLATO, d E EXTRAPOLACAO</text>
+<rect x="48" y="295" width="1104" height="370" rx="10" fill="#F7F7F7" stroke="#CCCCCC" stroke-width="1"/>
+<line x1="138" y1="319" x2="138" y2="619" stroke="#555555" stroke-width="1.5"/>
+<line x1="138" y1="619" x2="1022" y2="619" stroke="#555555" stroke-width="1.5"/>
+<text x="580" y="649" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="middle">tempo (ensaio truncado x completo)</text>
+<text x="130" y="333" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="end">F(t)</text>
+<polyline points="138,604 153,603 167,601 182,599 197,596 212,594 226,591 241,588 256,585 271,581 285,577 300,573 315,569 330,564 344,558 359,553 374,547 388,541 403,534 418,528 433,521 447,514 462,506 477,499 492,492 506,484 521,477 536,469 551,462 565,455 580,449 595,442 609,436 624,430 639,425 654,419 668,414 683,410 698,406 713,402 727,398 742,395 757,392 772,389 786,387 801,384 816,382 830,380 845,379 860,377 875,376 889,374 904,373 919,372 934,371 948,371 963,370 978,369 993,369 1007,368 1022,368" fill="none" stroke="#0072B2" stroke-width="4"/>
+<polyline points="138,592 153,590 167,588 182,586 197,584 212,582 226,580 241,577 256,575 271,572 285,569 300,566 315,563 330,560 344,556 359,553 374,549 388,545 403,541 418,537 433,533 447,529 462,524 477,519 492,515 506,510 521,505 536,500 551,495 565,490 580,485 595,479 609,474 624,469 639,464 654,459 668,453 683,448 698,443 713,438 727,433 742,428 757,423 772,419 786,414 801,409 816,405 830,401 845,397 860,393 875,389 889,385 904,382 919,378 934,375 948,372 963,369 978,366 993,363 1007,361 1022,358" fill="none" stroke="#D55E00" stroke-width="3.5" stroke-dasharray="10 6"/>
+<line x1="536" y1="319" x2="536" y2="619" stroke="#555555" stroke-width="2" stroke-dasharray="5 5"/>
+<text x="526" y="347" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="bold" text-anchor="end">fim do ensaio curto</text>
+<text x="995" y="349" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#0072B2" font-weight="bold" text-anchor="end">plato observado: d identificado</text>
+<text x="995" y="511" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#D55E00" font-weight="bold" text-anchor="end">sem plato: d extrapola (tracejado)</text>
+<rect x="48" y="675" width="10" height="24" rx="0" fill="#D55E00" stroke="none" stroke-width="1"/>
+<text x="68" y="695" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#D55E00" font-weight="bold" text-anchor="start">CRITERIO CALIBRADO POR SIMULACAO</text>
+<text x="48" y="761" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#1A1A1A" font-weight="normal" text-anchor="start">celulas identificadas: criterio antigo</text>
+<rect x="478" y="739" width="564" height="34" rx="4" fill="#EEEEEE" stroke="none" stroke-width="1"/>
+<rect x="478" y="739" width="89" height="34" rx="4" fill="#D55E00" stroke="none" stroke-width="1"/>
+<text x="1054" y="761" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#1A1A1A" font-weight="bold" text-anchor="start">0,158</text>
+<text x="48" y="815" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#1A1A1A" font-weight="normal" text-anchor="start">celulas identificadas: G(t_fim) &gt;= 0,90</text>
+<rect x="478" y="793" width="564" height="34" rx="4" fill="#EEEEEE" stroke="none" stroke-width="1"/>
+<rect x="478" y="793" width="513" height="34" rx="4" fill="#009E73" stroke="none" stroke-width="1"/>
+<text x="1054" y="815" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#1A1A1A" font-weight="bold" text-anchor="start">0,909</text>
+<text x="48" y="869" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#1A1A1A" font-weight="normal" text-anchor="start">P(|erro de d| &gt; 0,05): identificadas</text>
+<rect x="478" y="847" width="564" height="34" rx="4" fill="#EEEEEE" stroke="none" stroke-width="1"/>
+<rect x="478" y="847" width="62" height="34" rx="4" fill="#0072B2" stroke="none" stroke-width="1"/>
+<text x="1054" y="869" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#1A1A1A" font-weight="bold" text-anchor="start">0,110</text>
+<text x="48" y="923" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#1A1A1A" font-weight="normal" text-anchor="start">P(|erro de d| &gt; 0,05): sinalizadas</text>
+<rect x="478" y="901" width="564" height="34" rx="4" fill="#EEEEEE" stroke="none" stroke-width="1"/>
+<rect x="478" y="901" width="254" height="34" rx="4" fill="#D55E00" stroke="none" stroke-width="1"/>
+<text x="1054" y="923" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#1A1A1A" font-weight="bold" text-anchor="start">0,450</text>
+<circle cx="54" cy="971" r="5" fill="#D55E00"/>
+<text x="76" y="977" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">Celula sinalizada entrega P(t_fim) como estimando alternativo — nunca d pontual sem</text>
+<text x="76" y="1008" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">aviso.</text>
+<circle cx="54" cy="1039" r="5" fill="#D55E00"/>
+<text x="76" y="1045" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">GF_compare() exclui celula sinalizada da comparacao de d, registrando o motivo.</text>
+<rect x="48" y="1078" width="10" height="24" rx="0" fill="#D55E00" stroke="none" stroke-width="1"/>
+<text x="68" y="1098" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#D55E00" font-weight="bold" text-anchor="start">DECISAO NO ENSAIO</text>
+<circle cx="54" cy="1136" r="5" fill="#D55E00"/>
+<text x="76" y="1142" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">G(t_fim) abaixo de 0,90: prolongue o ensaio se possivel; se nao, reporte P(t_fim) com o</text>
+<text x="76" y="1173" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">flag.</text>
+<circle cx="54" cy="1204" r="5" fill="#D55E00"/>
+<text x="76" y="1210" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">O criterio antigo (zero eventos nas ultimas inspecoes) era conservador e pouco</text>
+<text x="76" y="1241" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">informativo — foi substituido com registro.</text>
+<circle cx="54" cy="1272" r="5" fill="#D55E00"/>
+<text x="76" y="1278" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">Nunca compare d de celula sinalizada com d identificado como se fossem o mesmo</text>
+<text x="76" y="1309" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">estimando.</text>
+<line x1="48" y1="1482" x2="1152" y2="1482" stroke="#CCCCCC" stroke-width="2"/>
+<rect x="48" y="1498" width="210" height="36" rx="8" fill="#009E73" stroke="none" stroke-width="1"/>
+<text x="153" y="1523" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#FFFFFF" font-weight="bold" text-anchor="middle">QUANTITATIVO</text>
+<text x="278" y="1523" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="start">Numeros congelados dos relatorios das Fases 2-6; fonte abaixo e no catalogo.</text>
+<text x="48" y="1564" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#555555" font-weight="normal" text-anchor="start">Fonte: FASE4-relatorio.md secao 3: criterio antigo identificava 15,8% das celulas (erro de d 0,025 vs 0,027); novo G(t_fim)</text>
+<text x="48" y="1584" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#555555" font-weight="normal" text-anchor="start">&gt;= 0,90 identifica 90,9% (erro 0,024 vs 0,051; P(|erro| &gt; 0,05) 0,11 vs 0,45; 2.092 celula-replicas).</text>
+<text x="48" y="1676" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#555555" font-weight="normal" text-anchor="start">germinaFlow 0.5.0 - GF_tte(); GF_preflight(); GF_compare()</text>
+<text x="1152" y="1676" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#555555" font-weight="normal" text-anchor="end">2026-12-14</text>
+</svg>

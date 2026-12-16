@@ -1,0 +1,12 @@
+germinaFlow descriptive Hill curve (least squares on cumulative  proportions)
+ cell c         d        b        e     P_end          rss converged d_lower
+    A 0 0.5627481 5.323004 4.015415 0.5620194 0.0001289823      TRUE      NA
+    B 0 0.7922917 5.266796 5.661153 0.7856207 0.0050901342      TRUE      NA
+ d_upper e_lower e_upper
+      NA      NA      NA
+      NA      NA      NA
+  CAVEAT: GF_curve() is descriptive only: least squares on cumulative totals ignores interval censoring and the never-germinating fraction, cumulative points are not independent, and the asymptote d is not an identified germinable fraction. Use GF_tte() for inference. 
+
+[stderr]
+Warning message:
+GF_curve() is descriptive only: least squares on cumulative totals ignores interval censoring and the never-germinating fraction, cumulative points are not independent, and the asymptote d is not an identified germinable fraction. Use GF_tte() for inference. 

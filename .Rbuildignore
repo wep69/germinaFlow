@@ -1,0 +1,6 @@
+^LICENSE$
+^\.git$
+^\.github$
+^\.gitignore$
+^.*\.Rproj$
+^\.Rproj\.user$

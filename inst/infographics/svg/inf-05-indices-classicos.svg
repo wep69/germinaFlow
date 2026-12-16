@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1700" viewBox="0 0 1200 1700">
+<rect width="1200" height="1700" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1200" height="14" rx="0" fill="#009E73" stroke="none" stroke-width="1"/>
+<text x="48" y="58" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="bold" text-anchor="start">INFOGRAFICO 05 / 24</text>
+<text x="1152" y="58" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#009E73" font-weight="bold" text-anchor="end">Indices classicos</text>
+<text x="48" y="118" font-family="DejaVu Sans, sans-serif" font-size="37" fill="#1A1A1A" font-weight="bold" text-anchor="start">Os 16 indices classicos, por unidade</text>
+<text x="48" y="166" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#555555" font-weight="normal" text-anchor="start" font-style="italic">Capacidade, velocidade, uniformidade e sincronia — com IC entre unidades</text>
+<line x1="48" y1="211" x2="1152" y2="211" stroke="#CCCCCC" stroke-width="2"/>
+<rect x="48" y="231" width="10" height="24" rx="0" fill="#009E73" stroke="none" stroke-width="1"/>
+<text x="68" y="251" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#009E73" font-weight="bold" text-anchor="start">QUATRO PERGUNTAS, QUATRO FAMILIAS</text>
+<rect x="48" y="295" width="541" height="150" rx="10" fill="#F7F7F7" stroke="#CCCCCC" stroke-width="1"/>
+<rect x="48" y="295" width="541" height="8" rx="3" fill="#0072B2" stroke="none" stroke-width="1"/>
+<text x="62" y="331" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#1A1A1A" font-weight="bold" text-anchor="start">Capacidade</text>
+<text x="62" y="355" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="start">germinabilidade (grp) e quantis interpolados</text>
+<text x="62" y="378" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="start">T10/T50/T90 com base declarada</text>
+<rect x="611" y="295" width="541" height="150" rx="10" fill="#F7F7F7" stroke="#CCCCCC" stroke-width="1"/>
+<rect x="611" y="295" width="541" height="8" rx="3" fill="#009E73" stroke="none" stroke-width="1"/>
+<text x="625" y="331" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#1A1A1A" font-weight="bold" text-anchor="start">Velocidade</text>
+<text x="625" y="355" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="start">indice de Maguire (gsi), Timson, tempo medio (mgt),</text>
+<text x="625" y="378" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="start">taxa media (mgr), Kotowski (cvg)</text>
+<rect x="48" y="467" width="541" height="150" rx="10" fill="#F7F7F7" stroke="#CCCCCC" stroke-width="1"/>
+<rect x="48" y="467" width="541" height="8" rx="3" fill="#E69F00" stroke="none" stroke-width="1"/>
+<text x="62" y="503" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#1A1A1A" font-weight="bold" text-anchor="start">Dispersao do tempo</text>
+<text x="62" y="527" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="start">variancia, desvio-padrao e CV do tempo de</text>
+<text x="62" y="550" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="start">germinacao; uniformidade</text>
+<rect x="611" y="467" width="541" height="150" rx="10" fill="#F7F7F7" stroke="#CCCCCC" stroke-width="1"/>
+<rect x="611" y="467" width="541" height="8" rx="3" fill="#CC79A7" stroke="none" stroke-width="1"/>
+<text x="625" y="503" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#1A1A1A" font-weight="bold" text-anchor="start">Sincronia</text>
+<text x="625" y="527" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="start">sincronia Z e incerteza U em bits: quao concentrada</text>
+<text x="625" y="550" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="start">e a germinacao no tempo</text>
+<rect x="48" y="627" width="10" height="24" rx="0" fill="#009E73" stroke="none" stroke-width="1"/>
+<text x="68" y="647" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#009E73" font-weight="bold" text-anchor="start">REGRAS DO PACOTE</text>
+<circle cx="54" cy="685" r="5" fill="#009E73"/>
+<text x="76" y="691" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">Cada indice traz formula e referencia no objeto; T50 do denominador e sempre entregue</text>
+<text x="76" y="722" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">ao lado do T50 interpolado.</text>
+<circle cx="54" cy="753" r="5" fill="#009E73"/>
+<text x="76" y="759" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">Indice indefinido e NA com motivo registrado — nunca zero disfarcado (unidade sem</text>
+<text x="76" y="790" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">germinacao nao tem tempo medio).</text>
+<circle cx="54" cy="821" r="5" fill="#009E73"/>
+<text x="76" y="827" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">Resumo por celula: media, DP, n, n definido e IC bootstrap reamostrando unidades, com</text>
+<text x="76" y="858" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">B/seed registrados.</text>
+<circle cx="54" cy="889" r="5" fill="#009E73"/>
+<text x="76" y="895" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">Atencao ao nome: em outros pacotes, siglas iguais podem ser indices diferentes (colisao</text>
+<text x="76" y="926" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">documentada na Fase 2).</text>
+<rect x="48" y="959" width="10" height="24" rx="0" fill="#009E73" stroke="none" stroke-width="1"/>
+<text x="68" y="979" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#009E73" font-weight="bold" text-anchor="start">COMO LER</text>
+<circle cx="54" cy="1017" r="5" fill="#009E73"/>
+<text x="76" y="1023" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">Capacidade sem velocidade engana: lote que germina tudo, mas tarde, pode falhar no</text>
+<text x="76" y="1054" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">campo.</text>
+<circle cx="54" cy="1085" r="5" fill="#009E73"/>
+<text x="76" y="1091" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">Velocidade sem uniformidade tambem: media rapida com dispersao alta gera stand</text>
+<text x="76" y="1122" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">desuniforme.</text>
+<circle cx="54" cy="1153" r="5" fill="#009E73"/>
+<text x="76" y="1159" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">Compare indices com GF_compare(): familia declarada e IC entre unidades, nao letras</text>
+<text x="76" y="1190" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">sobre medias soltas.</text>
+<rect x="48" y="1223" width="10" height="24" rx="0" fill="#009E73" stroke="none" stroke-width="1"/>
+<text x="68" y="1243" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#009E73" font-weight="bold" text-anchor="start">FUNCOES RELACIONADAS</text>
+<rect x="48" y="1283" width="152" height="40" rx="8" fill="#FFFFFF" stroke="#009E73" stroke-width="1.8"/>
+<text x="124" y="1310" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#009E73" font-weight="bold" text-anchor="middle">GF_indices()</text>
+<rect x="214" y="1283" width="132" height="40" rx="8" fill="#FFFFFF" stroke="#009E73" stroke-width="1.8"/>
+<text x="280" y="1310" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#009E73" font-weight="bold" text-anchor="middle">GF_table()</text>
+<rect x="360" y="1283" width="121" height="40" rx="8" fill="#FFFFFF" stroke="#009E73" stroke-width="1.8"/>
+<text x="420" y="1310" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#009E73" font-weight="bold" text-anchor="middle">GF_plot()</text>
+<text x="48" y="1341" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="start">Ver tambem: infografico(s) 6, 12.</text>
+<line x1="48" y1="1482" x2="1152" y2="1482" stroke="#CCCCCC" stroke-width="2"/>
+<rect x="48" y="1498" width="210" height="36" rx="8" fill="#009E73" stroke="none" stroke-width="1"/>
+<text x="153" y="1523" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#FFFFFF" font-weight="bold" text-anchor="middle">QUANTITATIVO</text>
+<text x="278" y="1523" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="start">Numeros congelados dos relatorios das Fases 2-6; fonte abaixo e no catalogo.</text>
+<text x="48" y="1564" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#555555" font-weight="normal" text-anchor="start">Fonte: FASE2-relatorio.md: GF_indices() entrega 16 indices por unidade (grp, gsi, timson, mgt, mgr, var/sd/cv do tempo, cvg,</text>
+<text x="48" y="1584" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#555555" font-weight="normal" text-anchor="start">t10/t50/t90, uniformidade, sincronia Z, incerteza U).</text>
+<text x="48" y="1676" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#555555" font-weight="normal" text-anchor="start">germinaFlow 0.5.0 - GF_indices(); GF_table(); GF_plot()</text>
+<text x="1152" y="1676" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#555555" font-weight="normal" text-anchor="end">2026-12-14</text>
+</svg>

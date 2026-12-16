@@ -1,0 +1,21 @@
+  estimand reference comparator contrast estimate_reference estimate_comparator
+1        d         A          B   B vs A          0.5936797           0.8621402
+2        e         A          B   B vs A          3.9554483           6.1361878
+  scale primary_type  primary primary_ci_lower primary_ci_upper difference
+1 logit   odds_ratio 4.280128         2.911120         6.292935  0.2684605
+2   log        ratio 1.551325         1.463028         1.644952  2.1807395
+  difference_ci_lower difference_ci_upper ci_level
+1           0.2148047           0.3221164     0.95
+2           1.8966481           2.4648309     0.95
+                                   ci_type df p_value p_adjusted adjust
+1 nominal per-contrast t interval (df = 7)  7    0.02       0.04   holm
+2 nominal per-contrast t interval (df = 7)  7    0.02       0.04   holm
+  family_scope family_size B.used                                 source
+1          all           2     99 GF_tte stored bootstrap, context=units
+2          all           2     99 GF_tte stored bootstrap, context=units
+  context d_identified_reference d_identified_comparator n_clipped
+1   units                   TRUE                    TRUE         0
+2   units                     NA                      NA         0
+  guard_reference guard_comparator
+1         0.00125          0.00125
+2         0.00125          0.00125

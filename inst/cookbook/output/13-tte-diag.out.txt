@@ -1,0 +1,8 @@
+germinaFlow time-to-event diagnostic (Turnbull NPMLE + no-cure AFT, lognormal )
+ cell n_units final_frac turnbull_F_end turnbull_median aft_median aft_scale
+    A       8     0.5925         0.5925             5.5   8.823645 1.0603322
+    B       8     0.8475         0.8475             6.5   7.131176 0.5122115
+ aft_P_end
+ 0.6683481
+ 0.9060803
+  CAVEAT: AFT has no never-germinating fraction: its curve tends to 1, so with a real cure fraction it inflates median/scale and cannot estimate d. Turnbull is model-free but pools units within cell. Diagnostic only; see GF_tte() for inference. 

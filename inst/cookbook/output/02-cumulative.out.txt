@@ -1,0 +1,40 @@
+germinaFlow data (declared design)
+  design:      CRD (completely randomized design)
+  treatment:   treatment
+  units:       12 experimental units in 2 design cell(s)
+  inspections: 14 time(s), last at 14
+  denominator: sown (seeds sown); input counts: cumulative
+  germinated:  203 of 300 (67.7%); removed: 0; right-censored (t_end = Inf): 97
+   cell              index       mean
+1     A                grp 56.0000000
+2     A                gsi  3.2261905
+3     A             timson 41.1428571
+4     A                mgt  4.7251867
+5     A                mgr  0.2118582
+6     A           var_time  2.0137766
+7     A            sd_time  1.3754872
+8     A            cv_time 29.0135406
+9     A                cvg 21.1858223
+10    A                t10  2.5958333
+11    A                t50  4.0412698
+12    A                t90  6.1075397
+13    A         uniformity  3.5117063
+14    A t50_of_denominator  5.4672619
+15    A          synchrony  0.2018840
+16    A        uncertainty  2.1624655
+17    B                grp 79.3333333
+18    B                gsi  3.2909590
+19    B             timson 47.9047619
+20    B                mgt  6.5230222
+21    B                mgr  0.1543626
+22    B           var_time  3.9381434
+23    B            sd_time  1.9292211
+24    B            cv_time 29.3884185
+25    B                cvg 15.4362647
+26    B                t10  3.9830556
+27    B                t50  5.5943732
+28    B                t90  9.0583333
+29    B         uniformity  5.0752778
+30    B t50_of_denominator  6.4186966
+31    B          synchrony  0.1919533
+32    B        uncertainty  2.4239267

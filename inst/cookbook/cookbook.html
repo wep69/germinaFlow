@@ -1,0 +1,1513 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>germinaFlow Example Cookbook</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  </style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">germinaFlow Example Cookbook</h1>
+</header>
+<h1 id="germinaflow-example-cookbook">germinaFlow Example Cookbook</h1>
+<p>Practical topics for germinaFlow 0.5.0. Every example is
+self-contained (simulated data, fixed seed, small
+<code>B</code>/<code>NREP</code> for speed — increase them for
+reporting), was <strong>executed</strong> in R 4.6.2 against the
+installed 0.5.0 tarball, and its captured output is shown below (trimmed
+to 40 lines; full output in <code>output/</code>, code in
+<code>ex/</code>, evidence in <code>evidence.json</code>). No value was
+invented: every output block is the captured output of the code above
+it.</p>
+<p>Declared limitations that appear in the topics: grouping letters
+await a public <code>SK_estimands()</code> in ScottKnottX (topic 16);
+percentile intervals undercover at small numbers of units, hence the
+<code>t</code>-inflated default (topic 17); blocked and factorial
+coverage stayed below nominal in simulation (0.906 / 0.874 against 0.95,
+topic 18).</p>
+<h2 id="declare-a-completely-randomized-assay-partial-counts">01.
+Declare a completely randomized assay (partial counts)</h2>
+<p><code>GF_data()</code> declares the design, the experimental unit and
+the denominator once; every later function carries that declaration.
+Counts are partial (new germinations per inspection interval) by
+default, and the canonical structure adds the final right-censored row
+at <code>Inf</code> for seeds that never germinated.</p>
+<p>Code: <code>ex/01-crd-data.R</code> — executed: <strong>pass</strong>
+(3.44 s, exit 0).</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(germinaFlow)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>sim <span class="ot">&lt;-</span> <span class="cf">function</span>(<span class="at">seed =</span> <span class="dv">1</span>, <span class="at">d =</span> <span class="fu">c</span>(<span class="at">A =</span> <span class="fl">0.60</span>, <span class="at">B =</span> <span class="fl">0.85</span>), <span class="at">med =</span> <span class="fu">c</span>(<span class="at">A =</span> <span class="dv">4</span>, <span class="at">B =</span> <span class="dv">6</span>),</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>                <span class="at">units =</span> <span class="dv">6</span>, <span class="at">seeds =</span> <span class="dv">25</span>, <span class="at">days =</span> <span class="dv">14</span>) {</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">set.seed</span>(seed)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(<span class="fu">names</span>(d), <span class="cf">function</span>(tr)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(<span class="dv">1</span><span class="sc">:</span>units, <span class="cf">function</span>(u) {</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>      g <span class="ot">&lt;-</span> <span class="fu">rbinom</span>(<span class="dv">1</span>, seeds, d[[tr]])</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>      tt <span class="ot">&lt;-</span> <span class="fu">ceiling</span>(<span class="fu">rlnorm</span>(g, <span class="fu">log</span>(med[[tr]]), <span class="fl">0.35</span>))</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>      <span class="fu">data.frame</span>(<span class="at">unit_id =</span> <span class="fu">paste</span>(tr, u, <span class="at">sep =</span> <span class="st">&quot;-&quot;</span>), <span class="at">treatment =</span> tr,</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>                 <span class="at">time =</span> <span class="dv">1</span><span class="sc">:</span>days,</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>                 <span class="at">count =</span> <span class="fu">tabulate</span>(tt[tt <span class="sc">&lt;=</span> days], <span class="at">nbins =</span> days),</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>                 <span class="at">n_seeds =</span> seeds)</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>    }))))</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>gf <span class="ot">&lt;-</span> <span class="fu">GF_data</span>(<span class="fu">sim</span>(), <span class="at">design =</span> <span class="sc">~</span> treatment)</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>gf</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(gf<span class="sc">$</span>intervals[gf<span class="sc">$</span>intervals<span class="sc">$</span>t_end <span class="sc">==</span> <span class="cn">Inf</span>, ])</span></code></pre></div>
+<p>Captured output:</p>
+<pre><code>germinaFlow data (declared design)
+  design:      CRD (completely randomized design)
+  treatment:   treatment
+  units:       12 experimental units in 2 design cell(s)
+  inspections: 14 time(s), last at 14
+  denominator: sown (seeds sown); input counts: partial
+  germinated:  203 of 300 (67.7%); removed: 0; right-censored (t_end = Inf): 97
+   unit_id t_start t_end count removed treatment
+15     A-1      14   Inf     8       0         A
+30     A-2      14   Inf    11       0         A
+45     A-3      14   Inf    11       0         A
+60     A-4      14   Inf    13       0         A
+75     A-5      14   Inf    10       0         A
+90     A-6      14   Inf    13       0         A</code></pre>
+<h2
+id="cumulative-counts-are-converted-never-silently-reinterpreted">02.
+Cumulative counts are converted, never silently reinterpreted</h2>
+<p>Many bench sheets record cumulative germination. Declare
+<code>counts = "cumulative"</code> and the package converts to partial
+interval counts, checking monotonicity instead of guessing.</p>
+<p>Code: <code>ex/02-cumulative.R</code> — executed:
+<strong>pass</strong> (5.22 s, exit 0).</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(germinaFlow)</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>sim <span class="ot">&lt;-</span> <span class="cf">function</span>(<span class="at">seed =</span> <span class="dv">1</span>, <span class="at">d =</span> <span class="fu">c</span>(<span class="at">A =</span> <span class="fl">0.60</span>, <span class="at">B =</span> <span class="fl">0.85</span>), <span class="at">med =</span> <span class="fu">c</span>(<span class="at">A =</span> <span class="dv">4</span>, <span class="at">B =</span> <span class="dv">6</span>),</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>                <span class="at">units =</span> <span class="dv">6</span>, <span class="at">seeds =</span> <span class="dv">25</span>, <span class="at">days =</span> <span class="dv">14</span>) {</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">set.seed</span>(seed)</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(<span class="fu">names</span>(d), <span class="cf">function</span>(tr)</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(<span class="dv">1</span><span class="sc">:</span>units, <span class="cf">function</span>(u) {</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>      g <span class="ot">&lt;-</span> <span class="fu">rbinom</span>(<span class="dv">1</span>, seeds, d[[tr]])</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>      tt <span class="ot">&lt;-</span> <span class="fu">ceiling</span>(<span class="fu">rlnorm</span>(g, <span class="fu">log</span>(med[[tr]]), <span class="fl">0.35</span>))</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>      <span class="fu">data.frame</span>(<span class="at">unit_id =</span> <span class="fu">paste</span>(tr, u, <span class="at">sep =</span> <span class="st">&quot;-&quot;</span>), <span class="at">treatment =</span> tr,</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>                 <span class="at">time =</span> <span class="dv">1</span><span class="sc">:</span>days,</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>                 <span class="at">count =</span> <span class="fu">tabulate</span>(tt[tt <span class="sc">&lt;=</span> days], <span class="at">nbins =</span> days),</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>                 <span class="at">n_seeds =</span> seeds)</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>    }))))</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>dat <span class="ot">&lt;-</span> <span class="fu">sim</span>()</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>dat<span class="sc">$</span>count <span class="ot">&lt;-</span> <span class="fu">ave</span>(dat<span class="sc">$</span>count, dat<span class="sc">$</span>unit_id, <span class="at">FUN =</span> cumsum)</span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>gf <span class="ot">&lt;-</span> <span class="fu">GF_data</span>(dat, <span class="at">design =</span> <span class="sc">~</span> treatment, <span class="at">counts =</span> <span class="st">&quot;cumulative&quot;</span>)</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>gf</span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a><span class="fu">GF_indices</span>(gf, <span class="at">B =</span> <span class="dv">99</span>, <span class="at">seed =</span> <span class="dv">1</span>)<span class="sc">$</span>summary[, <span class="fu">c</span>(<span class="st">&quot;cell&quot;</span>, <span class="st">&quot;index&quot;</span>, <span class="st">&quot;mean&quot;</span>)]</span></code></pre></div>
+<p>Captured output:</p>
+<pre><code>germinaFlow data (declared design)
+  design:      CRD (completely randomized design)
+  treatment:   treatment
+  units:       12 experimental units in 2 design cell(s)
+  inspections: 14 time(s), last at 14
+  denominator: sown (seeds sown); input counts: cumulative
+  germinated:  203 of 300 (67.7%); removed: 0; right-censored (t_end = Inf): 97
+   cell              index       mean
+1     A                grp 56.0000000
+2     A                gsi  3.2261905
+3     A             timson 41.1428571
+4     A                mgt  4.7251867
+5     A                mgr  0.2118582
+6     A           var_time  2.0137766
+7     A            sd_time  1.3754872
+8     A            cv_time 29.0135406
+9     A                cvg 21.1858223
+10    A                t10  2.5958333
+11    A                t50  4.0412698
+12    A                t90  6.1075397
+13    A         uniformity  3.5117063
+14    A t50_of_denominator  5.4672619
+15    A          synchrony  0.2018840
+16    A        uncertainty  2.1624655
+17    B                grp 79.3333333
+18    B                gsi  3.2909590
+19    B             timson 47.9047619
+20    B                mgt  6.5230222
+21    B                mgr  0.1543626
+22    B           var_time  3.9381434
+23    B            sd_time  1.9292211
+24    B            cv_time 29.3884185
+25    B                cvg 15.4362647
+26    B                t10  3.9830556
+27    B                t50  5.5943732
+28    B                t90  9.0583333
+29    B         uniformity  5.0752778
+30    B t50_of_denominator  6.4186966
+31    B          synchrony  0.1919533
+32    B        uncertainty  2.4239267</code></pre>
+<h2 id="viable-seed-denominator-tetrazolium-adjusted">03. Viable-seed
+denominator (tetrazolium-adjusted)</h2>
+<p>When viability is assessed (e.g. tetrazolium), declare the viable
+count and <code>denominator = "viable"</code> so germinability is
+relative to viable seeds, not seeds sown. The choice is recorded in the
+object and in every table.</p>
+<p>Code: <code>ex/03-viable.R</code> — executed: <strong>pass</strong>
+(3.36 s, exit 0).</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(germinaFlow)</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>sim <span class="ot">&lt;-</span> <span class="cf">function</span>(<span class="at">seed =</span> <span class="dv">1</span>, <span class="at">d =</span> <span class="fu">c</span>(<span class="at">A =</span> <span class="fl">0.60</span>, <span class="at">B =</span> <span class="fl">0.85</span>), <span class="at">med =</span> <span class="fu">c</span>(<span class="at">A =</span> <span class="dv">4</span>, <span class="at">B =</span> <span class="dv">6</span>),</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>                <span class="at">units =</span> <span class="dv">6</span>, <span class="at">seeds =</span> <span class="dv">25</span>, <span class="at">days =</span> <span class="dv">14</span>) {</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">set.seed</span>(seed)</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(<span class="fu">names</span>(d), <span class="cf">function</span>(tr)</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(<span class="dv">1</span><span class="sc">:</span>units, <span class="cf">function</span>(u) {</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>      g <span class="ot">&lt;-</span> <span class="fu">rbinom</span>(<span class="dv">1</span>, seeds, d[[tr]])</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>      tt <span class="ot">&lt;-</span> <span class="fu">ceiling</span>(<span class="fu">rlnorm</span>(g, <span class="fu">log</span>(med[[tr]]), <span class="fl">0.35</span>))</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>      <span class="fu">data.frame</span>(<span class="at">unit_id =</span> <span class="fu">paste</span>(tr, u, <span class="at">sep =</span> <span class="st">&quot;-&quot;</span>), <span class="at">treatment =</span> tr,</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>                 <span class="at">time =</span> <span class="dv">1</span><span class="sc">:</span>days,</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>                 <span class="at">count =</span> <span class="fu">tabulate</span>(tt[tt <span class="sc">&lt;=</span> days], <span class="at">nbins =</span> days),</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>                 <span class="at">n_seeds =</span> seeds)</span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>    }))))</span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>dat <span class="ot">&lt;-</span> <span class="fu">sim</span>()</span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>dat<span class="sc">$</span>n_viable <span class="ot">&lt;-</span> <span class="dv">23</span></span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>gf <span class="ot">&lt;-</span> <span class="fu">GF_data</span>(dat, <span class="at">design =</span> <span class="sc">~</span> treatment, <span class="at">viable =</span> <span class="st">&quot;n_viable&quot;</span>,</span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>              <span class="at">denominator =</span> <span class="st">&quot;viable&quot;</span>)</span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a><span class="fu">GF_indices</span>(gf, <span class="at">B =</span> <span class="dv">99</span>, <span class="at">seed =</span> <span class="dv">1</span>)<span class="sc">$</span>summary[</span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a>  <span class="fu">GF_indices</span>(gf, <span class="at">B =</span> <span class="dv">99</span>, <span class="at">seed =</span> <span class="dv">1</span>)<span class="sc">$</span>summary<span class="sc">$</span>index <span class="sc">==</span> <span class="st">&quot;grp&quot;</span>, ]</span></code></pre></div>
+<p>Captured output:</p>
+<pre><code>   treatment cell index     mean       sd n_units n_defined ci_lower ci_upper
+1          A    A   grp 60.86957  8.24942       6         6 53.94928 66.34058
+17         B    B   grp 86.23188 10.07220       6         6 78.98551 92.75362
+   conf.level    method  B B.used B.failed seed
+1        0.95 bootstrap 99     99        0    1
+17       0.95 bootstrap 99     99        0    1</code></pre>
+<h2 id="randomized-blocks-and-factorial-designs">04. Randomized blocks
+and factorial designs</h2>
+<p>Blocks and factorial structure go in the design formula
+(<code>~ block + lot * treatment</code>). The block is part of the
+design, so bootstrap contexts and comparisons respect the pairing
+instead of treating rolls as independent.</p>
+<p>Code: <code>ex/04-rcb-factorial.R</code> — executed:
+<strong>pass</strong> (3.29 s, exit 0).</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(germinaFlow)</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">7</span>)</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>agro <span class="ot">&lt;-</span> <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>, <span class="cf">function</span>(b)</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(<span class="fu">c</span>(<span class="st">&quot;lotA&quot;</span>, <span class="st">&quot;lotB&quot;</span>), <span class="cf">function</span>(lot)</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>    <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(<span class="fu">c</span>(<span class="st">&quot;untreated&quot;</span>, <span class="st">&quot;primed&quot;</span>), <span class="cf">function</span>(tr) {</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>      d <span class="ot">&lt;-</span> <span class="cf">if</span> (lot <span class="sc">==</span> <span class="st">&quot;lotA&quot;</span>) <span class="fl">0.92</span> <span class="cf">else</span> <span class="fl">0.78</span></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>      <span class="cf">if</span> (tr <span class="sc">==</span> <span class="st">&quot;primed&quot;</span>) d <span class="ot">&lt;-</span> <span class="fu">min</span>(<span class="fl">0.99</span>, d <span class="sc">+</span> <span class="fl">0.05</span>)</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>      g <span class="ot">&lt;-</span> <span class="fu">rbinom</span>(<span class="dv">1</span>, <span class="dv">50</span>, d)</span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>      tt <span class="ot">&lt;-</span> <span class="fu">ceiling</span>(<span class="fu">rlnorm</span>(g, <span class="fu">log</span>(<span class="cf">if</span> (tr <span class="sc">==</span> <span class="st">&quot;primed&quot;</span>) <span class="dv">3</span> <span class="cf">else</span> <span class="fl">4.5</span>), <span class="fl">0.35</span>))</span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>      <span class="fu">data.frame</span>(<span class="at">unit_id =</span> <span class="fu">paste</span>(b, lot, tr, <span class="at">sep =</span> <span class="st">&quot;-&quot;</span>), <span class="at">block =</span> b,</span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>                 <span class="at">lot =</span> lot, <span class="at">treatment =</span> tr, <span class="at">time =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>,</span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>                 <span class="at">count =</span> <span class="fu">tabulate</span>(tt[tt <span class="sc">&lt;=</span> <span class="dv">10</span>], <span class="at">nbins =</span> <span class="dv">10</span>), <span class="at">n_seeds =</span> <span class="dv">50</span>)</span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>    }))))))</span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>gf <span class="ot">&lt;-</span> <span class="fu">GF_data</span>(agro, <span class="at">design =</span> <span class="sc">~</span> block <span class="sc">+</span> lot <span class="sc">*</span> treatment)</span>
+<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a>gf</span>
+<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a><span class="fu">GF_preflight</span>(gf)</span></code></pre></div>
+<p>Captured output:</p>
+<pre><code>germinaFlow data (declared design)
+  design:      factorial RCBD (factorial in randomized complete blocks)
+  treatment:   lot x treatment
+  block:       block
+  units:       20 experimental units in 4 design cell(s)
+  inspections: 10 time(s), last at 10
+  denominator: sown (seeds sown); input counts: partial
+  germinated:  845 of 1000 (84.5%); removed: 0; right-censored (t_end = Inf): 155
+germinaFlow pre-flight
+  20 units in 4 cell(s) (min 5/cell); last inspection t = 10; denominator: sown
+  mean final germinated 84.5%; mean right-censored 15.5%; plateau: NO (55% of units)
+  flags:
+    [warning] no_final_plateau (assay): Only 55% of units have zero new germinations in the last 2 inspection(s) and 5 seed(s) germinated at the last inspection (t = 10): the germinable fraction d is confounded with speed.
+    [info] zero_at_first_inspection (unit): 20 unit(s) had 0% germination at the first inspection.
+    [info] few_units_sandwich (cell): Smallest design cell has 5 unit(s) (&lt; 10): cluster-robust sandwich standard errors are anticonservative with so few clusters; prefer unit bootstrap.
+  recommendation: time_to_event -- Plateau absent and mean censoring 15.5%: final percentage confounds the germinable fraction with speed; use an interval-censored time-to-event model with a never-germinating fraction (later phase), with indices as description only. </code></pre>
+<h2
+id="pre-flight-censoring-plateau-and-replication-before-modelling">05.
+Pre-flight: censoring, plateau and replication before modelling</h2>
+<p><code>GF_preflight()</code> reports, per design cell, the final
+germinated fraction, whether a plateau was reached, and whether the
+never-germinating fraction is identifiable — before any model is
+fitted.</p>
+<p>Code: <code>ex/05-preflight.R</code> — executed:
+<strong>pass</strong> (2.44 s, exit 0).</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(germinaFlow)</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>sim <span class="ot">&lt;-</span> <span class="cf">function</span>(<span class="at">seed =</span> <span class="dv">1</span>, <span class="at">d =</span> <span class="fu">c</span>(<span class="at">A =</span> <span class="fl">0.60</span>, <span class="at">B =</span> <span class="fl">0.85</span>), <span class="at">med =</span> <span class="fu">c</span>(<span class="at">A =</span> <span class="dv">4</span>, <span class="at">B =</span> <span class="dv">6</span>),</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>                <span class="at">units =</span> <span class="dv">6</span>, <span class="at">seeds =</span> <span class="dv">25</span>, <span class="at">days =</span> <span class="dv">14</span>) {</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">set.seed</span>(seed)</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(<span class="fu">names</span>(d), <span class="cf">function</span>(tr)</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>    <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(<span class="dv">1</span><span class="sc">:</span>units, <span class="cf">function</span>(u) {</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>      g <span class="ot">&lt;-</span> <span class="fu">rbinom</span>(<span class="dv">1</span>, seeds, d[[tr]])</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>      tt <span class="ot">&lt;-</span> <span class="fu">ceiling</span>(<span class="fu">rlnorm</span>(g, <span class="fu">log</span>(med[[tr]]), <span class="fl">0.35</span>))</span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>      <span class="fu">data.frame</span>(<span class="at">unit_id =</span> <span class="fu">paste</span>(tr, u, <span class="at">sep =</span> <span class="st">&quot;-&quot;</span>), <span class="at">treatment =</span> tr,</span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>                 <span class="at">time =</span> <span class="dv">1</span><span class="sc">:</span>days,</span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>                 <span class="at">count =</span> <span class="fu">tabulate</span>(tt[tt <span class="sc">&lt;=</span> days], <span class="at">nbins =</span> days),</span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>                 <span class="at">n_seeds =</span> seeds)</span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>    }))))</span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a>gf <span class="ot">&lt;-</span> <span class="fu">GF_data</span>(<span class="fu">sim</span>(), <span class="at">design =</span> <span class="sc">~</span> treatment)</span>
+<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a><span class="fu">GF_preflight</span>(gf)</span></code></pre></div>
+<p>Captured output:</p>
+<pre><code>germinaFlow pre-flight
+  12 units in 2 cell(s) (min 6/cell); last inspection t = 14; denominator: sown
+  mean final germinated 67.7%; mean right-censored 32.3%; plateau: yes (92% of units)
+  flags:
+    [info] zero_at_first_inspection (unit): 12 unit(s) had 0% germination at the first inspection.
+    [info] few_units_sandwich (cell): Smallest design cell has 6 unit(s) (&lt; 10): cluster-robust sandwich standard errors are anticonservative with so few clusters; prefer unit bootstrap.
+    [warning] high_censoring (assay): Mean right-censored fraction is 32.3% of the denominator at t = 14.
+  recommendation: time_to_event -- Plateau present and mean censoring 32.3%: final percentage confounds the germinable fraction with speed; use an interval-censored time-to-event model with a never-germinating fraction (later phase), with indices as description only. </code></pre>
+<h2 id="a-short-assay-cannot-identify-the-germinable-fraction">06. A
+short assay cannot identify the germinable fraction</h2>
+<p>Ending the assay while germination is still rising confounds capacity
+(<code>d</code>) with speed. The pre-flight says so explicitly; treat
+<code>d</code> from such an assay as unidentified, not as a precise
+estimate.</p>
+<p>Code: <code>ex/06-preflight-short.R</code> — executed:
+<strong>pass</strong> (3.37 s, exit 0).</p>
+<div class="sourceCode" id="cb11"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(germinaFlow)</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>sim <span class="ot">&lt;-</span> <span class="cf">function</span>(<span class="at">seed =</span> <span class="dv">1</span>, <span class="at">d =</span> <span class="fu">c</span>(<span class="at">A =</span> <span class="fl">0.60</span>, <span class="at">B =</span> <span class="fl">0.85</span>), <span class="at">med =</span> <span class="fu">c</span>(<span class="at">A =</span> <span class="dv">4</span>, <span class="at">B =</span> <span class="dv">6</span>),</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>                <span class="at">units =</span> <span class="dv">6</span>, <span class="at">seeds =</span> <span class="dv">25</span>, <span class="at">days =</span> <span class="dv">14</span>) {</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">set.seed</span>(seed)</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(<span class="fu">names</span>(d), <span class="cf">function</span>(tr)</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>    <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(<span class="dv">1</span><span class="sc">:</span>units, <span class="cf">function</span>(u) {</span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>      g <span class="ot">&lt;-</span> <span class="fu">rbinom</span>(<span class="dv">1</span>, seeds, d[[tr]])</span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>      tt <span class="ot">&lt;-</span> <span class="fu">ceiling</span>(<span class="fu">rlnorm</span>(g, <span class="fu">log</span>(med[[tr]]), <span class="fl">0.35</span>))</span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a>      <span class="fu">data.frame</span>(<span class="at">unit_id =</span> <span class="fu">paste</span>(tr, u, <span class="at">sep =</span> <span class="st">&quot;-&quot;</span>), <span class="at">treatment =</span> tr,</span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a>                 <span class="at">time =</span> <span class="dv">1</span><span class="sc">:</span>days,</span>
+<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a>                 <span class="at">count =</span> <span class="fu">tabulate</span>(tt[tt <span class="sc">&lt;=</span> days], <span class="at">nbins =</span> days),</span>
+<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a>                 <span class="at">n_seeds =</span> seeds)</span>
+<span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a>    }))))</span>
+<span id="cb11-14"><a href="#cb11-14" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb11-15"><a href="#cb11-15" aria-hidden="true" tabindex="-1"></a>gf <span class="ot">&lt;-</span> <span class="fu">GF_data</span>(<span class="fu">sim</span>(<span class="at">days =</span> <span class="dv">4</span>), <span class="at">design =</span> <span class="sc">~</span> treatment)</span>
+<span id="cb11-16"><a href="#cb11-16" aria-hidden="true" tabindex="-1"></a><span class="fu">GF_preflight</span>(gf)</span></code></pre></div>
+<p>Captured output:</p>
+<pre><code>germinaFlow pre-flight
+  12 units in 2 cell(s) (min 6/cell); last inspection t = 4; denominator: sown
+  mean final germinated 17.7%; mean right-censored 82.3%; plateau: NO (8% of units)
+  flags:
+    [warning] no_final_plateau (assay): Only 8% of units have zero new germinations in the last 2 inspection(s) and 37 seed(s) germinated at the last inspection (t = 4): the germinable fraction d is confounded with speed.
+    [info] zero_at_first_inspection (unit): 12 unit(s) had 0% germination at the first inspection.
+    [warning] no_germination_ever (unit): 1 unit(s) never germinated: time-based indices are undefined (NA) for them.
+    [info] few_units_sandwich (cell): Smallest design cell has 6 unit(s) (&lt; 10): cluster-robust sandwich standard errors are anticonservative with so few clusters; prefer unit bootstrap.
+    [warning] high_censoring (assay): Mean right-censored fraction is 82.3% of the denominator at t = 4.
+  recommendation: time_to_event -- Plateau absent and mean censoring 82.3%: final percentage confounds the germinable fraction with speed; use an interval-censored time-to-event model with a never-germinating fraction (later phase), with indices as description only. </code></pre>
+<h2 id="classical-indices-with-between-unit-intervals">07. Classical
+indices with between-unit intervals</h2>
+<p><code>GF_indices()</code> computes the classical indices
+(germinability, Maguire speed, Timson, mean germination time/rate,
+T10/T50/T90, uniformity, synchrony, uncertainty) per experimental unit,
+with confidence intervals from resampling units — never seeds within a
+unit. Small <code>B</code> here for speed; use <code>B &gt;= 999</code>
+for reporting.</p>
+<p>Code: <code>ex/07-indices.R</code> — executed: <strong>pass</strong>
+(4.97 s, exit 0).</p>
+<div class="sourceCode" id="cb13"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(germinaFlow)</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>sim <span class="ot">&lt;-</span> <span class="cf">function</span>(<span class="at">seed =</span> <span class="dv">1</span>, <span class="at">d =</span> <span class="fu">c</span>(<span class="at">A =</span> <span class="fl">0.60</span>, <span class="at">B =</span> <span class="fl">0.85</span>), <span class="at">med =</span> <span class="fu">c</span>(<span class="at">A =</span> <span class="dv">4</span>, <span class="at">B =</span> <span class="dv">6</span>),</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>                <span class="at">units =</span> <span class="dv">6</span>, <span class="at">seeds =</span> <span class="dv">25</span>, <span class="at">days =</span> <span class="dv">14</span>) {</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">set.seed</span>(seed)</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(<span class="fu">names</span>(d), <span class="cf">function</span>(tr)</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>    <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(<span class="dv">1</span><span class="sc">:</span>units, <span class="cf">function</span>(u) {</span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>      g <span class="ot">&lt;-</span> <span class="fu">rbinom</span>(<span class="dv">1</span>, seeds, d[[tr]])</span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>      tt <span class="ot">&lt;-</span> <span class="fu">ceiling</span>(<span class="fu">rlnorm</span>(g, <span class="fu">log</span>(med[[tr]]), <span class="fl">0.35</span>))</span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>      <span class="fu">data.frame</span>(<span class="at">unit_id =</span> <span class="fu">paste</span>(tr, u, <span class="at">sep =</span> <span class="st">&quot;-&quot;</span>), <span class="at">treatment =</span> tr,</span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>                 <span class="at">time =</span> <span class="dv">1</span><span class="sc">:</span>days,</span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a>                 <span class="at">count =</span> <span class="fu">tabulate</span>(tt[tt <span class="sc">&lt;=</span> days], <span class="at">nbins =</span> days),</span>
+<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a>                 <span class="at">n_seeds =</span> seeds)</span>
+<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a>    }))))</span>
+<span id="cb13-14"><a href="#cb13-14" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb13-15"><a href="#cb13-15" aria-hidden="true" tabindex="-1"></a>gf <span class="ot">&lt;-</span> <span class="fu">GF_data</span>(<span class="fu">sim</span>(), <span class="at">design =</span> <span class="sc">~</span> treatment)</span>
+<span id="cb13-16"><a href="#cb13-16" aria-hidden="true" tabindex="-1"></a>idx <span class="ot">&lt;-</span> <span class="fu">GF_indices</span>(gf, <span class="at">B =</span> <span class="dv">199</span>, <span class="at">seed =</span> <span class="dv">1</span>)</span>
+<span id="cb13-17"><a href="#cb13-17" aria-hidden="true" tabindex="-1"></a>idx<span class="sc">$</span>summary[idx<span class="sc">$</span>summary<span class="sc">$</span>index <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">&quot;grp&quot;</span>, <span class="st">&quot;mgt&quot;</span>, <span class="st">&quot;t50&quot;</span>),</span>
+<span id="cb13-18"><a href="#cb13-18" aria-hidden="true" tabindex="-1"></a>            <span class="fu">c</span>(<span class="st">&quot;cell&quot;</span>, <span class="st">&quot;index&quot;</span>, <span class="st">&quot;mean&quot;</span>, <span class="st">&quot;ci_lower&quot;</span>, <span class="st">&quot;ci_upper&quot;</span>, <span class="st">&quot;method&quot;</span>)]</span></code></pre></div>
+<p>Captured output:</p>
+<pre><code>   cell index      mean  ci_lower  ci_upper    method
+1     A   grp 56.000000 50.000000 61.333333 bootstrap
+4     A   mgt  4.725187  4.600753  4.869363 bootstrap
+11    A   t50  4.041270  3.815278  4.233651 bootstrap
+17    B   grp 79.333333 72.633333 85.333333 bootstrap
+20    B   mgt  6.523022  6.118856  6.935438 bootstrap
+27    B   t50  5.594373  5.142286  6.073565 bootstrap</code></pre>
+<h2
+id="undefined-indices-are-na-with-a-reason-never-disguised-zeros">08.
+Undefined indices are NA with a reason, never disguised zeros</h2>
+<p>A cell with no germination has no mean germination time. The package
+reports <code>NA</code> with a recorded reason instead of a zero that
+would poison downstream means.</p>
+<p>Code: <code>ex/08-indices-undefined.R</code> — executed:
+<strong>pass</strong> (5.45 s, exit 0).</p>
+<div class="sourceCode" id="cb15"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(germinaFlow)</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>sim <span class="ot">&lt;-</span> <span class="cf">function</span>(<span class="at">seed =</span> <span class="dv">1</span>, <span class="at">d =</span> <span class="fu">c</span>(<span class="at">A =</span> <span class="fl">0.60</span>, <span class="at">B =</span> <span class="fl">0.85</span>), <span class="at">med =</span> <span class="fu">c</span>(<span class="at">A =</span> <span class="dv">4</span>, <span class="at">B =</span> <span class="dv">6</span>),</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>                <span class="at">units =</span> <span class="dv">6</span>, <span class="at">seeds =</span> <span class="dv">25</span>, <span class="at">days =</span> <span class="dv">14</span>) {</span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">set.seed</span>(seed)</span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(<span class="fu">names</span>(d), <span class="cf">function</span>(tr)</span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>    <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(<span class="dv">1</span><span class="sc">:</span>units, <span class="cf">function</span>(u) {</span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>      g <span class="ot">&lt;-</span> <span class="fu">rbinom</span>(<span class="dv">1</span>, seeds, d[[tr]])</span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a>      tt <span class="ot">&lt;-</span> <span class="fu">ceiling</span>(<span class="fu">rlnorm</span>(g, <span class="fu">log</span>(med[[tr]]), <span class="fl">0.35</span>))</span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a>      <span class="fu">data.frame</span>(<span class="at">unit_id =</span> <span class="fu">paste</span>(tr, u, <span class="at">sep =</span> <span class="st">&quot;-&quot;</span>), <span class="at">treatment =</span> tr,</span>
+<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a>                 <span class="at">time =</span> <span class="dv">1</span><span class="sc">:</span>days,</span>
+<span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a>                 <span class="at">count =</span> <span class="fu">tabulate</span>(tt[tt <span class="sc">&lt;=</span> days], <span class="at">nbins =</span> days),</span>
+<span id="cb15-12"><a href="#cb15-12" aria-hidden="true" tabindex="-1"></a>                 <span class="at">n_seeds =</span> seeds)</span>
+<span id="cb15-13"><a href="#cb15-13" aria-hidden="true" tabindex="-1"></a>    }))))</span>
+<span id="cb15-14"><a href="#cb15-14" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb15-15"><a href="#cb15-15" aria-hidden="true" tabindex="-1"></a>gf <span class="ot">&lt;-</span> <span class="fu">GF_data</span>(<span class="fu">sim</span>(<span class="at">d =</span> <span class="fu">c</span>(<span class="at">A =</span> <span class="fl">0.60</span>, <span class="at">B =</span> <span class="fl">0.0</span>)), <span class="at">design =</span> <span class="sc">~</span> treatment)</span>
+<span id="cb15-16"><a href="#cb15-16" aria-hidden="true" tabindex="-1"></a>idx <span class="ot">&lt;-</span> <span class="fu">GF_indices</span>(gf, <span class="at">B =</span> <span class="dv">99</span>, <span class="at">seed =</span> <span class="dv">1</span>)</span>
+<span id="cb15-17"><a href="#cb15-17" aria-hidden="true" tabindex="-1"></a>idx<span class="sc">$</span>summary[idx<span class="sc">$</span>summary<span class="sc">$</span>cell <span class="sc">==</span> <span class="st">&quot;B&quot;</span>,</span>
+<span id="cb15-18"><a href="#cb15-18" aria-hidden="true" tabindex="-1"></a>            <span class="fu">c</span>(<span class="st">&quot;cell&quot;</span>, <span class="st">&quot;index&quot;</span>, <span class="st">&quot;mean&quot;</span>, <span class="st">&quot;n_defined&quot;</span>)]</span>
+<span id="cb15-19"><a href="#cb15-19" aria-hidden="true" tabindex="-1"></a>idx<span class="sc">$</span>undefined</span></code></pre></div>
+<p>Captured output:</p>
+<pre><code>   cell              index mean n_defined
+17    B                grp    0         6
+18    B                gsi    0         6
+19    B             timson    0         6
+20    B                mgt   NA         0
+21    B                mgr   NA         0
+22    B           var_time   NA         0
+23    B            sd_time   NA         0
+24    B            cv_time   NA         0
+25    B                cvg   NA         0
+26    B                t10   NA         0
+27    B                t50   NA         0
+28    B                t90   NA         0
+29    B         uniformity   NA         0
+30    B t50_of_denominator   NA         0
+31    B          synchrony   NA         0
+32    B        uncertainty   NA         0
+   unit_id              index                                           reason
+1      A-4 t50_of_denominator final germinability below 50% of the denominator
+2      A-6 t50_of_denominator final germinability below 50% of the denominator
+3      B-1                mgt                      no germination in this unit
+4      B-1                mgr                      no germination in this unit
+5      B-1           var_time                      no germination in this unit
+6      B-1            sd_time                      no germination in this unit
+7      B-1            cv_time                      no germination in this unit
+8      B-1                cvg                      no germination in this unit
+9      B-1                t10                      no germination in this unit
+10     B-1                t50                      no germination in this unit
+11     B-1                t90                      no germination in this unit
+12     B-1         uniformity                      no germination in this unit
+13     B-1 t50_of_denominator                      no germination in this unit
+14     B-1          synchrony                      no germination in this unit
+15     B-1        uncertainty                      no germination in this unit
+16     B-2                mgt                      no germination in this unit
+17     B-2                mgr                      no germination in this unit
+18     B-2           var_time                      no germination in this unit
+19     B-2            sd_time                      no germination in this unit
+20     B-2            cv_time                      no germination in this unit
+21     B-2                cvg                      no germination in this unit
+22     B-2                t10                      no germination in this unit
+[... 58 more lines in output/08-indices-undefined.out.txt]</code></pre>
+<h2 id="t50-of-what-declaring-the-quantile-basis">09. T50 of what?
+Declaring the quantile basis</h2>
+<p>Interpolated T10/T50/T90 can be relative to the final germinated
+count or to the denominator. The basis changes the number when
+germinability is below 100%, so it is an explicit argument, recorded in
+the output.</p>
+<p>Code: <code>ex/09-quantile-basis.R</code> — executed:
+<strong>pass</strong> (5.19 s, exit 0).</p>
+<div class="sourceCode" id="cb17"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(germinaFlow)</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>sim <span class="ot">&lt;-</span> <span class="cf">function</span>(<span class="at">seed =</span> <span class="dv">1</span>, <span class="at">d =</span> <span class="fu">c</span>(<span class="at">A =</span> <span class="fl">0.60</span>, <span class="at">B =</span> <span class="fl">0.85</span>), <span class="at">med =</span> <span class="fu">c</span>(<span class="at">A =</span> <span class="dv">4</span>, <span class="at">B =</span> <span class="dv">6</span>),</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>                <span class="at">units =</span> <span class="dv">6</span>, <span class="at">seeds =</span> <span class="dv">25</span>, <span class="at">days =</span> <span class="dv">14</span>) {</span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">set.seed</span>(seed)</span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(<span class="fu">names</span>(d), <span class="cf">function</span>(tr)</span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>    <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(<span class="dv">1</span><span class="sc">:</span>units, <span class="cf">function</span>(u) {</span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a>      g <span class="ot">&lt;-</span> <span class="fu">rbinom</span>(<span class="dv">1</span>, seeds, d[[tr]])</span>
+<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a>      tt <span class="ot">&lt;-</span> <span class="fu">ceiling</span>(<span class="fu">rlnorm</span>(g, <span class="fu">log</span>(med[[tr]]), <span class="fl">0.35</span>))</span>
+<span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a>      <span class="fu">data.frame</span>(<span class="at">unit_id =</span> <span class="fu">paste</span>(tr, u, <span class="at">sep =</span> <span class="st">&quot;-&quot;</span>), <span class="at">treatment =</span> tr,</span>
+<span id="cb17-10"><a href="#cb17-10" aria-hidden="true" tabindex="-1"></a>                 <span class="at">time =</span> <span class="dv">1</span><span class="sc">:</span>days,</span>
+<span id="cb17-11"><a href="#cb17-11" aria-hidden="true" tabindex="-1"></a>                 <span class="at">count =</span> <span class="fu">tabulate</span>(tt[tt <span class="sc">&lt;=</span> days], <span class="at">nbins =</span> days),</span>
+<span id="cb17-12"><a href="#cb17-12" aria-hidden="true" tabindex="-1"></a>                 <span class="at">n_seeds =</span> seeds)</span>
+<span id="cb17-13"><a href="#cb17-13" aria-hidden="true" tabindex="-1"></a>    }))))</span>
+<span id="cb17-14"><a href="#cb17-14" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb17-15"><a href="#cb17-15" aria-hidden="true" tabindex="-1"></a>gf <span class="ot">&lt;-</span> <span class="fu">GF_data</span>(<span class="fu">sim</span>(), <span class="at">design =</span> <span class="sc">~</span> treatment)</span>
+<span id="cb17-16"><a href="#cb17-16" aria-hidden="true" tabindex="-1"></a>a <span class="ot">&lt;-</span> <span class="fu">GF_indices</span>(gf, <span class="at">B =</span> <span class="dv">99</span>, <span class="at">seed =</span> <span class="dv">1</span>,</span>
+<span id="cb17-17"><a href="#cb17-17" aria-hidden="true" tabindex="-1"></a>                <span class="at">quantile_basis =</span> <span class="st">&quot;final_germinated&quot;</span>)<span class="sc">$</span>summary</span>
+<span id="cb17-18"><a href="#cb17-18" aria-hidden="true" tabindex="-1"></a>b <span class="ot">&lt;-</span> <span class="fu">GF_indices</span>(gf, <span class="at">B =</span> <span class="dv">99</span>, <span class="at">seed =</span> <span class="dv">1</span>,</span>
+<span id="cb17-19"><a href="#cb17-19" aria-hidden="true" tabindex="-1"></a>                <span class="at">quantile_basis =</span> <span class="st">&quot;denominator&quot;</span>)<span class="sc">$</span>summary</span>
+<span id="cb17-20"><a href="#cb17-20" aria-hidden="true" tabindex="-1"></a><span class="fu">rbind</span>(<span class="at">final =</span> a[a<span class="sc">$</span>index <span class="sc">==</span> <span class="st">&quot;t50&quot;</span>, <span class="fu">c</span>(<span class="st">&quot;cell&quot;</span>, <span class="st">&quot;mean&quot;</span>)],</span>
+<span id="cb17-21"><a href="#cb17-21" aria-hidden="true" tabindex="-1"></a>      <span class="at">denom =</span> b[b<span class="sc">$</span>index <span class="sc">==</span> <span class="st">&quot;t50&quot;</span>, <span class="fu">c</span>(<span class="st">&quot;cell&quot;</span>, <span class="st">&quot;mean&quot;</span>)])</span></code></pre></div>
+<p>Captured output:</p>
+<pre><code>         cell     mean
+final.11    A 4.041270
+final.27    B 5.594373
+denom.11    A 5.467262
+denom.27    B 6.418697</code></pre>
+<h2 id="the-descriptive-hill-curve-and-its-censoring-caveat">10. The
+descriptive Hill curve — and its censoring caveat</h2>
+<p><code>GF_curve()</code> fits the four-parameter Hill curve to
+cumulative germination as a descriptive summary. It ignores interval
+censoring and the never-germinating fraction as a mixture component; the
+caveat travels with the object and its plot caption. For inference use
+<code>GF_tte()</code>.</p>
+<p>Code: <code>ex/10-curve-hill.R</code> — executed:
+<strong>pass</strong> (3.14 s, exit 0).</p>
+<div class="sourceCode" id="cb19"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(germinaFlow)</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>sim <span class="ot">&lt;-</span> <span class="cf">function</span>(<span class="at">seed =</span> <span class="dv">1</span>, <span class="at">d =</span> <span class="fu">c</span>(<span class="at">A =</span> <span class="fl">0.60</span>, <span class="at">B =</span> <span class="fl">0.85</span>), <span class="at">med =</span> <span class="fu">c</span>(<span class="at">A =</span> <span class="dv">4</span>, <span class="at">B =</span> <span class="dv">6</span>),</span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>                <span class="at">units =</span> <span class="dv">6</span>, <span class="at">seeds =</span> <span class="dv">25</span>, <span class="at">days =</span> <span class="dv">14</span>) {</span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">set.seed</span>(seed)</span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(<span class="fu">names</span>(d), <span class="cf">function</span>(tr)</span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a>    <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(<span class="dv">1</span><span class="sc">:</span>units, <span class="cf">function</span>(u) {</span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a>      g <span class="ot">&lt;-</span> <span class="fu">rbinom</span>(<span class="dv">1</span>, seeds, d[[tr]])</span>
+<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a>      tt <span class="ot">&lt;-</span> <span class="fu">ceiling</span>(<span class="fu">rlnorm</span>(g, <span class="fu">log</span>(med[[tr]]), <span class="fl">0.35</span>))</span>
+<span id="cb19-9"><a href="#cb19-9" aria-hidden="true" tabindex="-1"></a>      <span class="fu">data.frame</span>(<span class="at">unit_id =</span> <span class="fu">paste</span>(tr, u, <span class="at">sep =</span> <span class="st">&quot;-&quot;</span>), <span class="at">treatment =</span> tr,</span>
+<span id="cb19-10"><a href="#cb19-10" aria-hidden="true" tabindex="-1"></a>                 <span class="at">time =</span> <span class="dv">1</span><span class="sc">:</span>days,</span>
+<span id="cb19-11"><a href="#cb19-11" aria-hidden="true" tabindex="-1"></a>                 <span class="at">count =</span> <span class="fu">tabulate</span>(tt[tt <span class="sc">&lt;=</span> days], <span class="at">nbins =</span> days),</span>
+<span id="cb19-12"><a href="#cb19-12" aria-hidden="true" tabindex="-1"></a>                 <span class="at">n_seeds =</span> seeds)</span>
+<span id="cb19-13"><a href="#cb19-13" aria-hidden="true" tabindex="-1"></a>    }))))</span>
+<span id="cb19-14"><a href="#cb19-14" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb19-15"><a href="#cb19-15" aria-hidden="true" tabindex="-1"></a>gf <span class="ot">&lt;-</span> <span class="fu">GF_data</span>(<span class="fu">sim</span>(), <span class="at">design =</span> <span class="sc">~</span> treatment)</span>
+<span id="cb19-16"><a href="#cb19-16" aria-hidden="true" tabindex="-1"></a><span class="fu">GF_curve</span>(gf)</span></code></pre></div>
+<p>Captured output:</p>
+<pre><code>germinaFlow descriptive Hill curve (least squares on cumulative  proportions)
+ cell c         d        b        e     P_end          rss converged d_lower
+    A 0 0.5627481 5.323004 4.015415 0.5620194 0.0001289823      TRUE      NA
+    B 0 0.7922917 5.266796 5.661153 0.7856207 0.0050901342      TRUE      NA
+ d_upper e_lower e_upper
+      NA      NA      NA
+      NA      NA      NA
+  CAVEAT: GF_curve() is descriptive only: least squares on cumulative totals ignores interval censoring and the never-germinating fraction, cumulative points are not independent, and the asymptote d is not an identified germinable fraction. Use GF_tte() for inference. 
+
+[stderr]
+Warning message:
+GF_curve() is descriptive only: least squares on cumulative totals ignores interval censoring and the never-germinating fraction, cumulative points are not independent, and the asymptote d is not an identified germinable fraction. Use GF_tte() for inference. </code></pre>
+<h2 id="time-to-event-model-with-a-never-germinating-fraction">11.
+Time-to-event model with a never-germinating fraction</h2>
+<p><code>GF_tte()</code> fits an interval-censored time-to-event model
+(log-logistic by default) with germinable fraction <code>d</code>,
+median <code>e</code> of the germinable fraction and slope
+<code>b</code>, orchestrating the validated <code>drcte</code> engine.
+Intervals come from resampling experimental units. Truth here: A
+<code>d = 0.60</code>, median 4; B <code>d = 0.85</code>, median 6.</p>
+<p>Code: <code>ex/11-tte-basic.R</code> — executed:
+<strong>pass</strong> (16.99 s, exit 0).</p>
+<div class="sourceCode" id="cb21"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(germinaFlow)</span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>sim <span class="ot">&lt;-</span> <span class="cf">function</span>(<span class="at">seed =</span> <span class="dv">1</span>, <span class="at">d =</span> <span class="fu">c</span>(<span class="at">A =</span> <span class="fl">0.60</span>, <span class="at">B =</span> <span class="fl">0.85</span>), <span class="at">med =</span> <span class="fu">c</span>(<span class="at">A =</span> <span class="dv">4</span>, <span class="at">B =</span> <span class="dv">6</span>),</span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>                <span class="at">units =</span> <span class="dv">6</span>, <span class="at">seeds =</span> <span class="dv">25</span>, <span class="at">days =</span> <span class="dv">14</span>) {</span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">set.seed</span>(seed)</span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(<span class="fu">names</span>(d), <span class="cf">function</span>(tr)</span>
+<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a>    <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(<span class="dv">1</span><span class="sc">:</span>units, <span class="cf">function</span>(u) {</span>
+<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a>      g <span class="ot">&lt;-</span> <span class="fu">rbinom</span>(<span class="dv">1</span>, seeds, d[[tr]])</span>
+<span id="cb21-8"><a href="#cb21-8" aria-hidden="true" tabindex="-1"></a>      tt <span class="ot">&lt;-</span> <span class="fu">ceiling</span>(<span class="fu">rlnorm</span>(g, <span class="fu">log</span>(med[[tr]]), <span class="fl">0.35</span>))</span>
+<span id="cb21-9"><a href="#cb21-9" aria-hidden="true" tabindex="-1"></a>      <span class="fu">data.frame</span>(<span class="at">unit_id =</span> <span class="fu">paste</span>(tr, u, <span class="at">sep =</span> <span class="st">&quot;-&quot;</span>), <span class="at">treatment =</span> tr,</span>
+<span id="cb21-10"><a href="#cb21-10" aria-hidden="true" tabindex="-1"></a>                 <span class="at">time =</span> <span class="dv">1</span><span class="sc">:</span>days,</span>
+<span id="cb21-11"><a href="#cb21-11" aria-hidden="true" tabindex="-1"></a>                 <span class="at">count =</span> <span class="fu">tabulate</span>(tt[tt <span class="sc">&lt;=</span> days], <span class="at">nbins =</span> days),</span>
+<span id="cb21-12"><a href="#cb21-12" aria-hidden="true" tabindex="-1"></a>                 <span class="at">n_seeds =</span> seeds)</span>
+<span id="cb21-13"><a href="#cb21-13" aria-hidden="true" tabindex="-1"></a>    }))))</span>
+<span id="cb21-14"><a href="#cb21-14" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb21-15"><a href="#cb21-15" aria-hidden="true" tabindex="-1"></a>gf <span class="ot">&lt;-</span> <span class="fu">GF_data</span>(<span class="fu">sim</span>(<span class="at">units =</span> <span class="dv">8</span>, <span class="at">seeds =</span> <span class="dv">50</span>), <span class="at">design =</span> <span class="sc">~</span> treatment)</span>
+<span id="cb21-16"><a href="#cb21-16" aria-hidden="true" tabindex="-1"></a>fit <span class="ot">&lt;-</span> <span class="fu">GF_tte</span>(gf, <span class="at">B =</span> <span class="dv">99</span>, <span class="at">seed =</span> <span class="dv">1</span>)</span>
+<span id="cb21-17"><a href="#cb21-17" aria-hidden="true" tabindex="-1"></a>fit</span>
+<span id="cb21-18"><a href="#cb21-18" aria-hidden="true" tabindex="-1"></a><span class="fu">GF_table</span>(fit)[, <span class="fu">c</span>(<span class="st">&quot;cell&quot;</span>, <span class="st">&quot;estimand&quot;</span>, <span class="st">&quot;estimate&quot;</span>, <span class="st">&quot;ci_lower&quot;</span>,</span>
+<span id="cb21-19"><a href="#cb21-19" aria-hidden="true" tabindex="-1"></a>                  <span class="st">&quot;ci_upper&quot;</span>, <span class="st">&quot;ci_method&quot;</span>)]</span></code></pre></div>
+<p>Captured output:</p>
+<pre><code>germinaFlow time-to-event fit (loglogistic; denominator: sown; block: none; removals: censor)
+  parameters by cell: d+e  
+ cell profile estimand  estimate  ci_lower  ci_upper    se_boot se_sandwich
+    A       1        d 0.5936797 0.5712419 0.6173755 0.01257073          NA
+    A       1        e 3.9554483 3.7818269 4.0722730 0.07902195          NA
+    A       1        b 4.9201725 4.6313727 5.2780532 0.17136312          NA
+    A       1      T50 3.9554483 3.7818269 4.0722730 0.07902195          NA
+    A       1    P(14) 0.5924998 0.5699904 0.6163750 0.01267404          NA
+    B       2        d 0.8621402 0.8312639 0.8937483 0.01664131          NA
+    B       2        e 6.1361878 5.9537647 6.2977275 0.09375923          NA
+    B       2        b 4.9201725 4.6313727 5.2780532 0.17136312          NA
+    B       2      T50 6.1361878 5.9537647 6.2977275 0.09375923          NA
+    B       2    P(14) 0.8474986 0.8175014 0.8813730 0.01649363          NA
+ identified
+       TRUE
+         NA
+         NA
+         NA
+         NA
+       TRUE
+         NA
+         NA
+         NA
+         NA
+  bootstrap: context units, B = 99, B.used = 99, B.failed = 0, seed = 1
+  sandwich: not available: cluster-robust sandwich from the engine is verified clean only for the saturated cell model (b, d, e by cell); with restricted pmodels it returns absurd SEs or fails, so bootstrap SEs are reported instead 
+  Full estimands (T10/T90, P(t)) in $estimands; engine fit in $fit.
+   cell estimand  estimate  ci_lower  ci_upper
+1     A        d 0.5936797 0.5712419 0.6173755
+2     A        e 3.9554483 3.7818269 4.0722730
+3     A        b 4.9201725 4.6313727 5.2780532
+4     A      T10 2.5307590 2.3744353 2.6416792
+5     A      T50 3.9554483 3.7818269 4.0722730
+6     A      T90 6.1821657 5.9251332 6.4534205
+7     A    P(14) 0.5924998 0.5699904 0.6163750
+8     B        d 0.8621402 0.8312639 0.8937483
+9     B        e 6.1361878 5.9537647 6.2977275
+10    B        b 4.9201725 4.6313727 5.2780532
+11    B      T10 3.9260309 3.7443394 4.1513953
+12    B      T50 6.1361878 5.9537647 6.2977275
+[... 17 more lines in output/11-tte-basic.out.txt]</code></pre>
+<h2 id="choosing-the-distribution-and-which-parameters-vary-by-cell">12.
+Choosing the distribution and which parameters vary by cell</h2>
+<p><code>dist</code> selects log-logistic, log-normal or Weibull;
+<code>params_by</code> declares which parameters get a separate value
+per design cell; <code>select = "lrt"</code> compares nested parameter
+structures by likelihood-ratio tests.</p>
+<p>Code: <code>ex/12-tte-dist.R</code> — executed: <strong>pass</strong>
+(9.99 s, exit 0).</p>
+<div class="sourceCode" id="cb23"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(germinaFlow)</span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>sim <span class="ot">&lt;-</span> <span class="cf">function</span>(<span class="at">seed =</span> <span class="dv">1</span>, <span class="at">d =</span> <span class="fu">c</span>(<span class="at">A =</span> <span class="fl">0.60</span>, <span class="at">B =</span> <span class="fl">0.85</span>), <span class="at">med =</span> <span class="fu">c</span>(<span class="at">A =</span> <span class="dv">4</span>, <span class="at">B =</span> <span class="dv">6</span>),</span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>                <span class="at">units =</span> <span class="dv">6</span>, <span class="at">seeds =</span> <span class="dv">25</span>, <span class="at">days =</span> <span class="dv">14</span>) {</span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">set.seed</span>(seed)</span>
+<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(<span class="fu">names</span>(d), <span class="cf">function</span>(tr)</span>
+<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a>    <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(<span class="dv">1</span><span class="sc">:</span>units, <span class="cf">function</span>(u) {</span>
+<span id="cb23-7"><a href="#cb23-7" aria-hidden="true" tabindex="-1"></a>      g <span class="ot">&lt;-</span> <span class="fu">rbinom</span>(<span class="dv">1</span>, seeds, d[[tr]])</span>
+<span id="cb23-8"><a href="#cb23-8" aria-hidden="true" tabindex="-1"></a>      tt <span class="ot">&lt;-</span> <span class="fu">ceiling</span>(<span class="fu">rlnorm</span>(g, <span class="fu">log</span>(med[[tr]]), <span class="fl">0.35</span>))</span>
+<span id="cb23-9"><a href="#cb23-9" aria-hidden="true" tabindex="-1"></a>      <span class="fu">data.frame</span>(<span class="at">unit_id =</span> <span class="fu">paste</span>(tr, u, <span class="at">sep =</span> <span class="st">&quot;-&quot;</span>), <span class="at">treatment =</span> tr,</span>
+<span id="cb23-10"><a href="#cb23-10" aria-hidden="true" tabindex="-1"></a>                 <span class="at">time =</span> <span class="dv">1</span><span class="sc">:</span>days,</span>
+<span id="cb23-11"><a href="#cb23-11" aria-hidden="true" tabindex="-1"></a>                 <span class="at">count =</span> <span class="fu">tabulate</span>(tt[tt <span class="sc">&lt;=</span> days], <span class="at">nbins =</span> days),</span>
+<span id="cb23-12"><a href="#cb23-12" aria-hidden="true" tabindex="-1"></a>                 <span class="at">n_seeds =</span> seeds)</span>
+<span id="cb23-13"><a href="#cb23-13" aria-hidden="true" tabindex="-1"></a>    }))))</span>
+<span id="cb23-14"><a href="#cb23-14" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb23-15"><a href="#cb23-15" aria-hidden="true" tabindex="-1"></a>gf <span class="ot">&lt;-</span> <span class="fu">GF_data</span>(<span class="fu">sim</span>(<span class="at">units =</span> <span class="dv">8</span>, <span class="at">seeds =</span> <span class="dv">50</span>), <span class="at">design =</span> <span class="sc">~</span> treatment)</span>
+<span id="cb23-16"><a href="#cb23-16" aria-hidden="true" tabindex="-1"></a>fit <span class="ot">&lt;-</span> <span class="fu">GF_tte</span>(gf, <span class="at">dist =</span> <span class="st">&quot;lognormal&quot;</span>, <span class="at">params_by =</span> <span class="fu">c</span>(<span class="st">&quot;d&quot;</span>, <span class="st">&quot;e&quot;</span>, <span class="st">&quot;b&quot;</span>),</span>
+<span id="cb23-17"><a href="#cb23-17" aria-hidden="true" tabindex="-1"></a>              <span class="at">B =</span> <span class="dv">49</span>, <span class="at">seed =</span> <span class="dv">2</span>)</span>
+<span id="cb23-18"><a href="#cb23-18" aria-hidden="true" tabindex="-1"></a><span class="fu">GF_table</span>(fit)[, <span class="fu">c</span>(<span class="st">&quot;cell&quot;</span>, <span class="st">&quot;estimand&quot;</span>, <span class="st">&quot;estimate&quot;</span>, <span class="st">&quot;ci_lower&quot;</span>,</span>
+<span id="cb23-19"><a href="#cb23-19" aria-hidden="true" tabindex="-1"></a>                  <span class="st">&quot;ci_upper&quot;</span>)]</span></code></pre></div>
+<p>Captured output:</p>
+<pre><code>   cell estimand  estimate  ci_lower  ci_upper
+1     A        d 0.5925374 0.5711031 0.6170094
+2     A        e 3.9964983 3.8962523 4.1325060
+3     A        b 3.0404560 2.7827415 3.2732053
+4     A      T10 2.6219511 2.4664449 2.7791516
+5     A      T50 3.9964983 3.8962523 4.1325060
+6     A      T90 6.0916460 5.8951403 6.3948304
+7     A    P(14) 0.5924965 0.5710088 0.6169955
+8     B        d 0.8568093 0.8296161 0.8856369
+9     B        e 6.1197680 5.9551845 6.2612590
+10    B        b 2.7730848 2.5381879 3.0857623
+11    B      T10 3.8550534 3.6160859 4.1194411
+12    B      T50 6.1197680 5.9551845 6.2612590
+13    B      T90 9.7149266 9.4532421 9.9569954
+14    B    P(14) 0.8474943 0.8204984 0.8764971</code></pre>
+<h2 id="independent-diagnostic-turnbull-and-no-cure-aft">13. Independent
+diagnostic: Turnbull and no-cure AFT</h2>
+<p><code>GF_tte_diag()</code> checks the cure-fraction model against a
+nonparametric Turnbull estimate and a no-cure AFT fit via
+<code>survival</code> — an independent route to the same data, useful
+when the plateau is doubtful.</p>
+<p>Code: <code>ex/13-tte-diag.R</code> — executed: <strong>pass</strong>
+(2.42 s, exit 0).</p>
+<div class="sourceCode" id="cb25"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(germinaFlow)</span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>sim <span class="ot">&lt;-</span> <span class="cf">function</span>(<span class="at">seed =</span> <span class="dv">1</span>, <span class="at">d =</span> <span class="fu">c</span>(<span class="at">A =</span> <span class="fl">0.60</span>, <span class="at">B =</span> <span class="fl">0.85</span>), <span class="at">med =</span> <span class="fu">c</span>(<span class="at">A =</span> <span class="dv">4</span>, <span class="at">B =</span> <span class="dv">6</span>),</span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>                <span class="at">units =</span> <span class="dv">6</span>, <span class="at">seeds =</span> <span class="dv">25</span>, <span class="at">days =</span> <span class="dv">14</span>) {</span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">set.seed</span>(seed)</span>
+<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(<span class="fu">names</span>(d), <span class="cf">function</span>(tr)</span>
+<span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a>    <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(<span class="dv">1</span><span class="sc">:</span>units, <span class="cf">function</span>(u) {</span>
+<span id="cb25-7"><a href="#cb25-7" aria-hidden="true" tabindex="-1"></a>      g <span class="ot">&lt;-</span> <span class="fu">rbinom</span>(<span class="dv">1</span>, seeds, d[[tr]])</span>
+<span id="cb25-8"><a href="#cb25-8" aria-hidden="true" tabindex="-1"></a>      tt <span class="ot">&lt;-</span> <span class="fu">ceiling</span>(<span class="fu">rlnorm</span>(g, <span class="fu">log</span>(med[[tr]]), <span class="fl">0.35</span>))</span>
+<span id="cb25-9"><a href="#cb25-9" aria-hidden="true" tabindex="-1"></a>      <span class="fu">data.frame</span>(<span class="at">unit_id =</span> <span class="fu">paste</span>(tr, u, <span class="at">sep =</span> <span class="st">&quot;-&quot;</span>), <span class="at">treatment =</span> tr,</span>
+<span id="cb25-10"><a href="#cb25-10" aria-hidden="true" tabindex="-1"></a>                 <span class="at">time =</span> <span class="dv">1</span><span class="sc">:</span>days,</span>
+<span id="cb25-11"><a href="#cb25-11" aria-hidden="true" tabindex="-1"></a>                 <span class="at">count =</span> <span class="fu">tabulate</span>(tt[tt <span class="sc">&lt;=</span> days], <span class="at">nbins =</span> days),</span>
+<span id="cb25-12"><a href="#cb25-12" aria-hidden="true" tabindex="-1"></a>                 <span class="at">n_seeds =</span> seeds)</span>
+<span id="cb25-13"><a href="#cb25-13" aria-hidden="true" tabindex="-1"></a>    }))))</span>
+<span id="cb25-14"><a href="#cb25-14" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb25-15"><a href="#cb25-15" aria-hidden="true" tabindex="-1"></a>gf <span class="ot">&lt;-</span> <span class="fu">GF_data</span>(<span class="fu">sim</span>(<span class="at">units =</span> <span class="dv">8</span>, <span class="at">seeds =</span> <span class="dv">50</span>), <span class="at">design =</span> <span class="sc">~</span> treatment)</span>
+<span id="cb25-16"><a href="#cb25-16" aria-hidden="true" tabindex="-1"></a><span class="fu">GF_tte_diag</span>(gf)</span></code></pre></div>
+<p>Captured output:</p>
+<pre><code>germinaFlow time-to-event diagnostic (Turnbull NPMLE + no-cure AFT, lognormal )
+ cell n_units final_frac turnbull_F_end turnbull_median aft_median aft_scale
+    A       8     0.5925         0.5925             5.5   8.823645 1.0603322
+    B       8     0.8475         0.8475             6.5   7.131176 0.5122115
+ aft_P_end
+ 0.6683481
+ 0.9060803
+  CAVEAT: AFT has no never-germinating fraction: its curve tends to 1, so with a real cure fraction it inflates median/scale and cannot estimate d. Turnbull is model-free but pools units within cell. Diagnostic only; see GF_tte() for inference. </code></pre>
+<h2 id="contrasts-on-d-and-e-odds-ratios-and-median-ratios">14.
+Contrasts on d and e: odds ratios and median ratios</h2>
+<p><code>GF_compare()</code> forms pairwise contrasts on declared
+estimands with the correct scale: odds ratio (reference 1) for
+<code>d</code>, ratio (reference 1) for <code>e</code>, difference
+(reference 0) where that is the natural scale. Multiplicity adjustment
+is declared (<code>adjust</code>, <code>family_scope</code>).</p>
+<p>Code: <code>ex/14-compare-tte.R</code> — executed:
+<strong>pass</strong> (19.72 s, exit 0).</p>
+<div class="sourceCode" id="cb27"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(germinaFlow)</span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>sim <span class="ot">&lt;-</span> <span class="cf">function</span>(<span class="at">seed =</span> <span class="dv">1</span>, <span class="at">d =</span> <span class="fu">c</span>(<span class="at">A =</span> <span class="fl">0.60</span>, <span class="at">B =</span> <span class="fl">0.85</span>), <span class="at">med =</span> <span class="fu">c</span>(<span class="at">A =</span> <span class="dv">4</span>, <span class="at">B =</span> <span class="dv">6</span>),</span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a>                <span class="at">units =</span> <span class="dv">6</span>, <span class="at">seeds =</span> <span class="dv">25</span>, <span class="at">days =</span> <span class="dv">14</span>) {</span>
+<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">set.seed</span>(seed)</span>
+<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(<span class="fu">names</span>(d), <span class="cf">function</span>(tr)</span>
+<span id="cb27-6"><a href="#cb27-6" aria-hidden="true" tabindex="-1"></a>    <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(<span class="dv">1</span><span class="sc">:</span>units, <span class="cf">function</span>(u) {</span>
+<span id="cb27-7"><a href="#cb27-7" aria-hidden="true" tabindex="-1"></a>      g <span class="ot">&lt;-</span> <span class="fu">rbinom</span>(<span class="dv">1</span>, seeds, d[[tr]])</span>
+<span id="cb27-8"><a href="#cb27-8" aria-hidden="true" tabindex="-1"></a>      tt <span class="ot">&lt;-</span> <span class="fu">ceiling</span>(<span class="fu">rlnorm</span>(g, <span class="fu">log</span>(med[[tr]]), <span class="fl">0.35</span>))</span>
+<span id="cb27-9"><a href="#cb27-9" aria-hidden="true" tabindex="-1"></a>      <span class="fu">data.frame</span>(<span class="at">unit_id =</span> <span class="fu">paste</span>(tr, u, <span class="at">sep =</span> <span class="st">&quot;-&quot;</span>), <span class="at">treatment =</span> tr,</span>
+<span id="cb27-10"><a href="#cb27-10" aria-hidden="true" tabindex="-1"></a>                 <span class="at">time =</span> <span class="dv">1</span><span class="sc">:</span>days,</span>
+<span id="cb27-11"><a href="#cb27-11" aria-hidden="true" tabindex="-1"></a>                 <span class="at">count =</span> <span class="fu">tabulate</span>(tt[tt <span class="sc">&lt;=</span> days], <span class="at">nbins =</span> days),</span>
+<span id="cb27-12"><a href="#cb27-12" aria-hidden="true" tabindex="-1"></a>                 <span class="at">n_seeds =</span> seeds)</span>
+<span id="cb27-13"><a href="#cb27-13" aria-hidden="true" tabindex="-1"></a>    }))))</span>
+<span id="cb27-14"><a href="#cb27-14" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb27-15"><a href="#cb27-15" aria-hidden="true" tabindex="-1"></a>gf <span class="ot">&lt;-</span> <span class="fu">GF_data</span>(<span class="fu">sim</span>(<span class="at">units =</span> <span class="dv">8</span>, <span class="at">seeds =</span> <span class="dv">50</span>), <span class="at">design =</span> <span class="sc">~</span> treatment)</span>
+<span id="cb27-16"><a href="#cb27-16" aria-hidden="true" tabindex="-1"></a>fit <span class="ot">&lt;-</span> <span class="fu">GF_tte</span>(gf, <span class="at">B =</span> <span class="dv">99</span>, <span class="at">seed =</span> <span class="dv">1</span>)</span>
+<span id="cb27-17"><a href="#cb27-17" aria-hidden="true" tabindex="-1"></a><span class="fu">GF_compare</span>(fit, <span class="at">estimands =</span> <span class="fu">c</span>(<span class="st">&quot;d&quot;</span>, <span class="st">&quot;e&quot;</span>))<span class="sc">$</span>contrasts</span></code></pre></div>
+<p>Captured output:</p>
+<pre><code>  estimand reference comparator contrast estimate_reference estimate_comparator
+1        d         A          B   B vs A          0.5936797           0.8621402
+2        e         A          B   B vs A          3.9554483           6.1361878
+  scale primary_type  primary primary_ci_lower primary_ci_upper difference
+1 logit   odds_ratio 4.280128         2.911120         6.292935  0.2684605
+2   log        ratio 1.551325         1.463028         1.644952  2.1807395
+  difference_ci_lower difference_ci_upper ci_level
+1           0.2148047           0.3221164     0.95
+2           1.8966481           2.4648309     0.95
+                                   ci_type df p_value p_adjusted adjust
+1 nominal per-contrast t interval (df = 7)  7    0.02       0.04   holm
+2 nominal per-contrast t interval (df = 7)  7    0.02       0.04   holm
+  family_scope family_size B.used                                 source
+1          all           2     99 GF_tte stored bootstrap, context=units
+2          all           2     99 GF_tte stored bootstrap, context=units
+  context d_identified_reference d_identified_comparator n_clipped
+1   units                   TRUE                    TRUE         0
+2   units                     NA                      NA         0
+  guard_reference guard_comparator
+1         0.00125          0.00125
+2         0.00125          0.00125</code></pre>
+<h2 id="comparing-classical-indices-in-a-blocked-factorial">15.
+Comparing classical indices in a blocked factorial</h2>
+<p>The same contrast machinery works on <code>GF_indices()</code>
+objects; with blocks in the design the bootstrap resamples whole blocks,
+preserving the pairing.</p>
+<p>Code: <code>ex/15-compare-indices.R</code> — executed:
+<strong>pass</strong> (3.94 s, exit 0).</p>
+<div class="sourceCode" id="cb29"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(germinaFlow)</span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">7</span>)</span>
+<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a>agro <span class="ot">&lt;-</span> <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>, <span class="cf">function</span>(b)</span>
+<span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(<span class="fu">c</span>(<span class="st">&quot;lotA&quot;</span>, <span class="st">&quot;lotB&quot;</span>), <span class="cf">function</span>(lot)</span>
+<span id="cb29-5"><a href="#cb29-5" aria-hidden="true" tabindex="-1"></a>    <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(<span class="fu">c</span>(<span class="st">&quot;untreated&quot;</span>, <span class="st">&quot;primed&quot;</span>), <span class="cf">function</span>(tr) {</span>
+<span id="cb29-6"><a href="#cb29-6" aria-hidden="true" tabindex="-1"></a>      d <span class="ot">&lt;-</span> <span class="cf">if</span> (lot <span class="sc">==</span> <span class="st">&quot;lotA&quot;</span>) <span class="fl">0.92</span> <span class="cf">else</span> <span class="fl">0.78</span></span>
+<span id="cb29-7"><a href="#cb29-7" aria-hidden="true" tabindex="-1"></a>      <span class="cf">if</span> (tr <span class="sc">==</span> <span class="st">&quot;primed&quot;</span>) d <span class="ot">&lt;-</span> <span class="fu">min</span>(<span class="fl">0.99</span>, d <span class="sc">+</span> <span class="fl">0.05</span>)</span>
+<span id="cb29-8"><a href="#cb29-8" aria-hidden="true" tabindex="-1"></a>      g <span class="ot">&lt;-</span> <span class="fu">rbinom</span>(<span class="dv">1</span>, <span class="dv">50</span>, d)</span>
+<span id="cb29-9"><a href="#cb29-9" aria-hidden="true" tabindex="-1"></a>      tt <span class="ot">&lt;-</span> <span class="fu">ceiling</span>(<span class="fu">rlnorm</span>(g, <span class="fu">log</span>(<span class="cf">if</span> (tr <span class="sc">==</span> <span class="st">&quot;primed&quot;</span>) <span class="dv">3</span> <span class="cf">else</span> <span class="fl">4.5</span>), <span class="fl">0.35</span>))</span>
+<span id="cb29-10"><a href="#cb29-10" aria-hidden="true" tabindex="-1"></a>      <span class="fu">data.frame</span>(<span class="at">unit_id =</span> <span class="fu">paste</span>(b, lot, tr, <span class="at">sep =</span> <span class="st">&quot;-&quot;</span>), <span class="at">block =</span> b,</span>
+<span id="cb29-11"><a href="#cb29-11" aria-hidden="true" tabindex="-1"></a>                 <span class="at">lot =</span> lot, <span class="at">treatment =</span> tr, <span class="at">time =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>,</span>
+<span id="cb29-12"><a href="#cb29-12" aria-hidden="true" tabindex="-1"></a>                 <span class="at">count =</span> <span class="fu">tabulate</span>(tt[tt <span class="sc">&lt;=</span> <span class="dv">10</span>], <span class="at">nbins =</span> <span class="dv">10</span>), <span class="at">n_seeds =</span> <span class="dv">50</span>)</span>
+<span id="cb29-13"><a href="#cb29-13" aria-hidden="true" tabindex="-1"></a>    }))))))</span>
+<span id="cb29-14"><a href="#cb29-14" aria-hidden="true" tabindex="-1"></a>idx <span class="ot">&lt;-</span> <span class="fu">GF_indices</span>(<span class="fu">GF_data</span>(agro, <span class="at">design =</span> <span class="sc">~</span> block <span class="sc">+</span> lot <span class="sc">*</span> treatment),</span>
+<span id="cb29-15"><a href="#cb29-15" aria-hidden="true" tabindex="-1"></a>                  <span class="at">B =</span> <span class="dv">99</span>, <span class="at">seed =</span> <span class="dv">1</span>)</span>
+<span id="cb29-16"><a href="#cb29-16" aria-hidden="true" tabindex="-1"></a>cmp <span class="ot">&lt;-</span> <span class="fu">GF_compare</span>(idx, <span class="at">estimands =</span> <span class="fu">c</span>(<span class="st">&quot;grp&quot;</span>, <span class="st">&quot;mgt&quot;</span>), <span class="at">B =</span> <span class="dv">199</span>, <span class="at">seed =</span> <span class="dv">2</span>,</span>
+<span id="cb29-17"><a href="#cb29-17" aria-hidden="true" tabindex="-1"></a>                  <span class="at">adjust =</span> <span class="st">&quot;holm&quot;</span>, <span class="at">family_scope =</span> <span class="st">&quot;per_estimand&quot;</span>)</span>
+<span id="cb29-18"><a href="#cb29-18" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(cmp<span class="sc">$</span>contrasts, <span class="dv">8</span>)</span></code></pre></div>
+<p>Captured output:</p>
+<pre><code>  estimand      reference     comparator                         contrast
+1      grp lotA:untreated    lotA:primed    lotA:primed vs lotA:untreated
+2      grp lotA:untreated lotB:untreated lotB:untreated vs lotA:untreated
+3      grp lotA:untreated    lotB:primed    lotB:primed vs lotA:untreated
+4      grp    lotA:primed lotB:untreated    lotB:untreated vs lotA:primed
+5      grp    lotA:primed    lotB:primed       lotB:primed vs lotA:primed
+6      grp lotB:untreated    lotB:primed    lotB:primed vs lotB:untreated
+7      mgt lotA:untreated    lotA:primed    lotA:primed vs lotA:untreated
+8      mgt lotA:untreated lotB:untreated lotB:untreated vs lotA:untreated
+  estimate_reference estimate_comparator scale primary_type   primary
+1           90.40000           94.000000 logit   odds_ratio 1.6637168
+2           90.40000           69.200000 logit   odds_ratio 0.2385933
+3           90.40000           84.400000 logit   odds_ratio 0.5745405
+4           94.00000           69.200000 logit   odds_ratio 0.1434098
+5           94.00000           84.400000 logit   odds_ratio 0.3453355
+6           69.20000           84.400000 logit   odds_ratio 2.4080332
+7            5.05422            3.666809   log        ratio 0.7254945
+8            5.05422            5.293111   log        ratio 1.0472656
+  primary_ci_lower primary_ci_upper  difference difference_ci_lower
+1       0.66419107        4.1674057   3.6000000          -3.3066526
+2       0.12598668        0.4518473 -21.2000000         -29.0337522
+3       0.24632028        1.3401121  -6.0000000         -15.0658121
+4       0.08864361        0.2320118 -24.8000000         -31.1317411
+5       0.22109690        0.5393862  -9.6000000         -15.0997537
+6       1.86883172        3.1028069  15.2000000          12.5767878
+7       0.66463251        0.7919299  -1.3874111          -1.7762967
+8       1.01843067        1.0769170   0.2388909           0.1001896
+  difference_ci_upper ci_level                                  ci_type df
+1          10.5066526     0.95 nominal per-contrast t interval (df = 4)  4
+2         -13.3662478     0.95 nominal per-contrast t interval (df = 4)  4
+3           3.0658121     0.95 nominal per-contrast t interval (df = 4)  4
+4         -18.4682589     0.95 nominal per-contrast t interval (df = 4)  4
+5          -4.1002463     0.95 nominal per-contrast t interval (df = 4)  4
+6          17.8232122     0.95 nominal per-contrast t interval (df = 4)  4
+7          -0.9985254     0.95 nominal per-contrast t interval (df = 4)  4
+8           0.3775921     0.95 nominal per-contrast t interval (df = 4)  4
+  p_value p_adjusted adjust family_scope family_size B.used
+1    0.17       0.22   holm per_estimand           6    199
+2    0.01       0.06   holm per_estimand           6    199
+3    0.11       0.22   holm per_estimand           6    199
+[... 32 more lines in output/15-compare-indices.out.txt]</code></pre>
+<h2 id="grouping-letters-prepared-not-faked">16. Grouping letters:
+prepared, not faked</h2>
+<p><code>letters = TRUE</code> asks for Scott-Knott grouping letters.
+They need a public estimands-plus-covariance entry point
+(<code>SK_estimands()</code>) in ScottKnottX, which does not exist yet;
+the package records the status and the ready
+<code>theta</code>/<code>vcov</code> input instead of inventing letters.
+This is a declared limitation of the current version.</p>
+<p>Code: <code>ex/16-letters-status.R</code> — executed:
+<strong>pass</strong> (10.22 s, exit 0).</p>
+<div class="sourceCode" id="cb31"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(germinaFlow)</span>
+<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a>sim <span class="ot">&lt;-</span> <span class="cf">function</span>(<span class="at">seed =</span> <span class="dv">1</span>, <span class="at">d =</span> <span class="fu">c</span>(<span class="at">A =</span> <span class="fl">0.60</span>, <span class="at">B =</span> <span class="fl">0.85</span>), <span class="at">med =</span> <span class="fu">c</span>(<span class="at">A =</span> <span class="dv">4</span>, <span class="at">B =</span> <span class="dv">6</span>),</span>
+<span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a>                <span class="at">units =</span> <span class="dv">6</span>, <span class="at">seeds =</span> <span class="dv">25</span>, <span class="at">days =</span> <span class="dv">14</span>) {</span>
+<span id="cb31-4"><a href="#cb31-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">set.seed</span>(seed)</span>
+<span id="cb31-5"><a href="#cb31-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(<span class="fu">names</span>(d), <span class="cf">function</span>(tr)</span>
+<span id="cb31-6"><a href="#cb31-6" aria-hidden="true" tabindex="-1"></a>    <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(<span class="dv">1</span><span class="sc">:</span>units, <span class="cf">function</span>(u) {</span>
+<span id="cb31-7"><a href="#cb31-7" aria-hidden="true" tabindex="-1"></a>      g <span class="ot">&lt;-</span> <span class="fu">rbinom</span>(<span class="dv">1</span>, seeds, d[[tr]])</span>
+<span id="cb31-8"><a href="#cb31-8" aria-hidden="true" tabindex="-1"></a>      tt <span class="ot">&lt;-</span> <span class="fu">ceiling</span>(<span class="fu">rlnorm</span>(g, <span class="fu">log</span>(med[[tr]]), <span class="fl">0.35</span>))</span>
+<span id="cb31-9"><a href="#cb31-9" aria-hidden="true" tabindex="-1"></a>      <span class="fu">data.frame</span>(<span class="at">unit_id =</span> <span class="fu">paste</span>(tr, u, <span class="at">sep =</span> <span class="st">&quot;-&quot;</span>), <span class="at">treatment =</span> tr,</span>
+<span id="cb31-10"><a href="#cb31-10" aria-hidden="true" tabindex="-1"></a>                 <span class="at">time =</span> <span class="dv">1</span><span class="sc">:</span>days,</span>
+<span id="cb31-11"><a href="#cb31-11" aria-hidden="true" tabindex="-1"></a>                 <span class="at">count =</span> <span class="fu">tabulate</span>(tt[tt <span class="sc">&lt;=</span> days], <span class="at">nbins =</span> days),</span>
+<span id="cb31-12"><a href="#cb31-12" aria-hidden="true" tabindex="-1"></a>                 <span class="at">n_seeds =</span> seeds)</span>
+<span id="cb31-13"><a href="#cb31-13" aria-hidden="true" tabindex="-1"></a>    }))))</span>
+<span id="cb31-14"><a href="#cb31-14" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb31-15"><a href="#cb31-15" aria-hidden="true" tabindex="-1"></a>gf <span class="ot">&lt;-</span> <span class="fu">GF_data</span>(<span class="fu">sim</span>(<span class="at">units =</span> <span class="dv">8</span>, <span class="at">seeds =</span> <span class="dv">50</span>), <span class="at">design =</span> <span class="sc">~</span> treatment)</span>
+<span id="cb31-16"><a href="#cb31-16" aria-hidden="true" tabindex="-1"></a>fit <span class="ot">&lt;-</span> <span class="fu">GF_tte</span>(gf, <span class="at">B =</span> <span class="dv">49</span>, <span class="at">seed =</span> <span class="dv">1</span>)</span>
+<span id="cb31-17"><a href="#cb31-17" aria-hidden="true" tabindex="-1"></a>cmp <span class="ot">&lt;-</span> <span class="fu">GF_compare</span>(fit, <span class="at">estimands =</span> <span class="st">&quot;d&quot;</span>, <span class="at">letters =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb31-18"><a href="#cb31-18" aria-hidden="true" tabindex="-1"></a>cmp<span class="sc">$</span>letters</span>
+<span id="cb31-19"><a href="#cb31-19" aria-hidden="true" tabindex="-1"></a>cmp<span class="sc">$</span>letters_status</span>
+<span id="cb31-20"><a href="#cb31-20" aria-hidden="true" tabindex="-1"></a>cmp<span class="sc">$</span>letters_input<span class="sc">$</span>d<span class="sc">$</span>theta</span></code></pre></div>
+<p>Captured output:</p>
+<pre><code>NULL
+$requested
+[1] TRUE
+
+$scottknottx_installed
+[1] TRUE
+
+$scottknottx_version
+[1] &quot;0.3.0&quot;
+
+$sk_estimands_exported
+[1] FALSE
+
+$summary
+[1] &quot;not available: ScottKnottX 0.3.0 does not export SK_estimands(); estimands + intervals returned, theta/vcov ready in $letters_input&quot;
+
+$detail
+[1] &quot;Grouping letters need a public estimands-plus-covariance entry point in ScottKnottX, proposed as SK_estimands(theta, vcov, labels, scale) wrapping its internal generalized partition engine. That entry point does not exist in the installed ScottKnottX (checked at runtime: version 0.3.0, exports: boxplot.SK, plot.SK, print.SK, SK, SK_bootstrap_ci, SK_diagnostics, SK_interaction, SK_plot, SK_plot_alt_text, SK_preflight, SK_save_plot, SK_sensitivity, SK_table, summary.SK, theme_sk_publication, xtable, xtable.SK), and germinaFlow does not reimplement Scott-Knott. Pending decision: add SK_estimands() to ScottKnottX in its own phase. Until then report the estimands, contrasts and intervals; $letters_input carries theta/vcov/labels/scale per estimand from the same bootstrap distribution as the contrasts.&quot;
+
+        A         B 
+0.3791981 1.8331809 
+
+[stderr]
+Warning message:
+letters = TRUE but not available: ScottKnottX 0.3.0 does not export SK_estimands(); estimands + intervals returned, theta/vcov ready in $letters_input. </code></pre>
+<h2 id="bootstrap-on-the-right-unit">17. Bootstrap on the right
+unit</h2>
+<p><code>GF_bootstrap()</code> resamples experimental units within
+design cells — the primary inferential context. The default
+<code>t</code>-inflated interval was chosen after simulation showed
+percentile intervals undercover at small numbers of units;
+<code>method = "percentile"</code> remains available and is labelled as
+such.</p>
+<p>Code: <code>ex/17-bootstrap-units.R</code> — executed:
+<strong>pass</strong> (3.2 s, exit 0).</p>
+<div class="sourceCode" id="cb33"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(germinaFlow)</span>
+<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a>sim <span class="ot">&lt;-</span> <span class="cf">function</span>(<span class="at">seed =</span> <span class="dv">1</span>, <span class="at">d =</span> <span class="fu">c</span>(<span class="at">A =</span> <span class="fl">0.60</span>, <span class="at">B =</span> <span class="fl">0.85</span>), <span class="at">med =</span> <span class="fu">c</span>(<span class="at">A =</span> <span class="dv">4</span>, <span class="at">B =</span> <span class="dv">6</span>),</span>
+<span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a>                <span class="at">units =</span> <span class="dv">6</span>, <span class="at">seeds =</span> <span class="dv">25</span>, <span class="at">days =</span> <span class="dv">14</span>) {</span>
+<span id="cb33-4"><a href="#cb33-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">set.seed</span>(seed)</span>
+<span id="cb33-5"><a href="#cb33-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(<span class="fu">names</span>(d), <span class="cf">function</span>(tr)</span>
+<span id="cb33-6"><a href="#cb33-6" aria-hidden="true" tabindex="-1"></a>    <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(<span class="dv">1</span><span class="sc">:</span>units, <span class="cf">function</span>(u) {</span>
+<span id="cb33-7"><a href="#cb33-7" aria-hidden="true" tabindex="-1"></a>      g <span class="ot">&lt;-</span> <span class="fu">rbinom</span>(<span class="dv">1</span>, seeds, d[[tr]])</span>
+<span id="cb33-8"><a href="#cb33-8" aria-hidden="true" tabindex="-1"></a>      tt <span class="ot">&lt;-</span> <span class="fu">ceiling</span>(<span class="fu">rlnorm</span>(g, <span class="fu">log</span>(med[[tr]]), <span class="fl">0.35</span>))</span>
+<span id="cb33-9"><a href="#cb33-9" aria-hidden="true" tabindex="-1"></a>      <span class="fu">data.frame</span>(<span class="at">unit_id =</span> <span class="fu">paste</span>(tr, u, <span class="at">sep =</span> <span class="st">&quot;-&quot;</span>), <span class="at">treatment =</span> tr,</span>
+<span id="cb33-10"><a href="#cb33-10" aria-hidden="true" tabindex="-1"></a>                 <span class="at">time =</span> <span class="dv">1</span><span class="sc">:</span>days,</span>
+<span id="cb33-11"><a href="#cb33-11" aria-hidden="true" tabindex="-1"></a>                 <span class="at">count =</span> <span class="fu">tabulate</span>(tt[tt <span class="sc">&lt;=</span> days], <span class="at">nbins =</span> days),</span>
+<span id="cb33-12"><a href="#cb33-12" aria-hidden="true" tabindex="-1"></a>                 <span class="at">n_seeds =</span> seeds)</span>
+<span id="cb33-13"><a href="#cb33-13" aria-hidden="true" tabindex="-1"></a>    }))))</span>
+<span id="cb33-14"><a href="#cb33-14" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb33-15"><a href="#cb33-15" aria-hidden="true" tabindex="-1"></a>gf <span class="ot">&lt;-</span> <span class="fu">GF_data</span>(<span class="fu">sim</span>(), <span class="at">design =</span> <span class="sc">~</span> treatment)</span>
+<span id="cb33-16"><a href="#cb33-16" aria-hidden="true" tabindex="-1"></a>idx <span class="ot">&lt;-</span> <span class="fu">GF_indices</span>(gf, <span class="at">B =</span> <span class="dv">99</span>, <span class="at">seed =</span> <span class="dv">1</span>)</span>
+<span id="cb33-17"><a href="#cb33-17" aria-hidden="true" tabindex="-1"></a><span class="fu">GF_bootstrap</span>(idx, <span class="at">context =</span> <span class="st">&quot;units&quot;</span>, <span class="at">B =</span> <span class="dv">199</span>, <span class="at">seed =</span> <span class="dv">1</span>,</span>
+<span id="cb33-18"><a href="#cb33-18" aria-hidden="true" tabindex="-1"></a>             <span class="at">estimands =</span> <span class="fu">c</span>(<span class="st">&quot;grp&quot;</span>, <span class="st">&quot;mgt&quot;</span>))</span></code></pre></div>
+<p>Captured output:</p>
+<pre><code>germinaFlow bootstrap (context: units ; method: t ; source: indices )
+  resampling unit: experimental unit, within design cell 
+  measures: between-unit uncertainty (primary inferential uncertainty) 
+  does not measure: within-unit seed variation separately; model misspecification 
+ label estimand  estimate  ci_lower  ci_upper    se_boot B.used B.failed
+     A      grp 56.000000 48.365091 63.361198 2.92575062    199        0
+     B      grp 79.333333 69.098224 86.824814 3.38921735    199        0
+     A      mgt  4.725187  4.563401  4.892708 0.06413491    199        0
+     B      mgt  6.523022  5.941452  7.161519 0.23723133    199        0
+  B = 199, B.used = 199, B.failed = 0, seed = 1</code></pre>
+<h2 id="whole-block-bootstrap-in-blocked-designs">18. Whole-block
+bootstrap in blocked designs</h2>
+<p>With blocks, resampling units independently would break the pairing.
+<code>context = "blocks"</code> resamples whole blocks. Honest
+limitation: in simulation, blocked (DBC) and factorial coverage stayed
+below nominal even with the <code>t</code> interval (0.906 and 0.874
+against 0.95), so treat blocked intervals as approximate.</p>
+<p>Code: <code>ex/18-bootstrap-blocks.R</code> — executed:
+<strong>pass</strong> (3.77 s, exit 0).</p>
+<div class="sourceCode" id="cb35"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(germinaFlow)</span>
+<span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">7</span>)</span>
+<span id="cb35-3"><a href="#cb35-3" aria-hidden="true" tabindex="-1"></a>agro <span class="ot">&lt;-</span> <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>, <span class="cf">function</span>(b)</span>
+<span id="cb35-4"><a href="#cb35-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(<span class="fu">c</span>(<span class="st">&quot;lotA&quot;</span>, <span class="st">&quot;lotB&quot;</span>), <span class="cf">function</span>(lot)</span>
+<span id="cb35-5"><a href="#cb35-5" aria-hidden="true" tabindex="-1"></a>    <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(<span class="fu">c</span>(<span class="st">&quot;untreated&quot;</span>, <span class="st">&quot;primed&quot;</span>), <span class="cf">function</span>(tr) {</span>
+<span id="cb35-6"><a href="#cb35-6" aria-hidden="true" tabindex="-1"></a>      d <span class="ot">&lt;-</span> <span class="cf">if</span> (lot <span class="sc">==</span> <span class="st">&quot;lotA&quot;</span>) <span class="fl">0.92</span> <span class="cf">else</span> <span class="fl">0.78</span></span>
+<span id="cb35-7"><a href="#cb35-7" aria-hidden="true" tabindex="-1"></a>      <span class="cf">if</span> (tr <span class="sc">==</span> <span class="st">&quot;primed&quot;</span>) d <span class="ot">&lt;-</span> <span class="fu">min</span>(<span class="fl">0.99</span>, d <span class="sc">+</span> <span class="fl">0.05</span>)</span>
+<span id="cb35-8"><a href="#cb35-8" aria-hidden="true" tabindex="-1"></a>      g <span class="ot">&lt;-</span> <span class="fu">rbinom</span>(<span class="dv">1</span>, <span class="dv">50</span>, d)</span>
+<span id="cb35-9"><a href="#cb35-9" aria-hidden="true" tabindex="-1"></a>      tt <span class="ot">&lt;-</span> <span class="fu">ceiling</span>(<span class="fu">rlnorm</span>(g, <span class="fu">log</span>(<span class="cf">if</span> (tr <span class="sc">==</span> <span class="st">&quot;primed&quot;</span>) <span class="dv">3</span> <span class="cf">else</span> <span class="fl">4.5</span>), <span class="fl">0.35</span>))</span>
+<span id="cb35-10"><a href="#cb35-10" aria-hidden="true" tabindex="-1"></a>      <span class="fu">data.frame</span>(<span class="at">unit_id =</span> <span class="fu">paste</span>(b, lot, tr, <span class="at">sep =</span> <span class="st">&quot;-&quot;</span>), <span class="at">block =</span> b,</span>
+<span id="cb35-11"><a href="#cb35-11" aria-hidden="true" tabindex="-1"></a>                 <span class="at">lot =</span> lot, <span class="at">treatment =</span> tr, <span class="at">time =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>,</span>
+<span id="cb35-12"><a href="#cb35-12" aria-hidden="true" tabindex="-1"></a>                 <span class="at">count =</span> <span class="fu">tabulate</span>(tt[tt <span class="sc">&lt;=</span> <span class="dv">10</span>], <span class="at">nbins =</span> <span class="dv">10</span>), <span class="at">n_seeds =</span> <span class="dv">50</span>)</span>
+<span id="cb35-13"><a href="#cb35-13" aria-hidden="true" tabindex="-1"></a>    }))))))</span>
+<span id="cb35-14"><a href="#cb35-14" aria-hidden="true" tabindex="-1"></a>idx <span class="ot">&lt;-</span> <span class="fu">GF_indices</span>(<span class="fu">GF_data</span>(agro, <span class="at">design =</span> <span class="sc">~</span> block <span class="sc">+</span> lot <span class="sc">*</span> treatment),</span>
+<span id="cb35-15"><a href="#cb35-15" aria-hidden="true" tabindex="-1"></a>                  <span class="at">B =</span> <span class="dv">99</span>, <span class="at">seed =</span> <span class="dv">1</span>)</span>
+<span id="cb35-16"><a href="#cb35-16" aria-hidden="true" tabindex="-1"></a>boot <span class="ot">&lt;-</span> <span class="fu">GF_bootstrap</span>(idx, <span class="at">context =</span> <span class="st">&quot;blocks&quot;</span>, <span class="at">B =</span> <span class="dv">199</span>, <span class="at">seed =</span> <span class="dv">2</span>,</span>
+<span id="cb35-17"><a href="#cb35-17" aria-hidden="true" tabindex="-1"></a>                     <span class="at">estimands =</span> <span class="st">&quot;grp&quot;</span>)</span>
+<span id="cb35-18"><a href="#cb35-18" aria-hidden="true" tabindex="-1"></a>boot<span class="sc">$</span>context_definition</span>
+<span id="cb35-19"><a href="#cb35-19" aria-hidden="true" tabindex="-1"></a>boot</span></code></pre></div>
+<p>Captured output:</p>
+<pre><code>$resampling_unit
+[1] &quot;whole block (all cells of the block together)&quot;
+
+$measures
+[1] &quot;between-block uncertainty, preserving block pairing&quot;
+
+$does_not_measure
+[1] &quot;within-block unit variation separately; fragile with few blocks&quot;
+
+germinaFlow bootstrap (context: blocks ; method: t ; source: indices )
+  resampling unit: whole block (all cells of the block together) 
+  measures: between-block uncertainty, preserving block pairing 
+  does not measure: within-block unit variation separately; fragile with few blocks 
+          label estimand estimate ci_lower ci_upper   se_boot B.used B.failed
+ lotA:untreated      grp     90.4 83.94525 94.43178 1.8679432    199        0
+    lotA:primed      grp     94.0 91.10718 95.99318 0.8405731    199        0
+ lotB:untreated      grp     69.2 62.72289 75.00025 2.2196725    199        0
+    lotB:primed      grp     84.4 76.97125 89.75142 2.2520998    199        0
+  B = 199, B.used = 199, B.failed = 0, seed = 2</code></pre>
+<h2 id="the-seeds-context-is-a-diagnostic-not-inference">19. The seeds
+context is a diagnostic, not inference</h2>
+<p><code>context = "seeds"</code> (and <code>"permutation"</code>) exist
+only as diagnostics: they ignore between-unit heterogeneity and give
+intervals that are too narrow when dishes differ. The object and its
+table/plot flag the context as non-inferential.</p>
+<p>Code: <code>ex/19-bootstrap-seeds.R</code> — executed:
+<strong>pass</strong> (5.41 s, exit 0).</p>
+<div class="sourceCode" id="cb37"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(germinaFlow)</span>
+<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a>sim <span class="ot">&lt;-</span> <span class="cf">function</span>(<span class="at">seed =</span> <span class="dv">1</span>, <span class="at">d =</span> <span class="fu">c</span>(<span class="at">A =</span> <span class="fl">0.60</span>, <span class="at">B =</span> <span class="fl">0.85</span>), <span class="at">med =</span> <span class="fu">c</span>(<span class="at">A =</span> <span class="dv">4</span>, <span class="at">B =</span> <span class="dv">6</span>),</span>
+<span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a>                <span class="at">units =</span> <span class="dv">6</span>, <span class="at">seeds =</span> <span class="dv">25</span>, <span class="at">days =</span> <span class="dv">14</span>) {</span>
+<span id="cb37-4"><a href="#cb37-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">set.seed</span>(seed)</span>
+<span id="cb37-5"><a href="#cb37-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(<span class="fu">names</span>(d), <span class="cf">function</span>(tr)</span>
+<span id="cb37-6"><a href="#cb37-6" aria-hidden="true" tabindex="-1"></a>    <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(<span class="dv">1</span><span class="sc">:</span>units, <span class="cf">function</span>(u) {</span>
+<span id="cb37-7"><a href="#cb37-7" aria-hidden="true" tabindex="-1"></a>      g <span class="ot">&lt;-</span> <span class="fu">rbinom</span>(<span class="dv">1</span>, seeds, d[[tr]])</span>
+<span id="cb37-8"><a href="#cb37-8" aria-hidden="true" tabindex="-1"></a>      tt <span class="ot">&lt;-</span> <span class="fu">ceiling</span>(<span class="fu">rlnorm</span>(g, <span class="fu">log</span>(med[[tr]]), <span class="fl">0.35</span>))</span>
+<span id="cb37-9"><a href="#cb37-9" aria-hidden="true" tabindex="-1"></a>      <span class="fu">data.frame</span>(<span class="at">unit_id =</span> <span class="fu">paste</span>(tr, u, <span class="at">sep =</span> <span class="st">&quot;-&quot;</span>), <span class="at">treatment =</span> tr,</span>
+<span id="cb37-10"><a href="#cb37-10" aria-hidden="true" tabindex="-1"></a>                 <span class="at">time =</span> <span class="dv">1</span><span class="sc">:</span>days,</span>
+<span id="cb37-11"><a href="#cb37-11" aria-hidden="true" tabindex="-1"></a>                 <span class="at">count =</span> <span class="fu">tabulate</span>(tt[tt <span class="sc">&lt;=</span> days], <span class="at">nbins =</span> days),</span>
+<span id="cb37-12"><a href="#cb37-12" aria-hidden="true" tabindex="-1"></a>                 <span class="at">n_seeds =</span> seeds)</span>
+<span id="cb37-13"><a href="#cb37-13" aria-hidden="true" tabindex="-1"></a>    }))))</span>
+<span id="cb37-14"><a href="#cb37-14" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb37-15"><a href="#cb37-15" aria-hidden="true" tabindex="-1"></a>gf <span class="ot">&lt;-</span> <span class="fu">GF_data</span>(<span class="fu">sim</span>(), <span class="at">design =</span> <span class="sc">~</span> treatment)</span>
+<span id="cb37-16"><a href="#cb37-16" aria-hidden="true" tabindex="-1"></a>idx <span class="ot">&lt;-</span> <span class="fu">GF_indices</span>(gf, <span class="at">B =</span> <span class="dv">99</span>, <span class="at">seed =</span> <span class="dv">1</span>)</span>
+<span id="cb37-17"><a href="#cb37-17" aria-hidden="true" tabindex="-1"></a><span class="fu">suppressWarnings</span>(</span>
+<span id="cb37-18"><a href="#cb37-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">GF_bootstrap</span>(idx, <span class="at">context =</span> <span class="st">&quot;seeds&quot;</span>, <span class="at">B =</span> <span class="dv">199</span>, <span class="at">seed =</span> <span class="dv">1</span>,</span>
+<span id="cb37-19"><a href="#cb37-19" aria-hidden="true" tabindex="-1"></a>               <span class="at">estimands =</span> <span class="st">&quot;grp&quot;</span>))</span></code></pre></div>
+<p>Captured output:</p>
+<pre><code>germinaFlow bootstrap (context: seeds ; method: t ; source: indices )
+  resampling unit: seed within unit (DIAGNOSTIC ONLY) 
+  measures: within-unit binomial noise only 
+  does not measure: between-unit variation -- pseudoreplication if used for inference 
+  ** NOT inferential (diagnostic/null distribution) **
+ label estimand estimate ci_lower ci_upper  se_boot B.used B.failed
+     A      grp 56.00000 45.18004 66.27835 4.129851    199        0
+     B      grp 79.33333 70.28996 86.16579 3.067085    199        0
+  B = 199, B.used = 199, B.failed = 0, seed = 1
+  warnings:
+    - context = &quot;seeds&quot; is a DIAGNOSTIC ONLY: resampling seeds within units ignores between-unit variation (pseudoreplication) and its intervals must not be used for inference. </code></pre>
+<h2 id="hydrotime-model-over-a-water-potential-gradient">20. Hydrotime
+model over a water-potential gradient</h2>
+<p><code>GF_hydrothermal(model = "hydrotime")</code> fits the Bradford
+hydrotime model (orchestrating <code>drcSeedGerm</code> via
+<code>drcte::drmte()</code>) with partial interval counts and unit
+bootstrap intervals for the physiological parameters. Truth here:
+germinable fraction 0.85, base water potential -1.4 MPa, hydrotime
+constant 1.5 MPa·day. Small <code>B</code> for speed; use
+<code>B &gt;= 199</code> for reporting.</p>
+<p>Code: <code>ex/20-hydrotime.R</code> — executed:
+<strong>pass</strong> (13.83 s, exit 0).</p>
+<div class="sourceCode" id="cb39"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(germinaFlow)</span>
+<span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">20261215</span>)</span>
+<span id="cb39-3"><a href="#cb39-3" aria-hidden="true" tabindex="-1"></a>eco <span class="ot">&lt;-</span> <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(<span class="fu">c</span>(<span class="dv">0</span>, <span class="sc">-</span><span class="fl">0.4</span>, <span class="sc">-</span><span class="fl">0.8</span>, <span class="sc">-</span><span class="fl">1.2</span>), <span class="cf">function</span>(psi)</span>
+<span id="cb39-4"><a href="#cb39-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>, <span class="cf">function</span>(u) {</span>
+<span id="cb39-5"><a href="#cb39-5" aria-hidden="true" tabindex="-1"></a>    d <span class="ot">&lt;-</span> <span class="fl">0.85</span> <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> <span class="fu">exp</span>(<span class="sc">-</span>(psi <span class="sc">+</span> <span class="fl">1.4</span>) <span class="sc">/</span> <span class="fl">0.3</span>))</span>
+<span id="cb39-6"><a href="#cb39-6" aria-hidden="true" tabindex="-1"></a>    e <span class="ot">&lt;-</span> <span class="fl">1.5</span> <span class="sc">/</span> (psi <span class="sc">+</span> <span class="fl">1.4</span>)</span>
+<span id="cb39-7"><a href="#cb39-7" aria-hidden="true" tabindex="-1"></a>    uu <span class="ot">&lt;-</span> <span class="fu">runif</span>(<span class="dv">25</span>)</span>
+<span id="cb39-8"><a href="#cb39-8" aria-hidden="true" tabindex="-1"></a>    tt <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(uu <span class="sc">&lt;</span> d, e <span class="sc">*</span> (uu <span class="sc">/</span> (d <span class="sc">-</span> uu))<span class="sc">^</span>(<span class="dv">1</span> <span class="sc">/</span> <span class="dv">3</span>), <span class="cn">Inf</span>)</span>
+<span id="cb39-9"><a href="#cb39-9" aria-hidden="true" tabindex="-1"></a>    <span class="fu">data.frame</span>(<span class="at">unit_id =</span> <span class="fu">paste</span>(psi, u, <span class="at">sep =</span> <span class="st">&quot;-&quot;</span>),</span>
+<span id="cb39-10"><a href="#cb39-10" aria-hidden="true" tabindex="-1"></a>               <span class="at">treatment =</span> <span class="fu">factor</span>(psi), <span class="at">psi =</span> psi, <span class="at">time =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">14</span>,</span>
+<span id="cb39-11"><a href="#cb39-11" aria-hidden="true" tabindex="-1"></a>               <span class="at">count =</span> <span class="fu">tabulate</span>(<span class="fu">ceiling</span>(tt[tt <span class="sc">&lt;=</span> <span class="dv">14</span>]), <span class="at">nbins =</span> <span class="dv">14</span>),</span>
+<span id="cb39-12"><a href="#cb39-12" aria-hidden="true" tabindex="-1"></a>               <span class="at">n_seeds =</span> <span class="dv">25</span>)</span>
+<span id="cb39-13"><a href="#cb39-13" aria-hidden="true" tabindex="-1"></a>  }))))</span>
+<span id="cb39-14"><a href="#cb39-14" aria-hidden="true" tabindex="-1"></a>gf <span class="ot">&lt;-</span> <span class="fu">GF_data</span>(eco, <span class="at">design =</span> <span class="sc">~</span> treatment)</span>
+<span id="cb39-15"><a href="#cb39-15" aria-hidden="true" tabindex="-1"></a>fit <span class="ot">&lt;-</span> <span class="fu">GF_hydrothermal</span>(gf, <span class="at">model =</span> <span class="st">&quot;hydrotime&quot;</span>, <span class="at">B =</span> <span class="dv">19</span>, <span class="at">seed =</span> <span class="dv">1</span>)</span>
+<span id="cb39-16"><a href="#cb39-16" aria-hidden="true" tabindex="-1"></a>fit<span class="sc">$</span>parameters[, <span class="fu">c</span>(<span class="st">&quot;parameter&quot;</span>, <span class="st">&quot;estimate&quot;</span>, <span class="st">&quot;ci_lower&quot;</span>, <span class="st">&quot;ci_upper&quot;</span>,</span>
+<span id="cb39-17"><a href="#cb39-17" aria-hidden="true" tabindex="-1"></a>                   <span class="st">&quot;identified&quot;</span>)]</span></code></pre></div>
+<p>Captured output:</p>
+<pre><code>         parameter   estimate   ci_lower   ci_upper identified
+1                G  0.8667037  0.7933659  0.9167441       TRUE
+2             Psib -1.4008500 -1.4321395 -1.3695605       TRUE
+3        sigmaPsib  0.2842907  0.1920278  0.4208827       TRUE
+4           thetaH  1.4847494  1.4021338  1.5722329       TRUE
+5                b  3.1811297  2.9362358  3.4464488       TRUE
+6 Psib50 (derived) -1.2037947 -1.2822682 -1.1253212       TRUE
+
+[stderr]
+Warning messages:
+1: Best in-bounds fit came from start &quot;derived_threshold_shifted&quot;, not the first start (&quot;derived&quot;); all attempts are recorded in $starts$attempts. 
+2: engine warning: NaNs produced 
+3: Only 19 successful bootstrap refits: intervals are unreliable; increase B and check identifiability. </code></pre>
+<h2 id="hydrothermal-time-over-temperature-x-water-potential">21.
+Hydrothermal time over temperature x water potential</h2>
+<p>The hydrothermal-time model adds temperature (base temperature
+<code>Tb</code>, thermal constant) to the hydrotime structure.
+Parameters on a declared bound or weakly identified are flagged, not
+hidden — the normal-BS variant in particular is known to be weakly
+identified in some designs.</p>
+<p>Code: <code>ex/21-hydrothermal.R</code> — executed:
+<strong>pass</strong> (80.02 s, exit 0).</p>
+<div class="sourceCode" id="cb41"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(germinaFlow)</span>
+<span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">7</span>)</span>
+<span id="cb41-3"><a href="#cb41-3" aria-hidden="true" tabindex="-1"></a>agro <span class="ot">&lt;-</span> <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(<span class="fu">c</span>(<span class="dv">15</span>, <span class="dv">20</span>, <span class="dv">25</span>), <span class="cf">function</span>(temp)</span>
+<span id="cb41-4"><a href="#cb41-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(<span class="fu">c</span>(<span class="dv">0</span>, <span class="sc">-</span><span class="fl">0.4</span>, <span class="sc">-</span><span class="fl">0.8</span>, <span class="sc">-</span><span class="fl">1.2</span>), <span class="cf">function</span>(psi)</span>
+<span id="cb41-5"><a href="#cb41-5" aria-hidden="true" tabindex="-1"></a>    <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>, <span class="cf">function</span>(u) {</span>
+<span id="cb41-6"><a href="#cb41-6" aria-hidden="true" tabindex="-1"></a>      d <span class="ot">&lt;-</span> <span class="fl">0.95</span> <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> <span class="fu">exp</span>(<span class="sc">-</span>(psi <span class="sc">+</span> <span class="fl">1.6</span> <span class="sc">-</span> <span class="fl">0.03</span> <span class="sc">*</span> (temp <span class="sc">-</span> <span class="dv">5</span>)) <span class="sc">/</span> <span class="fl">0.3</span>))</span>
+<span id="cb41-7"><a href="#cb41-7" aria-hidden="true" tabindex="-1"></a>      d <span class="ot">&lt;-</span> <span class="fu">max</span>(d, <span class="dv">0</span>)</span>
+<span id="cb41-8"><a href="#cb41-8" aria-hidden="true" tabindex="-1"></a>      gr <span class="ot">&lt;-</span> <span class="fu">max</span>(psi <span class="sc">+</span> <span class="fl">1.6</span> <span class="sc">-</span> <span class="fl">0.03</span> <span class="sc">*</span> (temp <span class="sc">-</span> <span class="dv">5</span>), <span class="dv">0</span>) <span class="sc">*</span> (temp <span class="sc">-</span> <span class="dv">5</span>) <span class="sc">/</span> <span class="dv">25</span></span>
+<span id="cb41-9"><a href="#cb41-9" aria-hidden="true" tabindex="-1"></a>      e <span class="ot">&lt;-</span> <span class="cf">if</span> (gr <span class="sc">&gt;</span> <span class="dv">0</span>) <span class="dv">1</span> <span class="sc">/</span> gr <span class="cf">else</span> <span class="cn">Inf</span></span>
+<span id="cb41-10"><a href="#cb41-10" aria-hidden="true" tabindex="-1"></a>      uu <span class="ot">&lt;-</span> <span class="fu">runif</span>(<span class="dv">50</span>)</span>
+<span id="cb41-11"><a href="#cb41-11" aria-hidden="true" tabindex="-1"></a>      tt <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(uu <span class="sc">&lt;</span> d, e <span class="sc">*</span> (uu <span class="sc">/</span> (d <span class="sc">-</span> uu))<span class="sc">^</span>(<span class="dv">1</span> <span class="sc">/</span> <span class="fl">3.5</span>), <span class="cn">Inf</span>)</span>
+<span id="cb41-12"><a href="#cb41-12" aria-hidden="true" tabindex="-1"></a>      <span class="fu">data.frame</span>(<span class="at">unit_id =</span> <span class="fu">paste</span>(temp, psi, u, <span class="at">sep =</span> <span class="st">&quot;-&quot;</span>),</span>
+<span id="cb41-13"><a href="#cb41-13" aria-hidden="true" tabindex="-1"></a>                 <span class="at">treatment =</span> <span class="fu">factor</span>(<span class="fu">paste</span>(temp, psi)),</span>
+<span id="cb41-14"><a href="#cb41-14" aria-hidden="true" tabindex="-1"></a>                 <span class="at">temp =</span> temp, <span class="at">psi =</span> psi, <span class="at">time =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">14</span>,</span>
+<span id="cb41-15"><a href="#cb41-15" aria-hidden="true" tabindex="-1"></a>                 <span class="at">count =</span> <span class="fu">tabulate</span>(<span class="fu">ceiling</span>(tt[tt <span class="sc">&lt;=</span> <span class="dv">14</span>]), <span class="at">nbins =</span> <span class="dv">14</span>),</span>
+<span id="cb41-16"><a href="#cb41-16" aria-hidden="true" tabindex="-1"></a>                 <span class="at">n_seeds =</span> <span class="dv">50</span>)</span>
+<span id="cb41-17"><a href="#cb41-17" aria-hidden="true" tabindex="-1"></a>    }))))))</span>
+<span id="cb41-18"><a href="#cb41-18" aria-hidden="true" tabindex="-1"></a>gf <span class="ot">&lt;-</span> <span class="fu">GF_data</span>(agro, <span class="at">design =</span> <span class="sc">~</span> treatment)</span>
+<span id="cb41-19"><a href="#cb41-19" aria-hidden="true" tabindex="-1"></a>fit <span class="ot">&lt;-</span> <span class="fu">GF_hydrothermal</span>(gf, <span class="at">model =</span> <span class="st">&quot;hydrothermal&quot;</span>, <span class="at">B =</span> <span class="dv">19</span>, <span class="at">seed =</span> <span class="dv">2</span>)</span>
+<span id="cb41-20"><a href="#cb41-20" aria-hidden="true" tabindex="-1"></a>fit<span class="sc">$</span>parameters[, <span class="fu">c</span>(<span class="st">&quot;parameter&quot;</span>, <span class="st">&quot;estimate&quot;</span>, <span class="st">&quot;ci_lower&quot;</span>, <span class="st">&quot;ci_upper&quot;</span>,</span>
+<span id="cb41-21"><a href="#cb41-21" aria-hidden="true" tabindex="-1"></a>                   <span class="st">&quot;identified&quot;</span>)]</span></code></pre></div>
+<p>Captured output:</p>
+<pre><code>         parameter    estimate    ci_lower    ci_upper identified
+1                G  0.95295112  0.88678280  0.98126522       TRUE
+2             Psib -1.58385731 -1.61828733 -1.54942729       TRUE
+3               kt  0.03150013  0.02846072  0.03453954       TRUE
+4               Tb  6.25817198  4.74135295  7.77499102       TRUE
+5        sigmaPsib  0.29490494  0.25066424  0.34695385       TRUE
+6          ThetaHT 22.77704450 19.50024056 26.60447981       TRUE
+7                b  3.66148667  3.43905517  3.89830462       TRUE
+8 Psib50 (derived) -1.37944478 -1.42076199 -1.33812757       TRUE
+
+[stderr]
+Warning messages:
+1: Best in-bounds fit came from start &quot;derived_theta_half&quot;, not the first start (&quot;derived&quot;); all attempts are recorded in $starts$attempts. 
+2: Only 19 successful bootstrap refits: intervals are unreliable; increase B and check identifiability. </code></pre>
+<h2 id="seedling-vigor-aggregated-to-the-experimental-unit">22. Seedling
+vigor aggregated to the experimental unit</h2>
+<p><code>GF_vigor()</code> aggregates seedling shoot/root lengths to the
+unit (Sako/Castan growth, uniformity and vigor indices) with
+between-unit uncertainty. Seedlings are subsamples; the unit remains the
+replicate.</p>
+<p>Code: <code>ex/22-vigor.R</code> — executed: <strong>pass</strong>
+(7.1 s, exit 0).</p>
+<div class="sourceCode" id="cb43"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(germinaFlow)</span>
+<span id="cb43-2"><a href="#cb43-2" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">7</span>)</span>
+<span id="cb43-3"><a href="#cb43-3" aria-hidden="true" tabindex="-1"></a>seed_agro <span class="ot">&lt;-</span> <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>, <span class="cf">function</span>(b)</span>
+<span id="cb43-4"><a href="#cb43-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(<span class="fu">c</span>(<span class="st">&quot;lotA&quot;</span>, <span class="st">&quot;lotB&quot;</span>), <span class="cf">function</span>(lot) {</span>
+<span id="cb43-5"><a href="#cb43-5" aria-hidden="true" tabindex="-1"></a>    n <span class="ot">&lt;-</span> <span class="dv">20</span></span>
+<span id="cb43-6"><a href="#cb43-6" aria-hidden="true" tabindex="-1"></a>    total <span class="ot">&lt;-</span> <span class="fu">rlnorm</span>(n, <span class="fu">log</span>(<span class="cf">if</span> (lot <span class="sc">==</span> <span class="st">&quot;lotA&quot;</span>) <span class="dv">12</span> <span class="cf">else</span> <span class="dv">9</span>), <span class="fl">0.2</span>)</span>
+<span id="cb43-7"><a href="#cb43-7" aria-hidden="true" tabindex="-1"></a>    frac <span class="ot">&lt;-</span> <span class="fl">0.43</span> <span class="sc">+</span> <span class="fl">0.02</span> <span class="sc">*</span> ((<span class="fu">seq_len</span>(n) <span class="sc">+</span> b) <span class="sc">%%</span> <span class="dv">3</span>)</span>
+<span id="cb43-8"><a href="#cb43-8" aria-hidden="true" tabindex="-1"></a>    <span class="fu">data.frame</span>(<span class="at">unit_id =</span> <span class="fu">paste</span>(b, lot, <span class="at">sep =</span> <span class="st">&quot;-&quot;</span>), <span class="at">block =</span> b,</span>
+<span id="cb43-9"><a href="#cb43-9" aria-hidden="true" tabindex="-1"></a>               <span class="at">lot =</span> lot, <span class="at">shoot =</span> total <span class="sc">*</span> frac,</span>
+<span id="cb43-10"><a href="#cb43-10" aria-hidden="true" tabindex="-1"></a>               <span class="at">root =</span> total <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> frac))</span>
+<span id="cb43-11"><a href="#cb43-11" aria-hidden="true" tabindex="-1"></a>  }))))</span>
+<span id="cb43-12"><a href="#cb43-12" aria-hidden="true" tabindex="-1"></a>vig <span class="ot">&lt;-</span> <span class="fu">GF_vigor</span>(seed_agro, <span class="at">design =</span> <span class="sc">~</span> block <span class="sc">+</span> lot, <span class="at">B =</span> <span class="dv">199</span>, <span class="at">seed =</span> <span class="dv">2</span>)</span>
+<span id="cb43-13"><a href="#cb43-13" aria-hidden="true" tabindex="-1"></a>vig<span class="sc">$</span>summary[vig<span class="sc">$</span>summary<span class="sc">$</span>index <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">&quot;growth_index&quot;</span>, <span class="st">&quot;vigor_index&quot;</span>), ]</span></code></pre></div>
+<p>Captured output:</p>
+<pre><code>    lot cell        index     mean       sd n_units n_defined ci_lower ci_upper
+8  lotA lotA growth_index 684.5669 33.49533       5         5 647.2378 721.8959
+11 lotA lotA  vigor_index 735.3971 17.09588       5         5 716.0381 754.7562
+19 lotB lotB growth_index 503.3895 13.20695       5         5 488.5158 518.2631
+22 lotB lotB  vigor_index 607.6695 10.46359       5         5 595.7655 619.5735
+   conf.level ci_method context   B B.used B.failed seed
+8        0.95         t  blocks 199    199        0    2
+11       0.95         t  blocks 199    199        0    2
+19       0.95         t  blocks 199    199        0    2
+22       0.95         t  blocks 199    199        0    2</code></pre>
+<h2
+id="capacity-speed-and-vigor-side-by-side-correlations-between-units">23.
+Capacity, speed and vigor side by side, correlations between units</h2>
+<p>Joining a germination object to <code>GF_vigor()</code> gives the
+joint table per design cell and trait correlations estimated between
+units — the level at which the design replicates.</p>
+<p>Code: <code>ex/23-vigor-joint.R</code> — executed:
+<strong>pass</strong> (6.1 s, exit 0).</p>
+<div class="sourceCode" id="cb45"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(germinaFlow)</span>
+<span id="cb45-2"><a href="#cb45-2" aria-hidden="true" tabindex="-1"></a>sim <span class="ot">&lt;-</span> <span class="cf">function</span>(<span class="at">seed =</span> <span class="dv">1</span>, <span class="at">d =</span> <span class="fu">c</span>(<span class="at">A =</span> <span class="fl">0.60</span>, <span class="at">B =</span> <span class="fl">0.85</span>), <span class="at">med =</span> <span class="fu">c</span>(<span class="at">A =</span> <span class="dv">4</span>, <span class="at">B =</span> <span class="dv">6</span>),</span>
+<span id="cb45-3"><a href="#cb45-3" aria-hidden="true" tabindex="-1"></a>                <span class="at">units =</span> <span class="dv">6</span>, <span class="at">seeds =</span> <span class="dv">25</span>, <span class="at">days =</span> <span class="dv">14</span>) {</span>
+<span id="cb45-4"><a href="#cb45-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">set.seed</span>(seed)</span>
+<span id="cb45-5"><a href="#cb45-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(<span class="fu">names</span>(d), <span class="cf">function</span>(tr)</span>
+<span id="cb45-6"><a href="#cb45-6" aria-hidden="true" tabindex="-1"></a>    <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(<span class="dv">1</span><span class="sc">:</span>units, <span class="cf">function</span>(u) {</span>
+<span id="cb45-7"><a href="#cb45-7" aria-hidden="true" tabindex="-1"></a>      g <span class="ot">&lt;-</span> <span class="fu">rbinom</span>(<span class="dv">1</span>, seeds, d[[tr]])</span>
+<span id="cb45-8"><a href="#cb45-8" aria-hidden="true" tabindex="-1"></a>      tt <span class="ot">&lt;-</span> <span class="fu">ceiling</span>(<span class="fu">rlnorm</span>(g, <span class="fu">log</span>(med[[tr]]), <span class="fl">0.35</span>))</span>
+<span id="cb45-9"><a href="#cb45-9" aria-hidden="true" tabindex="-1"></a>      <span class="fu">data.frame</span>(<span class="at">unit_id =</span> <span class="fu">paste</span>(tr, u, <span class="at">sep =</span> <span class="st">&quot;-&quot;</span>), <span class="at">treatment =</span> tr,</span>
+<span id="cb45-10"><a href="#cb45-10" aria-hidden="true" tabindex="-1"></a>                 <span class="at">time =</span> <span class="dv">1</span><span class="sc">:</span>days,</span>
+<span id="cb45-11"><a href="#cb45-11" aria-hidden="true" tabindex="-1"></a>                 <span class="at">count =</span> <span class="fu">tabulate</span>(tt[tt <span class="sc">&lt;=</span> days], <span class="at">nbins =</span> days),</span>
+<span id="cb45-12"><a href="#cb45-12" aria-hidden="true" tabindex="-1"></a>                 <span class="at">n_seeds =</span> seeds)</span>
+<span id="cb45-13"><a href="#cb45-13" aria-hidden="true" tabindex="-1"></a>    }))))</span>
+<span id="cb45-14"><a href="#cb45-14" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb45-15"><a href="#cb45-15" aria-hidden="true" tabindex="-1"></a>dat <span class="ot">&lt;-</span> <span class="fu">sim</span>()</span>
+<span id="cb45-16"><a href="#cb45-16" aria-hidden="true" tabindex="-1"></a>gf <span class="ot">&lt;-</span> <span class="fu">GF_data</span>(dat, <span class="at">design =</span> <span class="sc">~</span> treatment)</span>
+<span id="cb45-17"><a href="#cb45-17" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">3</span>)</span>
+<span id="cb45-18"><a href="#cb45-18" aria-hidden="true" tabindex="-1"></a>units <span class="ot">&lt;-</span> <span class="fu">unique</span>(dat<span class="sc">$</span>unit_id)</span>
+<span id="cb45-19"><a href="#cb45-19" aria-hidden="true" tabindex="-1"></a>seedlings <span class="ot">&lt;-</span> <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(units, <span class="cf">function</span>(u) {</span>
+<span id="cb45-20"><a href="#cb45-20" aria-hidden="true" tabindex="-1"></a>  n <span class="ot">&lt;-</span> <span class="fu">sum</span>(dat<span class="sc">$</span>count[dat<span class="sc">$</span>unit_id <span class="sc">==</span> u])</span>
+<span id="cb45-21"><a href="#cb45-21" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (n <span class="sc">==</span> <span class="dv">0</span>) <span class="fu">return</span>(<span class="cn">NULL</span>)</span>
+<span id="cb45-22"><a href="#cb45-22" aria-hidden="true" tabindex="-1"></a>  total <span class="ot">&lt;-</span> <span class="fu">rlnorm</span>(n, <span class="fu">log</span>(<span class="cf">if</span> (<span class="fu">startsWith</span>(u, <span class="st">&quot;A&quot;</span>)) <span class="dv">8</span> <span class="cf">else</span> <span class="dv">11</span>), <span class="fl">0.25</span>)</span>
+<span id="cb45-23"><a href="#cb45-23" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data.frame</span>(<span class="at">unit_id =</span> u, <span class="at">shoot =</span> total <span class="sc">*</span> <span class="fl">0.4</span>, <span class="at">root =</span> total <span class="sc">*</span> <span class="fl">0.6</span>)</span>
+<span id="cb45-24"><a href="#cb45-24" aria-hidden="true" tabindex="-1"></a>}))</span>
+<span id="cb45-25"><a href="#cb45-25" aria-hidden="true" tabindex="-1"></a>vig <span class="ot">&lt;-</span> <span class="fu">GF_vigor</span>(seedlings, <span class="at">data =</span> gf,</span>
+<span id="cb45-26"><a href="#cb45-26" aria-hidden="true" tabindex="-1"></a>                <span class="at">indices =</span> <span class="fu">GF_indices</span>(gf, <span class="at">B =</span> <span class="dv">99</span>, <span class="at">seed =</span> <span class="dv">1</span>),</span>
+<span id="cb45-27"><a href="#cb45-27" aria-hidden="true" tabindex="-1"></a>                <span class="at">B =</span> <span class="dv">199</span>, <span class="at">seed =</span> <span class="dv">1</span>)</span>
+<span id="cb45-28"><a href="#cb45-28" aria-hidden="true" tabindex="-1"></a>vig<span class="sc">$</span>joint</span>
+<span id="cb45-29"><a href="#cb45-29" aria-hidden="true" tabindex="-1"></a><span class="fu">GF_table</span>(vig, <span class="at">what =</span> <span class="st">&quot;correlations&quot;</span>)</span></code></pre></div>
+<p>Captured output:</p>
+<pre><code>  cell n_units n_units_vigor germinability_pct germinability_ci_lower
+1    A       6             6          56.00000               49.63333
+2    B       6             6          79.33333               72.66667
+  germinability_ci_upper mean_germ_time maguire_gsi synchrony mean_total
+1               61.03333       4.725187    3.226190 0.2018840   8.266261
+2               85.33333       6.523022    3.290959 0.1919533  11.466420
+  mean_total_ci_lower mean_total_ci_upper growth_index growth_index_ci_lower
+1            7.458777            9.073745     479.4431              432.6091
+2           10.454686           12.478154     665.0524              606.3718
+  growth_index_ci_upper uniformity_1 uniformity_1_ci_lower
+1              526.2772     835.3574              814.6795
+2              723.7329     792.3291              747.0164
+  uniformity_1_ci_upper vigor_index vigor_index_ci_lower vigor_index_ci_upper
+1              856.0353    586.2174             548.3781             624.0568
+2              837.6418    703.2354             661.7093             744.7615
+   source                                              cell    estimand
+1   vigor                mean_total x growth_index (pooled) correlation
+2   vigor          mean_total x growth_index (cell_centred) correlation
+3   vigor                mean_total x uniformity_1 (pooled) correlation
+4   vigor          mean_total x uniformity_1 (cell_centred) correlation
+5   vigor                 mean_total x vigor_index (pooled) correlation
+6   vigor           mean_total x vigor_index (cell_centred) correlation
+7   vigor           mean_total x germinability_pct (pooled) correlation
+8   vigor     mean_total x germinability_pct (cell_centred) correlation
+9   vigor              mean_total x mean_germ_time (pooled) correlation
+10  vigor        mean_total x mean_germ_time (cell_centred) correlation
+11  vigor                 mean_total x maguire_gsi (pooled) correlation
+12  vigor           mean_total x maguire_gsi (cell_centred) correlation
+13  vigor                   mean_total x synchrony (pooled) correlation
+14  vigor             mean_total x synchrony (cell_centred) correlation
+15  vigor              growth_index x uniformity_1 (pooled) correlation
+16  vigor        growth_index x uniformity_1 (cell_centred) correlation
+17  vigor               growth_index x vigor_index (pooled) correlation
+18  vigor         growth_index x vigor_index (cell_centred) correlation
+19  vigor         growth_index x germinability_pct (pooled) correlation
+20  vigor   growth_index x germinability_pct (cell_centred) correlation
+21  vigor            growth_index x mean_germ_time (pooled) correlation
+22  vigor      growth_index x mean_germ_time (cell_centred) correlation
+23  vigor               growth_index x maguire_gsi (pooled) correlation
+24  vigor         growth_index x maguire_gsi (cell_centred) correlation
+[... 203 more lines in output/23-vigor-joint.out.txt]</code></pre>
+<h2 id="planning-how-many-units-per-cell">24. Planning: how many units
+per cell?</h2>
+<p><code>GF_power()</code> plans by simulation with known truth and a
+declared decision rule, reporting Monte Carlo intervals and fit
+failures. Here the unit-level <code>t</code> planning approximation (no
+engine fits) over units x seeds; increase <code>NREP</code> for real
+planning.</p>
+<p>Code: <code>ex/24-power-units.R</code> — executed:
+<strong>pass</strong> (34.99 s, exit 0).</p>
+<div class="sourceCode" id="cb47"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(germinaFlow)</span>
+<span id="cb47-2"><a href="#cb47-2" aria-hidden="true" tabindex="-1"></a>pow <span class="ot">&lt;-</span> <span class="fu">GF_power</span>(<span class="at">d =</span> <span class="fl">0.9</span>, <span class="at">e =</span> <span class="fl">4.5</span>, <span class="at">b =</span> <span class="fl">3.5</span>, <span class="at">ratio_e =</span> <span class="fl">0.75</span>,</span>
+<span id="cb47-3"><a href="#cb47-3" aria-hidden="true" tabindex="-1"></a>                <span class="at">estimand =</span> <span class="st">&quot;e&quot;</span>, <span class="at">units_per_cell =</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">6</span>, <span class="dv">8</span>),</span>
+<span id="cb47-4"><a href="#cb47-4" aria-hidden="true" tabindex="-1"></a>                <span class="at">seeds_per_unit =</span> <span class="fu">c</span>(<span class="dv">25</span>, <span class="dv">50</span>), <span class="at">duration =</span> <span class="dv">10</span>,</span>
+<span id="cb47-5"><a href="#cb47-5" aria-hidden="true" tabindex="-1"></a>                <span class="at">sd_logit_d =</span> <span class="fl">0.4</span>, <span class="at">sd_log_e =</span> <span class="fl">0.15</span>,</span>
+<span id="cb47-6"><a href="#cb47-6" aria-hidden="true" tabindex="-1"></a>                <span class="at">method =</span> <span class="st">&quot;unit_t&quot;</span>, <span class="at">NREP =</span> <span class="dv">200</span>, <span class="at">seed =</span> <span class="dv">2</span>)</span>
+<span id="cb47-7"><a href="#cb47-7" aria-hidden="true" tabindex="-1"></a>pow<span class="sc">$</span>table[, <span class="fu">c</span>(<span class="st">&quot;units_per_cell&quot;</span>, <span class="st">&quot;seeds_per_unit&quot;</span>, <span class="st">&quot;power&quot;</span>,</span>
+<span id="cb47-8"><a href="#cb47-8" aria-hidden="true" tabindex="-1"></a>              <span class="st">&quot;mc_lower&quot;</span>, <span class="st">&quot;mc_upper&quot;</span>, <span class="st">&quot;n_failed&quot;</span>)]</span>
+<span id="cb47-9"><a href="#cb47-9" aria-hidden="true" tabindex="-1"></a>pow<span class="sc">$</span>recommendation</span></code></pre></div>
+<p>Captured output:</p>
+<pre><code>  units_per_cell seeds_per_unit power  mc_lower  mc_upper n_failed
+1              4             25 0.415 0.3459337 0.4866247        0
+2              4             50 0.470 0.3992329 0.5416695        0
+3              6             25 0.685 0.6157223 0.7486947        0
+4              6             50 0.765 0.7000381 0.8219293        0
+5              8             25 0.800 0.7377736 0.8531055        0
+6              8             50 0.870 0.8153477 0.9132916        0
+$units_per_cell
+[1] 8
+
+$seeds_per_unit
+[1] 25
+
+$duration
+[1] 10
+
+$power
+[1] 0.8
+
+$mc_lower
+[1] 0.7377736
+
+$mc_upper
+[1] 0.8531055
+
+$note
+[1] &quot;Smallest scenario (ordered by units, then seeds, then duration) reaching power &gt;= 0.80; Monte Carlo interval [0.738, 0.853] -- confirm with larger NREP before committing resources.&quot;</code></pre>
+<h2 id="planning-duration-a-short-assay-confounds-d-with-speed">25.
+Planning duration: a short assay confounds d with speed</h2>
+<p>Under a null effect the rejection rate should stay near
+<code>alpha</code>; shortening the assay mainly destroys information
+about <code>d</code>. Small <code>NREP</code> here for speed — the Monte
+Carlo interval shows how coarse that is.</p>
+<p>Code: <code>ex/25-power-duration.R</code> — executed:
+<strong>pass</strong> (39.13 s, exit 0).</p>
+<div class="sourceCode" id="cb49"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb49-1"><a href="#cb49-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(germinaFlow)</span>
+<span id="cb49-2"><a href="#cb49-2" aria-hidden="true" tabindex="-1"></a>pow <span class="ot">&lt;-</span> <span class="fu">GF_power</span>(<span class="at">d =</span> <span class="fl">0.7</span>, <span class="at">e =</span> <span class="dv">5</span>, <span class="at">b =</span> <span class="dv">3</span>, <span class="at">delta_d =</span> <span class="dv">0</span>, <span class="at">estimand =</span> <span class="st">&quot;d&quot;</span>,</span>
+<span id="cb49-3"><a href="#cb49-3" aria-hidden="true" tabindex="-1"></a>                <span class="at">units_per_cell =</span> <span class="dv">6</span>, <span class="at">seeds_per_unit =</span> <span class="dv">50</span>,</span>
+<span id="cb49-4"><a href="#cb49-4" aria-hidden="true" tabindex="-1"></a>                <span class="at">duration =</span> <span class="fu">c</span>(<span class="dv">7</span>, <span class="dv">14</span>), <span class="at">sd_logit_d =</span> <span class="fl">0.5</span>,</span>
+<span id="cb49-5"><a href="#cb49-5" aria-hidden="true" tabindex="-1"></a>                <span class="at">NREP =</span> <span class="dv">40</span>, <span class="at">seed =</span> <span class="dv">3</span>)</span>
+<span id="cb49-6"><a href="#cb49-6" aria-hidden="true" tabindex="-1"></a>pow<span class="sc">$</span>table[, <span class="fu">c</span>(<span class="st">&quot;duration&quot;</span>, <span class="st">&quot;power&quot;</span>, <span class="st">&quot;mc_lower&quot;</span>, <span class="st">&quot;mc_upper&quot;</span>,</span>
+<span id="cb49-7"><a href="#cb49-7" aria-hidden="true" tabindex="-1"></a>              <span class="st">&quot;mean_estimate&quot;</span>, <span class="st">&quot;n_failed&quot;</span>)]</span></code></pre></div>
+<p>Captured output:</p>
+<pre><code>  duration power   mc_lower  mc_upper mean_estimate n_failed
+1        7 0.000 0.00000000 0.0880973   0.008969779        1
+2       14 0.075 0.01574218 0.2038647   0.011403976        0
+
+[stderr]
+Warning messages:
+1: In log(d/(1 - d)) : NaNs produced
+2: Null effect declared (delta_d = 0, ratio_e = 1): the rejection rate estimates the type-I error, not power. 
+3: Fit/decision failures in 1 scenario(s) (max 1 of 40 replicates); headline power counts failures as non-rejections (declared rule), power_conditional excludes them. </code></pre>
+<h2 id="cumulative-curves-with-between-unit-bands-and-alt-text">26.
+Cumulative curves with between-unit bands and alt text</h2>
+<p><code>GF_plot()</code> returns an editable <code>ggplot2</code>
+object: thin lines per unit, thick cell mean and a pointwise band
+between units (never between seeds), in the Okabe-Ito colourblind-safe
+palette with line-type/shape redundancy. Every figure carries alt text
+generated from the data drawn.</p>
+<p>Code: <code>ex/26-plot-curves.R</code> — executed:
+<strong>pass</strong> (7.2 s, exit 0).</p>
+<div class="sourceCode" id="cb51"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb51-1"><a href="#cb51-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(germinaFlow)</span>
+<span id="cb51-2"><a href="#cb51-2" aria-hidden="true" tabindex="-1"></a>sim <span class="ot">&lt;-</span> <span class="cf">function</span>(<span class="at">seed =</span> <span class="dv">1</span>, <span class="at">d =</span> <span class="fu">c</span>(<span class="at">A =</span> <span class="fl">0.60</span>, <span class="at">B =</span> <span class="fl">0.85</span>), <span class="at">med =</span> <span class="fu">c</span>(<span class="at">A =</span> <span class="dv">4</span>, <span class="at">B =</span> <span class="dv">6</span>),</span>
+<span id="cb51-3"><a href="#cb51-3" aria-hidden="true" tabindex="-1"></a>                <span class="at">units =</span> <span class="dv">6</span>, <span class="at">seeds =</span> <span class="dv">25</span>, <span class="at">days =</span> <span class="dv">14</span>) {</span>
+<span id="cb51-4"><a href="#cb51-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">set.seed</span>(seed)</span>
+<span id="cb51-5"><a href="#cb51-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(<span class="fu">names</span>(d), <span class="cf">function</span>(tr)</span>
+<span id="cb51-6"><a href="#cb51-6" aria-hidden="true" tabindex="-1"></a>    <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(<span class="dv">1</span><span class="sc">:</span>units, <span class="cf">function</span>(u) {</span>
+<span id="cb51-7"><a href="#cb51-7" aria-hidden="true" tabindex="-1"></a>      g <span class="ot">&lt;-</span> <span class="fu">rbinom</span>(<span class="dv">1</span>, seeds, d[[tr]])</span>
+<span id="cb51-8"><a href="#cb51-8" aria-hidden="true" tabindex="-1"></a>      tt <span class="ot">&lt;-</span> <span class="fu">ceiling</span>(<span class="fu">rlnorm</span>(g, <span class="fu">log</span>(med[[tr]]), <span class="fl">0.35</span>))</span>
+<span id="cb51-9"><a href="#cb51-9" aria-hidden="true" tabindex="-1"></a>      <span class="fu">data.frame</span>(<span class="at">unit_id =</span> <span class="fu">paste</span>(tr, u, <span class="at">sep =</span> <span class="st">&quot;-&quot;</span>), <span class="at">treatment =</span> tr,</span>
+<span id="cb51-10"><a href="#cb51-10" aria-hidden="true" tabindex="-1"></a>                 <span class="at">time =</span> <span class="dv">1</span><span class="sc">:</span>days,</span>
+<span id="cb51-11"><a href="#cb51-11" aria-hidden="true" tabindex="-1"></a>                 <span class="at">count =</span> <span class="fu">tabulate</span>(tt[tt <span class="sc">&lt;=</span> days], <span class="at">nbins =</span> days),</span>
+<span id="cb51-12"><a href="#cb51-12" aria-hidden="true" tabindex="-1"></a>                 <span class="at">n_seeds =</span> seeds)</span>
+<span id="cb51-13"><a href="#cb51-13" aria-hidden="true" tabindex="-1"></a>    }))))</span>
+<span id="cb51-14"><a href="#cb51-14" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb51-15"><a href="#cb51-15" aria-hidden="true" tabindex="-1"></a>gf <span class="ot">&lt;-</span> <span class="fu">GF_data</span>(<span class="fu">sim</span>(), <span class="at">design =</span> <span class="sc">~</span> treatment)</span>
+<span id="cb51-16"><a href="#cb51-16" aria-hidden="true" tabindex="-1"></a>p <span class="ot">&lt;-</span> <span class="fu">GF_plot</span>(gf)</span>
+<span id="cb51-17"><a href="#cb51-17" aria-hidden="true" tabindex="-1"></a><span class="fu">class</span>(p)</span>
+<span id="cb51-18"><a href="#cb51-18" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="fu">GF_plot_alt_text</span>(p), <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code></pre></div>
+<p>Captured output:</p>
+<pre><code>[1] &quot;ggplot2::ggplot&quot; &quot;ggplot&quot;          &quot;ggplot2::gg&quot;     &quot;S7_object&quot;      
+[5] &quot;gg&quot;             
+Line chart of cumulative germinated proportion (y, 0 to 1, of seeds sown) against inspection time (x, 0 to 14) for 2 design cell(s): A, B. Thin lines are individual experimental units; the thick line is the cell mean and the shaded band its pointwise 95% between-unit t interval. Final cell-mean proportions: A 0.56 [0.48, 0.64] (n = 6 units); B 0.793 [0.696, 0.891] (n = 6 units). Full values in GF_table(). </code></pre>
+<h2 id="contrast-forest-with-the-correct-reference-line">27. Contrast
+forest with the correct reference line</h2>
+<p>Odds/ratio contrasts are drawn on a log axis with reference 1;
+differences with reference 0. Mixing scales is handled per facet, and
+excluded contrasts are named in the caption instead of vanishing.</p>
+<p>Code: <code>ex/27-plot-forest.R</code> — executed:
+<strong>pass</strong> (35.67 s, exit 0).</p>
+<div class="sourceCode" id="cb53"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb53-1"><a href="#cb53-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(germinaFlow)</span>
+<span id="cb53-2"><a href="#cb53-2" aria-hidden="true" tabindex="-1"></a>sim <span class="ot">&lt;-</span> <span class="cf">function</span>(<span class="at">seed =</span> <span class="dv">1</span>, <span class="at">d =</span> <span class="fu">c</span>(<span class="at">A =</span> <span class="fl">0.60</span>, <span class="at">B =</span> <span class="fl">0.85</span>), <span class="at">med =</span> <span class="fu">c</span>(<span class="at">A =</span> <span class="dv">4</span>, <span class="at">B =</span> <span class="dv">6</span>),</span>
+<span id="cb53-3"><a href="#cb53-3" aria-hidden="true" tabindex="-1"></a>                <span class="at">units =</span> <span class="dv">6</span>, <span class="at">seeds =</span> <span class="dv">25</span>, <span class="at">days =</span> <span class="dv">14</span>) {</span>
+<span id="cb53-4"><a href="#cb53-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">set.seed</span>(seed)</span>
+<span id="cb53-5"><a href="#cb53-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(<span class="fu">names</span>(d), <span class="cf">function</span>(tr)</span>
+<span id="cb53-6"><a href="#cb53-6" aria-hidden="true" tabindex="-1"></a>    <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(<span class="dv">1</span><span class="sc">:</span>units, <span class="cf">function</span>(u) {</span>
+<span id="cb53-7"><a href="#cb53-7" aria-hidden="true" tabindex="-1"></a>      g <span class="ot">&lt;-</span> <span class="fu">rbinom</span>(<span class="dv">1</span>, seeds, d[[tr]])</span>
+<span id="cb53-8"><a href="#cb53-8" aria-hidden="true" tabindex="-1"></a>      tt <span class="ot">&lt;-</span> <span class="fu">ceiling</span>(<span class="fu">rlnorm</span>(g, <span class="fu">log</span>(med[[tr]]), <span class="fl">0.35</span>))</span>
+<span id="cb53-9"><a href="#cb53-9" aria-hidden="true" tabindex="-1"></a>      <span class="fu">data.frame</span>(<span class="at">unit_id =</span> <span class="fu">paste</span>(tr, u, <span class="at">sep =</span> <span class="st">&quot;-&quot;</span>), <span class="at">treatment =</span> tr,</span>
+<span id="cb53-10"><a href="#cb53-10" aria-hidden="true" tabindex="-1"></a>                 <span class="at">time =</span> <span class="dv">1</span><span class="sc">:</span>days,</span>
+<span id="cb53-11"><a href="#cb53-11" aria-hidden="true" tabindex="-1"></a>                 <span class="at">count =</span> <span class="fu">tabulate</span>(tt[tt <span class="sc">&lt;=</span> days], <span class="at">nbins =</span> days),</span>
+<span id="cb53-12"><a href="#cb53-12" aria-hidden="true" tabindex="-1"></a>                 <span class="at">n_seeds =</span> seeds)</span>
+<span id="cb53-13"><a href="#cb53-13" aria-hidden="true" tabindex="-1"></a>    }))))</span>
+<span id="cb53-14"><a href="#cb53-14" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb53-15"><a href="#cb53-15" aria-hidden="true" tabindex="-1"></a>gf <span class="ot">&lt;-</span> <span class="fu">GF_data</span>(<span class="fu">sim</span>(<span class="at">units =</span> <span class="dv">8</span>, <span class="at">seeds =</span> <span class="dv">50</span>), <span class="at">design =</span> <span class="sc">~</span> treatment)</span>
+<span id="cb53-16"><a href="#cb53-16" aria-hidden="true" tabindex="-1"></a>fit <span class="ot">&lt;-</span> <span class="fu">GF_tte</span>(gf, <span class="at">B =</span> <span class="dv">99</span>, <span class="at">seed =</span> <span class="dv">1</span>)</span>
+<span id="cb53-17"><a href="#cb53-17" aria-hidden="true" tabindex="-1"></a>cmp <span class="ot">&lt;-</span> <span class="fu">GF_compare</span>(fit, <span class="at">estimands =</span> <span class="fu">c</span>(<span class="st">&quot;d&quot;</span>, <span class="st">&quot;e&quot;</span>))</span>
+<span id="cb53-18"><a href="#cb53-18" aria-hidden="true" tabindex="-1"></a>p <span class="ot">&lt;-</span> <span class="fu">GF_plot</span>(cmp)</span>
+<span id="cb53-19"><a href="#cb53-19" aria-hidden="true" tabindex="-1"></a><span class="fu">class</span>(p)</span>
+<span id="cb53-20"><a href="#cb53-20" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="fu">substr</span>(<span class="fu">GF_plot_alt_text</span>(p), <span class="dv">1</span>, <span class="dv">400</span>), <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code></pre></div>
+<p>Captured output:</p>
+<pre><code>[1] &quot;ggplot2::ggplot&quot; &quot;ggplot&quot;          &quot;ggplot2::gg&quot;     &quot;S7_object&quot;      
+[5] &quot;gg&quot;             
+Forest plot of primary pairwise contrasts (d, e), one facet per estimand, dashed reference line at 1 (log scale). Values: B vs A/d 4.28 [2.91, 6.29], p_adj = 0.04; B vs A/e 1.55 [1.46, 1.64], p_adj = 0.04. Grouping letters are not shown (awaiting a ScottKnottX estimands entry point). Full table in GF_table(). </code></pre>
+<h2
+id="the-consolidated-table-and-saving-a-figure-with-its-alt-text-sidecar">28.
+The consolidated table and saving a figure with its alt-text
+sidecar</h2>
+<p><code>GF_table()</code> is the accessible textual version of every
+figure: estimates, intervals, interval method, number of units and
+flags, copied from the objects — never recomputed by another method.
+<code>GF_save_plot()</code> writes the figure plus a
+<code>.alt.txt</code> sidecar.</p>
+<p>Code: <code>ex/28-table-save.R</code> — executed:
+<strong>pass</strong> (10.09 s, exit 0).</p>
+<div class="sourceCode" id="cb55"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb55-1"><a href="#cb55-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(germinaFlow)</span>
+<span id="cb55-2"><a href="#cb55-2" aria-hidden="true" tabindex="-1"></a>sim <span class="ot">&lt;-</span> <span class="cf">function</span>(<span class="at">seed =</span> <span class="dv">1</span>, <span class="at">d =</span> <span class="fu">c</span>(<span class="at">A =</span> <span class="fl">0.60</span>, <span class="at">B =</span> <span class="fl">0.85</span>), <span class="at">med =</span> <span class="fu">c</span>(<span class="at">A =</span> <span class="dv">4</span>, <span class="at">B =</span> <span class="dv">6</span>),</span>
+<span id="cb55-3"><a href="#cb55-3" aria-hidden="true" tabindex="-1"></a>                <span class="at">units =</span> <span class="dv">6</span>, <span class="at">seeds =</span> <span class="dv">25</span>, <span class="at">days =</span> <span class="dv">14</span>) {</span>
+<span id="cb55-4"><a href="#cb55-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">set.seed</span>(seed)</span>
+<span id="cb55-5"><a href="#cb55-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(<span class="fu">names</span>(d), <span class="cf">function</span>(tr)</span>
+<span id="cb55-6"><a href="#cb55-6" aria-hidden="true" tabindex="-1"></a>    <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(<span class="dv">1</span><span class="sc">:</span>units, <span class="cf">function</span>(u) {</span>
+<span id="cb55-7"><a href="#cb55-7" aria-hidden="true" tabindex="-1"></a>      g <span class="ot">&lt;-</span> <span class="fu">rbinom</span>(<span class="dv">1</span>, seeds, d[[tr]])</span>
+<span id="cb55-8"><a href="#cb55-8" aria-hidden="true" tabindex="-1"></a>      tt <span class="ot">&lt;-</span> <span class="fu">ceiling</span>(<span class="fu">rlnorm</span>(g, <span class="fu">log</span>(med[[tr]]), <span class="fl">0.35</span>))</span>
+<span id="cb55-9"><a href="#cb55-9" aria-hidden="true" tabindex="-1"></a>      <span class="fu">data.frame</span>(<span class="at">unit_id =</span> <span class="fu">paste</span>(tr, u, <span class="at">sep =</span> <span class="st">&quot;-&quot;</span>), <span class="at">treatment =</span> tr,</span>
+<span id="cb55-10"><a href="#cb55-10" aria-hidden="true" tabindex="-1"></a>                 <span class="at">time =</span> <span class="dv">1</span><span class="sc">:</span>days,</span>
+<span id="cb55-11"><a href="#cb55-11" aria-hidden="true" tabindex="-1"></a>                 <span class="at">count =</span> <span class="fu">tabulate</span>(tt[tt <span class="sc">&lt;=</span> days], <span class="at">nbins =</span> days),</span>
+<span id="cb55-12"><a href="#cb55-12" aria-hidden="true" tabindex="-1"></a>                 <span class="at">n_seeds =</span> seeds)</span>
+<span id="cb55-13"><a href="#cb55-13" aria-hidden="true" tabindex="-1"></a>    }))))</span>
+<span id="cb55-14"><a href="#cb55-14" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb55-15"><a href="#cb55-15" aria-hidden="true" tabindex="-1"></a>gf <span class="ot">&lt;-</span> <span class="fu">GF_data</span>(<span class="fu">sim</span>(), <span class="at">design =</span> <span class="sc">~</span> treatment)</span>
+<span id="cb55-16"><a href="#cb55-16" aria-hidden="true" tabindex="-1"></a>idx <span class="ot">&lt;-</span> <span class="fu">GF_indices</span>(gf, <span class="at">B =</span> <span class="dv">199</span>, <span class="at">seed =</span> <span class="dv">1</span>)</span>
+<span id="cb55-17"><a href="#cb55-17" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(<span class="fu">GF_table</span>(idx, <span class="at">estimands =</span> <span class="fu">c</span>(<span class="st">&quot;grp&quot;</span>, <span class="st">&quot;mgt&quot;</span>)), <span class="dv">6</span>)</span>
+<span id="cb55-18"><a href="#cb55-18" aria-hidden="true" tabindex="-1"></a>f <span class="ot">&lt;-</span> <span class="fu">file.path</span>(<span class="fu">tempdir</span>(), <span class="st">&quot;indices.png&quot;</span>)</span>
+<span id="cb55-19"><a href="#cb55-19" aria-hidden="true" tabindex="-1"></a><span class="fu">GF_save_plot</span>(<span class="fu">GF_plot</span>(idx), f, <span class="at">dpi =</span> <span class="dv">150</span>)</span>
+<span id="cb55-20"><a href="#cb55-20" aria-hidden="true" tabindex="-1"></a><span class="fu">file.exists</span>(f); <span class="fu">file.exists</span>(<span class="fu">sub</span>(<span class="st">&quot;</span><span class="sc">\\</span><span class="st">.png$&quot;</span>, <span class="st">&quot;.alt.txt&quot;</span>, f))</span></code></pre></div>
+<p>Captured output:</p>
+<pre><code>   source cell estimand  estimate  ci_lower  ci_upper conf.level
+1 indices    A      grp 56.000000 50.000000 61.333333       0.95
+2 indices    A      mgt  4.725187  4.600753  4.869363       0.95
+3 indices    B      grp 79.333333 72.633333 85.333333       0.95
+4 indices    B      mgt  6.523022  6.118856  6.935438       0.95
+                                 ci_method n_units flag
+1 bootstrap percentile (units within cell)       6     
+2 bootstrap percentile (units within cell)       6     
+3 bootstrap percentile (units within cell)       6     
+4 bootstrap percentile (units within cell)       6     
+                        label        sd n_defined B.used B.failed
+1           Germinability (%) 7.5894664         6    199        0
+2 Mean germination time (TMG) 0.1694585         6    199        0
+3           Germinability (%) 9.2664269         6    199        0
+4 Mean germination time (TMG) 0.5925228         6    199        0
+[1] TRUE
+[1] TRUE</code></pre>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1700" viewBox="0 0 1200 1700">
+<rect width="1200" height="1700" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1200" height="14" rx="0" fill="#56B4E9" stroke="none" stroke-width="1"/>
+<text x="48" y="58" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="bold" text-anchor="start">INFOGRAFICO 15 / 24</text>
+<text x="1152" y="58" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1F7FB8" font-weight="bold" text-anchor="end">Comparacao e incerteza</text>
+<text x="48" y="118" font-family="DejaVu Sans, sans-serif" font-size="37" fill="#1A1A1A" font-weight="bold" text-anchor="start">Limitacao declarada: cobertura no DBC/fatorial</text>
+<text x="48" y="166" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#555555" font-weight="normal" text-anchor="start" font-style="italic">Mesmo com t, blocos sao poucas entidades de reamostragem</text>
+<line x1="48" y1="211" x2="1152" y2="211" stroke="#CCCCCC" stroke-width="2"/>
+<rect x="48" y="231" width="10" height="24" rx="0" fill="#1F7FB8" stroke="none" stroke-width="1"/>
+<text x="68" y="251" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1F7FB8" font-weight="bold" text-anchor="start">ABAIXO DO NOMINAL, SEM ESCONDER</text>
+<text x="48" y="317" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#1A1A1A" font-weight="normal" text-anchor="start">DIC t-inflado: d</text>
+<rect x="478" y="295" width="564" height="34" rx="4" fill="#EEEEEE" stroke="none" stroke-width="1"/>
+<rect x="478" y="295" width="536" height="34" rx="4" fill="#009E73" stroke="none" stroke-width="1"/>
+<text x="1054" y="317" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#1A1A1A" font-weight="bold" text-anchor="start">0,951</text>
+<text x="48" y="371" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#1A1A1A" font-weight="normal" text-anchor="start">DBC/fatorial t: 4 blocos</text>
+<rect x="478" y="349" width="564" height="34" rx="4" fill="#EEEEEE" stroke="none" stroke-width="1"/>
+<rect x="478" y="349" width="511" height="34" rx="4" fill="#E69F00" stroke="none" stroke-width="1"/>
+<text x="1054" y="371" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#1A1A1A" font-weight="bold" text-anchor="start">0,906</text>
+<text x="48" y="425" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#1A1A1A" font-weight="normal" text-anchor="start">DBC/fatorial t: 8 blocos</text>
+<rect x="478" y="403" width="564" height="34" rx="4" fill="#EEEEEE" stroke="none" stroke-width="1"/>
+<rect x="478" y="403" width="493" height="34" rx="4" fill="#D55E00" stroke="none" stroke-width="1"/>
+<text x="1054" y="425" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#1A1A1A" font-weight="bold" text-anchor="start">0,874</text>
+<line x1="1014" y1="287" x2="1014" y2="443" stroke="#D55E00" stroke-width="2.5" stroke-dasharray="6 4"/>
+<text x="1014" y="471" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#D55E00" font-weight="bold" text-anchor="middle">nominal 0,95</text>
+<circle cx="54" cy="495" r="5" fill="#1F7FB8"/>
+<text x="76" y="501" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">Blocos inteiros sao poucas entidades e o refit em desenho bloqueado e mais fragil —</text>
+<text x="76" y="532" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">falhas contadas em B.failed, por cenario.</text>
+<circle cx="54" cy="563" r="5" fill="#1F7FB8"/>
+<text x="76" y="569" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">No DIC, B.failed = 0 inclusive nos extremos (d = 0,98/0,15) e no ensaio curto.</text>
+<circle cx="54" cy="600" r="5" fill="#1F7FB8"/>
+<text x="76" y="606" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">Cenarios secundarios com NREP 50-100 por quota de CPU, com ICs de Monte Carlo</text>
+<text x="76" y="637" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">declarados.</text>
+<rect x="48" y="670" width="10" height="24" rx="0" fill="#1F7FB8" stroke="none" stroke-width="1"/>
+<text x="68" y="690" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1F7FB8" font-weight="bold" text-anchor="start">MITIGACAO</text>
+<circle cx="54" cy="728" r="5" fill="#1F7FB8"/>
+<text x="76" y="734" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">Mais blocos ajudam a estimacao, mas a cobertura simulada nao voltou ao nominal: trate o</text>
+<text x="76" y="765" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">IC como otimista.</text>
+<circle cx="54" cy="796" r="5" fill="#1F7FB8"/>
+<text x="76" y="802" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">Registre B.failed: refit que falha em silencio enviesa; contado, vira diagnostico.</text>
+<circle cx="54" cy="833" r="5" fill="#1F7FB8"/>
+<text x="76" y="839" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">Planeje o DBC com GF_power() e, se possivel, confirme com cenario de sensibilidade.</text>
+<rect x="48" y="872" width="10" height="24" rx="0" fill="#1F7FB8" stroke="none" stroke-width="1"/>
+<text x="68" y="892" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1F7FB8" font-weight="bold" text-anchor="start">FUNCOES RELACIONADAS</text>
+<rect x="48" y="932" width="172" height="40" rx="8" fill="#FFFFFF" stroke="#1F7FB8" stroke-width="1.8"/>
+<text x="134" y="959" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#1F7FB8" font-weight="bold" text-anchor="middle">GF_bootstrap()</text>
+<rect x="234" y="932" width="152" height="40" rx="8" fill="#FFFFFF" stroke="#1F7FB8" stroke-width="1.8"/>
+<text x="310" y="959" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#1F7FB8" font-weight="bold" text-anchor="middle">GF_compare()</text>
+<text x="48" y="990" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="start">Ver tambem: infografico(s) 14, 19.</text>
+<rect x="48" y="1026" width="1104" height="94" rx="10" fill="#F7F7F7" stroke="#56B4E9" stroke-width="2"/>
+<rect x="48" y="1026" width="10" height="94" rx="4" fill="#56B4E9" stroke="none" stroke-width="1"/>
+<text x="80" y="1064" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="bold" text-anchor="start">Limitacao conhecida e quantificada: o usuario de DBC sabe que o IC e otimista e pode</text>
+<text x="80" y="1093" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="bold" text-anchor="start">planejar mais blocos (infografico 19).</text>
+<line x1="48" y1="1482" x2="1152" y2="1482" stroke="#CCCCCC" stroke-width="2"/>
+<rect x="48" y="1498" width="210" height="36" rx="8" fill="#009E73" stroke="none" stroke-width="1"/>
+<text x="153" y="1523" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#FFFFFF" font-weight="bold" text-anchor="middle">QUANTITATIVO</text>
+<text x="278" y="1523" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="start">Numeros congelados dos relatorios das Fases 2-6; fonte abaixo e no catalogo.</text>
+<text x="48" y="1564" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#555555" font-weight="normal" text-anchor="start">Fonte: FASE4-relatorio.md secao 2: DBC/fatorial com intervalo t, cobertura 0,906 (4 blocos) e 0,874 (8 blocos); falhas de</text>
+<text x="48" y="1584" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#555555" font-weight="normal" text-anchor="start">refit DBC 0,94/99 (4 blocos) e 0,06/99 (8 blocos); DIC B.failed = 0 em todos os cenarios.</text>
+<text x="48" y="1676" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#555555" font-weight="normal" text-anchor="start">germinaFlow 0.5.0 - GF_bootstrap(); GF_compare()</text>
+<text x="1152" y="1676" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#555555" font-weight="normal" text-anchor="end">2026-12-14</text>
+</svg>

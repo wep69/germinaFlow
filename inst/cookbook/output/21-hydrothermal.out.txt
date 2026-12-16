@@ -1,0 +1,14 @@
+         parameter    estimate    ci_lower    ci_upper identified
+1                G  0.95295112  0.88678280  0.98126522       TRUE
+2             Psib -1.58385731 -1.61828733 -1.54942729       TRUE
+3               kt  0.03150013  0.02846072  0.03453954       TRUE
+4               Tb  6.25817198  4.74135295  7.77499102       TRUE
+5        sigmaPsib  0.29490494  0.25066424  0.34695385       TRUE
+6          ThetaHT 22.77704450 19.50024056 26.60447981       TRUE
+7                b  3.66148667  3.43905517  3.89830462       TRUE
+8 Psib50 (derived) -1.37944478 -1.42076199 -1.33812757       TRUE
+
+[stderr]
+Warning messages:
+1: Best in-bounds fit came from start "derived_theta_half", not the first start ("derived"); all attempts are recorded in $starts$attempts. 
+2: Only 19 successful bootstrap refits: intervals are unreliable; increase B and check identifiability. 

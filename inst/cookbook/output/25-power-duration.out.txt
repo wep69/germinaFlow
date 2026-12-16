@@ -1,0 +1,9 @@
+  duration power   mc_lower  mc_upper mean_estimate n_failed
+1        7 0.000 0.00000000 0.0880973   0.008969779        1
+2       14 0.075 0.01574218 0.2038647   0.011403976        0
+
+[stderr]
+Warning messages:
+1: In log(d/(1 - d)) : NaNs produced
+2: Null effect declared (delta_d = 0, ratio_e = 1): the rejection rate estimates the type-I error, not power. 
+3: Fit/decision failures in 1 scenario(s) (max 1 of 40 replicates); headline power counts failures as non-rejections (declared rule), power_conditional excludes them. 

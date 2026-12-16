@@ -1,0 +1,203 @@
+---
+title: "Hydrotime, Thermal Time and Hydrothermal Time"
+output: rmarkdown::html_vignette
+bibliography: references.bib
+link-citations: true
+vignette: >
+  %\VignetteIndexEntry{Hydrotime, Thermal Time and Hydrothermal Time}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>",
+                      fig.width = 7, fig.height = 5)
+has_hydro <- requireNamespace("drcte", quietly = TRUE) &&
+             requireNamespace("drcSeedGerm", quietly = TRUE)
+```
+
+## From curves to physiology
+
+A time-to-event curve describes one environment. Hydrothermal-time
+theory [@bradford2002; @alvaradoBradford2002] predicts germination
+across environments from a small set of physiological parameters:
+the base water potential $\psi_b(g)$ (normally distributed in the
+seed population, median $\psi_b(50)$, SD $\sigma_{\psi_b}$), the
+base temperature $T_b$, and the hydrothermal-time constant
+$\theta_{HT}$ --- germination of fraction $g$ occurs when
+$(\psi - \psi_b(g))(T - T_b)\,t$ reaches $\theta_{HT}$.
+Onofri et al. [-@onofri2018] formulated these as one-step
+time-to-event models, so interval censoring and the
+never-germinating fraction are handled in the same likelihood
+instead of by two-step rate regressions [@kebreabMurdoch1999].
+
+`GF_hydrothermal()` orchestrates the `drcSeedGerm` models
+[@drcSeedGerm] through `drcte::drmte()` [@drcte], adding what the
+engine leaves to the user: partial interval counts from the
+declared design, data-derived starting values with multi-start,
+declared physiological bounds, parameter labels/units/meaning,
+identifiability and on-bound flags, and unit/block bootstrap
+intervals ($t$-inflated by default).
+
+## Learning objectives
+
+1. choose among hydrotime, thermal-time and hydrothermal-time
+   variants (including the normal/log-logistic forms);
+2. read physiological parameters with units, bounds and flags;
+3. recognise weak identification --- especially the
+   $T_b \times \theta$ pair and the `HTTnorm.BS` variant --- and
+   report it instead of hiding it.
+
+## Models available
+
+| `model=` | Environment varies | Key parameters |
+|:---------|:------------------|:---------------|
+| `hydrotime` | $\psi$ at constant $T$ | $G$, $\psi_b$, $\sigma_{\psi_b}$, $\theta_H$, $b$ |
+| `hydrotime_normal` | $\psi$ | normal-$\psi_b$ form |
+| `thermal` | $T$ at constant $\psi$ | $G$, $T_c$, $\sigma_{T_c}$, $T_d$, $T_b$, $\theta_T$, $b$ |
+| `hydrothermal` | $\psi \times T$ | $G$, $\psi_b$, $k_t$, $T_b$, $\sigma_{\psi_b}$, $\theta_{HT}$, $b$ |
+| `hydrothermal_normal` | $\psi \times T$ | HTTnorm.M form |
+| `hydrothermal_normal_bs` | $\psi \times T$ | HTTnorm.BS form (caution, below) |
+| `hydrothermal_loglogistic` | $\psi \times T$ | HTTLL.M form |
+
+Temperature and water potential are unit-level columns declared by
+name (`temp=`, `psi=`), with declared units recorded
+(`temp_unit`, `psi_unit`, `time_unit`). The design cells are the
+environment combinations; replication is still dishes within
+environments.
+
+## Step 1: hydrotime (simulated, truth declared)
+
+Water-potential gradient at constant temperature. Truth:
+$G = 0.85$, $\psi_b = -1.4$ MPa, $\sigma_{\psi_b} = 0.3$ MPa,
+$\theta_H = 1.5$ MPa·day, $b = 3$; 4 dishes $\times$ 25 seeds per
+$\psi \in \{0, -0.4, -0.8, -1.2\}$ MPa, daily to day 14.
+Small $B$ here for vignette speed; use $B \ge 199$ for reporting.
+
+```{r hydrotime, eval=has_hydro}
+library(germinaFlow)
+set.seed(20261215)
+eco <- do.call(rbind, lapply(c(0, -0.4, -0.8, -1.2), function(psi)
+  do.call(rbind, lapply(1:4, function(u) {
+    d <- 0.85 * (1 - exp(-(psi + 1.4) / 0.3))
+    e <- 1.5 / (psi + 1.4)
+    uu <- runif(25)
+    tt <- ifelse(uu < d, e * (uu / (d - uu))^(1 / 3), Inf)
+    data.frame(unit_id = paste(psi, u, sep = "-"),
+               treatment = factor(psi), psi = psi, time = 1:14,
+               count = tabulate(ceiling(tt[tt <= 14]), nbins = 14),
+               n_seeds = 25)
+  }))))
+gf_eco <- GF_data(eco, design = ~ treatment)
+fit_h <- GF_hydrothermal(gf_eco, model = "hydrotime",
+                         B = 29, seed = 1)
+fit_h$parameters[, c("parameter", "estimate", "ci_lower",
+                     "ci_upper", "identified", "at_bound")]
+GF_plot(fit_h)
+```
+
+```{r read-hydro, eval=has_hydro, echo=FALSE}
+ph <- fit_h$parameters
+getp <- function(nm) ph$estimate[ph$parameter == nm]
+```
+
+```{r prose-1, echo=FALSE, results='asis'}
+cat(if (has_hydro) sprintf("Against the truth, the hydrotime fit recovers the physiology the gradient was designed to identify --- compare each estimate and interval in the table with $G = 0.85$, $\\psi_b = -1.4$ MPa, $\\sigma_{\\psi_b} = 0.3$ MPa, $\\theta_H = 1.5$ MPa\\u00b7day, $b = 3$, and check the derived $\\psi_b(50)$ row and the 'identified'/'at_bound' flags before quoting any of them. The response plot connects model values at the observed environments with straight segments: it is not an interpolation of the engine outside the assayed gradient, and must not be read as one.") else "The 'drcte'/'drcSeedGerm' engines are not installed, so the hydrothermal steps were skipped gracefully. Install both 'Suggests' to execute them.")
+```
+
+## Step 2: hydrothermal time (simulated, truth declared)
+
+Temperature $\times$ water potential. Truth: $G = 0.95$,
+$\psi_b = -1.6$, $k_t = 0.03$, $T_b = 5\,^\circ$C,
+$\sigma_{\psi_b} = 0.3$, $\theta_{HT} = 25$
+MPa·$^\circ$C·day, $b = 3.5$; 3 dishes $\times$ 50 seeds per
+combination, daily to day 14.
+
+```{r hydrothermal, eval=has_hydro}
+set.seed(7)
+agro <- do.call(rbind, lapply(c(15, 20, 25), function(temp)
+  do.call(rbind, lapply(c(0, -0.4, -0.8, -1.2), function(psi)
+    do.call(rbind, lapply(1:3, function(u) {
+      d <- 0.95 * (1 - exp(-(psi + 1.6 - 0.03 * (temp - 5)) / 0.3))
+      d <- max(d, 0)
+      gr <- max(psi + 1.6 - 0.03 * (temp - 5), 0) * (temp - 5) / 25
+      e <- if (gr > 0) 1 / gr else Inf
+      uu <- runif(50)
+      tt <- ifelse(uu < d, e * (uu / (d - uu))^(1 / 3.5), Inf)
+      data.frame(unit_id = paste(temp, psi, u, sep = "-"),
+                 treatment = factor(paste(temp, psi)),
+                 temp = temp, psi = psi, time = 1:14,
+                 count = tabulate(ceiling(tt[tt <= 14]), nbins = 14),
+                 n_seeds = 50)
+    }))))))
+gf_agro <- GF_data(agro, design = ~ treatment)
+fit_ht <- GF_hydrothermal(gf_agro, model = "hydrothermal",
+                          B = 29, seed = 2)
+fit_ht$parameters[, c("parameter", "estimate", "ci_lower",
+                      "ci_upper", "identified", "at_bound")]
+GF_table(fit_ht)[, c("estimand", "estimate", "ci_lower",
+                     "ci_upper", "ci_method", "flag")]
+```
+
+## Step 3: weak identification, stated plainly
+
+Three limitations are documented in the package validation and
+must travel with any reported physiological parameter:
+
+1. **The $T_b \times \theta$ pair.** In known-truth recovery
+   studies (Phase 5), $T_b$ and $\theta_T$/$\theta_{HT}$ failed
+   to cover the truth in 2 of 4 recoveries --- the pair is
+   strongly correlated (a higher base temperature compensates a
+   smaller time constant), so marginal intervals understate the
+   joint uncertainty. **No confirmatory coverage simulation for
+   $T_b \times \theta$ has been run.** Report the pair together,
+   with the correlation acknowledged, not as two independent
+   constants.
+2. **`HTTnorm.BS` is weakly identified.** On the validation
+   subset it diverged materially from the direct engine fit
+   (maximum parameter discrepancy 0.267 in $T_o$). Prefer
+   `hydrothermal_normal` (HTTnorm.M) unless the plateau shape
+   demands the BS form, and say which you used.
+3. **Bounds and starting values are part of the result.**
+   Parameters on a declared bound (`at_bound`) or extrapolated
+   beyond the assayed gradient ($T_b$ below the coldest assay,
+   $\psi_b(50)$ below the driest) are flagged; a flagged estimate
+   is a design statement --- assay nearer the threshold --- not a
+   number to headline.
+
+Bootstrap cost is real: hydrothermal refits are the most
+expensive in the package (one validation variant took ~343 s for
+fit + $B = 19$). Plan $B$ accordingly, record `B.used`/
+`B.failed`, and never silently reduce $B$ between the table and
+the text.
+
+## Common mistakes
+
+1. **Two-step rate regression** (estimate $1/t_{50}$ per
+   environment, regress on $\psi$/$T$) presented as hydrothermal
+   inference: it discards censoring and weights environments by
+   their noise. The one-step model [@onofri2018] exists precisely
+   to replace it.
+2. **Quoting $T_b$ without $\theta$** (or vice versa): see the
+   correlated pair above.
+3. **Extrapolating the response plot** beyond assayed $\psi$/$T$:
+   segments join observed environments only.
+4. **Hiding on-bound parameters** or widening bounds until flags
+   disappear.
+5. **Units drift**: $\theta_H$ in MPa·day vs MPa·hour, $\psi$ in
+   MPa vs bar --- declared units are recorded; check them.
+
+## Reporting checklist
+
+- [ ] Model variant (`model=`) and why; engine versions.
+- [ ] Assayed $\psi$/$T$ grid, units, dishes per environment,
+  seeds per dish, duration, denominator.
+- [ ] Parameters with units/meaning, intervals, interval method,
+  bootstrap context/$B$/`B.used`/`B.failed`/seed.
+- [ ] `identified`/`at_bound` flags; starting-value/bounds
+  declarations if overridden.
+- [ ] $T_b \times \theta$ reported jointly with the
+  no-confirmatory-coverage caveat; `HTTnorm.BS` caution if used.
+- [ ] No extrapolation beyond the assayed gradient.
+
+## References

@@ -1,0 +1,98 @@
+   cell              index mean n_defined
+17    B                grp    0         6
+18    B                gsi    0         6
+19    B             timson    0         6
+20    B                mgt   NA         0
+21    B                mgr   NA         0
+22    B           var_time   NA         0
+23    B            sd_time   NA         0
+24    B            cv_time   NA         0
+25    B                cvg   NA         0
+26    B                t10   NA         0
+27    B                t50   NA         0
+28    B                t90   NA         0
+29    B         uniformity   NA         0
+30    B t50_of_denominator   NA         0
+31    B          synchrony   NA         0
+32    B        uncertainty   NA         0
+   unit_id              index                                           reason
+1      A-4 t50_of_denominator final germinability below 50% of the denominator
+2      A-6 t50_of_denominator final germinability below 50% of the denominator
+3      B-1                mgt                      no germination in this unit
+4      B-1                mgr                      no germination in this unit
+5      B-1           var_time                      no germination in this unit
+6      B-1            sd_time                      no germination in this unit
+7      B-1            cv_time                      no germination in this unit
+8      B-1                cvg                      no germination in this unit
+9      B-1                t10                      no germination in this unit
+10     B-1                t50                      no germination in this unit
+11     B-1                t90                      no germination in this unit
+12     B-1         uniformity                      no germination in this unit
+13     B-1 t50_of_denominator                      no germination in this unit
+14     B-1          synchrony                      no germination in this unit
+15     B-1        uncertainty                      no germination in this unit
+16     B-2                mgt                      no germination in this unit
+17     B-2                mgr                      no germination in this unit
+18     B-2           var_time                      no germination in this unit
+19     B-2            sd_time                      no germination in this unit
+20     B-2            cv_time                      no germination in this unit
+21     B-2                cvg                      no germination in this unit
+22     B-2                t10                      no germination in this unit
+23     B-2                t50                      no germination in this unit
+24     B-2                t90                      no germination in this unit
+25     B-2         uniformity                      no germination in this unit
+26     B-2 t50_of_denominator                      no germination in this unit
+27     B-2          synchrony                      no germination in this unit
+28     B-2        uncertainty                      no germination in this unit
+29     B-3                mgt                      no germination in this unit
+30     B-3                mgr                      no germination in this unit
+31     B-3           var_time                      no germination in this unit
+32     B-3            sd_time                      no germination in this unit
+33     B-3            cv_time                      no germination in this unit
+34     B-3                cvg                      no germination in this unit
+35     B-3                t10                      no germination in this unit
+36     B-3                t50                      no germination in this unit
+37     B-3                t90                      no germination in this unit
+38     B-3         uniformity                      no germination in this unit
+39     B-3 t50_of_denominator                      no germination in this unit
+40     B-3          synchrony                      no germination in this unit
+41     B-3        uncertainty                      no germination in this unit
+42     B-4                mgt                      no germination in this unit
+43     B-4                mgr                      no germination in this unit
+44     B-4           var_time                      no germination in this unit
+45     B-4            sd_time                      no germination in this unit
+46     B-4            cv_time                      no germination in this unit
+47     B-4                cvg                      no germination in this unit
+48     B-4                t10                      no germination in this unit
+49     B-4                t50                      no germination in this unit
+50     B-4                t90                      no germination in this unit
+51     B-4         uniformity                      no germination in this unit
+52     B-4 t50_of_denominator                      no germination in this unit
+53     B-4          synchrony                      no germination in this unit
+54     B-4        uncertainty                      no germination in this unit
+55     B-5                mgt                      no germination in this unit
+56     B-5                mgr                      no germination in this unit
+57     B-5           var_time                      no germination in this unit
+58     B-5            sd_time                      no germination in this unit
+59     B-5            cv_time                      no germination in this unit
+60     B-5                cvg                      no germination in this unit
+61     B-5                t10                      no germination in this unit
+62     B-5                t50                      no germination in this unit
+63     B-5                t90                      no germination in this unit
+64     B-5         uniformity                      no germination in this unit
+65     B-5 t50_of_denominator                      no germination in this unit
+66     B-5          synchrony                      no germination in this unit
+67     B-5        uncertainty                      no germination in this unit
+68     B-6                mgt                      no germination in this unit
+69     B-6                mgr                      no germination in this unit
+70     B-6           var_time                      no germination in this unit
+71     B-6            sd_time                      no germination in this unit
+72     B-6            cv_time                      no germination in this unit
+73     B-6                cvg                      no germination in this unit
+74     B-6                t10                      no germination in this unit
+75     B-6                t50                      no germination in this unit
+76     B-6                t90                      no germination in this unit
+77     B-6         uniformity                      no germination in this unit
+78     B-6 t50_of_denominator                      no germination in this unit
+79     B-6          synchrony                      no germination in this unit
+80     B-6        uncertainty                      no germination in this unit

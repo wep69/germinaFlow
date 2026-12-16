@@ -1,0 +1,10 @@
+germinaFlow bootstrap (context: units ; method: t ; source: indices )
+  resampling unit: experimental unit, within design cell 
+  measures: between-unit uncertainty (primary inferential uncertainty) 
+  does not measure: within-unit seed variation separately; model misspecification 
+ label estimand  estimate  ci_lower  ci_upper    se_boot B.used B.failed
+     A      grp 56.000000 48.365091 63.361198 2.92575062    199        0
+     B      grp 79.333333 69.098224 86.824814 3.38921735    199        0
+     A      mgt  4.725187  4.563401  4.892708 0.06413491    199        0
+     B      mgt  6.523022  5.941452  7.161519 0.23723133    199        0
+  B = 199, B.used = 199, B.failed = 0, seed = 1

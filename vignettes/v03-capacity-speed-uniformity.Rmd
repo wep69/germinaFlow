@@ -1,0 +1,196 @@
+---
+title: "Capacity, Speed and Uniformity: Reading d, e and b"
+output: rmarkdown::html_vignette
+bibliography: references.bib
+link-citations: true
+vignette: >
+  %\VignetteIndexEntry{Capacity, Speed and Uniformity: Reading d, e and b}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>",
+                      fig.width = 7, fig.height = 5)
+has_drcte <- requireNamespace("drcte", quietly = TRUE)
+```
+
+## Three questions, three parameters
+
+Every germination curve answers three different biological
+questions, and the three-parameter time-to-event model
+[@onofri2010; @onofri2022] assigns one parameter to each:
+
+$$F(t) = \frac{d}{1 + \exp\{-b\,[\log t - \log e]\}}
+\qquad\text{(log-logistic)}$$
+
+- **Capacity** $d \in (0,1]$: the germinable fraction --- the
+  plateau. Dormancy, death and non-viability live here
+  [@farewell1982].
+- **Speed** $e > 0$: the median germination time **of the
+  germinable fraction**, $F(e) = d/2$. It is the model's T50, and
+  only of the seeds that will ever germinate.
+- **Uniformity** $b > 0$: slope at the inflection on the log-time
+  scale. Large $b$: the germinable seeds germinate in a tight
+  window (uniform, synchronous). Small $b$: a long, spread-out
+  tail.
+
+Derived estimands follow: $T_{10}$, $T_{50} = e$, $T_{90}$ are
+quantiles of the germinable fraction; $P(t) = F(t)$ is the
+probability that a sown (or viable, per the declared denominator)
+seed has germinated by time $t$. Confusing $T_{50}$ of the
+germinable fraction with "time to 50% germination" of seeds sown
+is the single most common reading error in this literature: when
+$d < 0.5$ the second does not exist, while $e$ is perfectly
+defined.
+
+## Learning objectives
+
+1. interpret $d$, $e$, $b$ and their derived estimands, with units
+   and basis;
+2. design parameter-by-cell structures (`params_by`, LRT selection)
+   that match the biological question;
+3. recognise when $d$ and $b$ trade off (short assay, long tail)
+   and what to report instead.
+
+## Data: simulated, truth declared
+
+CRD, 8 dishes $\times$ 50 seeds, daily to day 14, three
+treatments chosen to move one parameter at a time from a common
+baseline ($d = 0.85$, $e = 5$, $b = 3$): `capacity` lowers $d$ to
+0.55; `speed` raises $e$ to 8; `uniformity` lowers $b$ to 1.5.
+
+```{r simulate}
+library(germinaFlow)
+sim_cell <- function(d, e, b, nunits, n = 50, days = 14) {
+  do.call(rbind, lapply(seq_len(nunits), function(u) {
+    uu <- runif(n)
+    tt <- ifelse(uu < d, e * (uu / (d - uu))^(1 / b), Inf)
+    data.frame(unit_id = paste0("u", u), time = seq_len(days),
+               count = tabulate(ceiling(tt[tt <= days]), nbins = days),
+               n_seeds = n)
+  }))
+}
+set.seed(2026)
+truth <- list(baseline = c(0.85, 5, 3), capacity = c(0.55, 5, 3),
+              speed = c(0.85, 8, 3), uniformity = c(0.85, 5, 1.5))
+df <- do.call(rbind, Map(function(nm, p) {
+  z <- sim_cell(p[1], p[2], p[3], nunits = 8)
+  z$treatment <- nm; z$unit_id <- paste(nm, z$unit_id, sep = "-"); z
+}, names(truth), truth))
+gf <- GF_data(df, design = ~ treatment)
+GF_plot(gf)
+```
+
+The four curves already teach the lesson: `capacity` plateaus
+lower; `speed` is the baseline curve shifted right on log time;
+`uniformity` crosses the baseline near $e$ --- earlier $T_{10}$,
+later $T_{90}$, same median, same plateau --- so any single
+"speed index" ranks it differently depending on where it looks
+(v01).
+
+## Step 1: fit with parameters by cell
+
+```{r tte, eval=has_drcte}
+fit <- GF_tte(gf, params_by = c("d", "e", "b"), B = 49, seed = 1)
+GF_table(fit)[, c("cell", "estimand", "estimate", "ci_lower",
+                  "ci_upper", "flag")]
+```
+
+```{r read-fit, eval=has_drcte, echo=FALSE}
+est <- fit$estimands
+get <- function(cell, w) est$estimate[est$cell == cell &
+                                      est$estimand == w]
+```
+
+```{r prose-1, echo=FALSE, results='asis'}
+cat(if (has_drcte) sprintf("Recovery against the truth: baseline $\\hat d = %.3f$ (0.85), $\\hat e = %.2f$ (5), $\\hat b = %.2f$ (3); capacity $\\hat d = %.3f$ (0.55) with $\\hat e = %.2f$; speed $\\hat e = %.2f$ (8) with $\\hat d = %.3f$; uniformity $\\hat b = %.2f$ (1.5), $T_{10} = %.2f$ d and $T_{90} = %.2f$ d against baseline $T_{10} = %.2f$ d and $T_{90} = %.2f$ d. Each treatment moved the parameter it was designed to move, and the uniformity treatment is invisible to the median while obvious in the $T_{90}-T_{10}$ spread --- which is why uniformity is reported as $b$ and as the interquantile spread, never as a speed index.", get("baseline","d"), get("baseline","e"), get("baseline","b"), get("capacity","d"), get("capacity","e"), get("speed","e"), get("speed","d"), get("uniformity","b"), get("uniformity","T10"), get("uniformity","T90"), get("baseline","T10"), get("baseline","T90")) else "The 'drcte' engine is not installed, so the model step was skipped. Install 'drcte' to execute it; the curve plot above still shows the three effects.")
+```
+
+Note the flags: a cell whose model curve has not reached 90% of
+its plateau by day 14 gets $d$ flagged as not identified (the
+`speed` and `uniformity` cells are the candidates here --- slow
+median, long tail). For those cells headline $P(14)$, not
+$\hat d$ (v02).
+
+## Step 2: parsimony is a hypothesis
+
+Fitting $d$, $e$, $b$ all by cell is the saturated choice. If the
+biological claim is "the treatment affects capacity only", say so
+in the model: `params_by = "d"` holds $e$ and $b$ common, borrowing
+strength across cells --- and if the claim is wrong, the fit will
+show it. `select = "lrt"` compares nested parameter structures by
+likelihood-ratio tests [@onofri2022]:
+
+```{r select, eval=has_drcte}
+fit_d <- GF_tte(gf, params_by = "d", B = 0)
+fit_d$estimands[fit_d$estimands$estimand %in% c("d", "e", "b"),
+                c("cell", "estimand", "estimate")]
+fit_sel <- GF_tte(gf, select = "lrt", B = 0)
+fit_sel$lrt
+```
+
+Read the LRT table as evidence about structure, not as a licence
+to then report the selected model's intervals as if the structure
+had been known in advance. Pre-declare the structure when you can;
+when you select, say you selected.
+
+## Step 3: the d--b trade-off
+
+With a short assay, a low plateau reached quickly and a high
+plateau approached slowly (small $b$, long tail) fit almost
+equally well: $d$ and $b$ trade off, and the interval for $d$
+widens --- correctly. Truncating these data at day 7 makes the
+point:
+
+```{r truncate, eval=has_drcte}
+gf7 <- GF_data(df[df$time <= 7, ], design = ~ treatment)
+fit7 <- GF_tte(gf7, params_by = c("d", "e", "b"), B = 49, seed = 1)
+GF_table(fit7)[GF_table(fit7)$estimand %in% c("d", "P(7)"),
+               c("cell", "estimand", "estimate", "ci_lower",
+                 "ci_upper", "flag")]
+```
+
+The remedy is design, not algebra: longer assays, or a declared
+$P(t)$ estimand at a time the assay actually observes (v08 plans
+duration against exactly this failure).
+
+**Interval limitation.** Default `GF_tte()` intervals are
+bootstrap percentile and undercover with few units (measured
+0.828 for $d$ at nominal 95% in the Phase 4 CRD simulation; the
+$t$-inflated interval measured 0.951). Migration of the default
+is a pending maintainer decision; report
+`GF_bootstrap(fit, method = "t")` intervals (v08).
+
+```{r figure, eval=has_drcte, fig.cap="Estimand forest: d, e and b by cell with bootstrap intervals."}
+GF_plot(fit, type = "estimands")
+```
+
+## Common mistakes
+
+1. **"T50" without a basis.** Model $e$ (germinable fraction),
+   interpolated `t50` (final germinated), and time to 50% of sown
+   are three estimands; name the one you report.
+2. **Reading $b$ as speed.** $b$ is uniformity on log time; a
+   treatment can raise $b$ (tighter window) without moving $e$.
+3. **Saturated model by reflex, or parsimonious model by
+   convenience.** `params_by` is a biological hypothesis; the LRT
+   is evidence, not absolution.
+4. **Headlining $\hat d$ from a flagged cell**, or truncating its
+   interval at 1 for cosmetics. Report $P(t_{end})$ and the flag.
+5. **Comparing $e$ across distributions** (log-logistic vs Weibull
+   $b$ have different meanings) without restating the model.
+
+## Reporting checklist
+
+- [ ] Distribution, denominator, `params_by` structure and why;
+  LRT selection declared if used.
+- [ ] $d$, $e$, $b$ per cell with intervals, interval method,
+  bootstrap context/$B$/seed, identifiability flags.
+- [ ] Derived $T_{10/50/90}$ labelled as quantiles of the
+  germinable fraction; $P(t)$ with its $t$.
+- [ ] Uniformity reported as $b$ and/or $T_{90}-T_{10}$, not as a
+  speed index.
+- [ ] Assay duration justified against the slowest cell's plateau.
+
+## References

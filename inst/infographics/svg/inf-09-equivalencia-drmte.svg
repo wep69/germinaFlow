@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1700" viewBox="0 0 1200 1700">
+<rect width="1200" height="1700" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1200" height="14" rx="0" fill="#D55E00" stroke="none" stroke-width="1"/>
+<text x="48" y="58" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="bold" text-anchor="start">INFOGRAFICO 09 / 24</text>
+<text x="1152" y="58" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#D55E00" font-weight="bold" text-anchor="end">Tempo-ate-evento</text>
+<text x="48" y="118" font-family="DejaVu Sans, sans-serif" font-size="37" fill="#1A1A1A" font-weight="bold" text-anchor="start">Equivalencia com o motor drcte: delta = 0</text>
+<text x="48" y="166" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#555555" font-weight="normal" text-anchor="start" font-style="italic">Orquestrar o motor validado, nao reimplementa-lo</text>
+<line x1="48" y1="211" x2="1152" y2="211" stroke="#CCCCCC" stroke-width="2"/>
+<rect x="48" y="231" width="10" height="24" rx="0" fill="#D55E00" stroke="none" stroke-width="1"/>
+<text x="68" y="251" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#D55E00" font-weight="bold" text-anchor="start">O ADAPTADOR NAO MUDA O NUMERO</text>
+<rect x="48" y="295" width="345" height="142" rx="10" fill="#F7F7F7" stroke="#CCCCCC" stroke-width="1"/>
+<rect x="48" y="295" width="345" height="8" rx="3" fill="#0072B2" stroke="none" stroke-width="1"/>
+<text x="62" y="333" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#1A1A1A" font-weight="bold" text-anchor="start">GF_data()</text>
+<text x="62" y="363" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="start">desenho e censura intervalar</text>
+<text x="62" y="386" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="start">declarados</text>
+<line x1="397" y1="366" x2="423" y2="366" stroke="#555555" stroke-width="2.5"/>
+<line x1="423" y1="366" x2="413" y2="372" stroke="#555555" stroke-width="2.5"/>
+<line x1="423" y1="366" x2="413" y2="360" stroke="#555555" stroke-width="2.5"/>
+<rect x="427" y="295" width="345" height="142" rx="10" fill="#F7F7F7" stroke="#CCCCCC" stroke-width="1"/>
+<rect x="427" y="295" width="345" height="8" rx="3" fill="#E69F00" stroke="none" stroke-width="1"/>
+<text x="441" y="333" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#1A1A1A" font-weight="bold" text-anchor="start">adaptador unico</text>
+<text x="441" y="363" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="start">traduz para o motor e confere o</text>
+<text x="441" y="386" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="start">modelo declarado</text>
+<line x1="777" y1="366" x2="803" y2="366" stroke="#555555" stroke-width="2.5"/>
+<line x1="803" y1="366" x2="792" y2="372" stroke="#555555" stroke-width="2.5"/>
+<line x1="803" y1="366" x2="792" y2="360" stroke="#555555" stroke-width="2.5"/>
+<rect x="807" y="295" width="345" height="142" rx="10" fill="#F7F7F7" stroke="#CCCCCC" stroke-width="1"/>
+<rect x="807" y="295" width="345" height="8" rx="3" fill="#009E73" stroke="none" stroke-width="1"/>
+<text x="821" y="333" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#1A1A1A" font-weight="bold" text-anchor="start">drcte::drmte()</text>
+<text x="821" y="363" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="start">motor validado de</text>
+<text x="821" y="386" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="start">tempo-ate-evento</text>
+<circle cx="54" cy="461" r="5" fill="#D55E00"/>
+<text x="76" y="467" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">Diferenca maxima de coeficientes = 0: restrito, saturado e os 4 datasets do</text>
+<text x="76" y="498" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">drcSeedGerm.</text>
+<circle cx="54" cy="529" r="5" fill="#D55E00"/>
+<text x="76" y="535" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">O adaptador recusa substituicao silenciosa de modelo pelo motor (achado do spike da</text>
+<text x="76" y="566" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">Fase 3) com erro claro.</text>
+<circle cx="54" cy="597" r="5" fill="#D55E00"/>
+<text x="76" y="603" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">Sem drcte instalado, degradacao graciosa: mensagem acionavel, nao erro criptico;</text>
+<text x="76" y="634" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">GF_tte_diag() (Turnbull + AFT) nao depende do motor.</text>
+<circle cx="54" cy="665" r="5" fill="#D55E00"/>
+<text x="76" y="671" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">Recuperacao com verdade conhecida e ICs cobrindo a verdade na verificacao independente</text>
+<text x="76" y="702" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">(Fase 3).</text>
+<rect x="48" y="735" width="10" height="24" rx="0" fill="#D55E00" stroke="none" stroke-width="1"/>
+<text x="68" y="755" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#D55E00" font-weight="bold" text-anchor="start">POR QUE NAO REIMPLEMENTAR</text>
+<circle cx="54" cy="793" r="5" fill="#D55E00"/>
+<text x="76" y="799" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">Motor novo competiria com anos de validacao do drcte — e perderia em casos-limite</text>
+<text x="76" y="830" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">raros.</text>
+<circle cx="54" cy="861" r="5" fill="#D55E00"/>
+<text x="76" y="867" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">A camada do germinaFlow e desenho, guardas, estimandos e relato: onde estava a lacuna.</text>
+<circle cx="54" cy="898" r="5" fill="#D55E00"/>
+<text x="76" y="904" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">Equivalencia delta = 0 e teste de regressao permanente: se o motor mudar, a suite</text>
+<text x="76" y="935" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">acusa.</text>
+<rect x="48" y="968" width="10" height="24" rx="0" fill="#D55E00" stroke="none" stroke-width="1"/>
+<text x="68" y="988" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#D55E00" font-weight="bold" text-anchor="start">FUNCOES RELACIONADAS</text>
+<rect x="48" y="1028" width="111" height="40" rx="8" fill="#FFFFFF" stroke="#D55E00" stroke-width="1.8"/>
+<text x="104" y="1055" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#D55E00" font-weight="bold" text-anchor="middle">GF_tte()</text>
+<rect x="173" y="1028" width="162" height="40" rx="8" fill="#FFFFFF" stroke="#D55E00" stroke-width="1.8"/>
+<text x="254" y="1055" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#D55E00" font-weight="bold" text-anchor="middle">GF_tte_diag()</text>
+<text x="48" y="1086" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="start">Ver tambem: infografico(s) 23, 7.</text>
+<rect x="48" y="1122" width="1104" height="94" rx="10" fill="#F7F7F7" stroke="#D55E00" stroke-width="2"/>
+<rect x="48" y="1122" width="10" height="94" rx="4" fill="#D55E00" stroke="none" stroke-width="1"/>
+<text x="80" y="1160" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="bold" text-anchor="start">O valor do pacote e a camada design-aware e auditavel sobre o motor — nao um segundo</text>
+<text x="80" y="1189" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="bold" text-anchor="start">motor competindo com ele.</text>
+<line x1="48" y1="1482" x2="1152" y2="1482" stroke="#CCCCCC" stroke-width="2"/>
+<rect x="48" y="1498" width="210" height="36" rx="8" fill="#009E73" stroke="none" stroke-width="1"/>
+<text x="153" y="1523" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#FFFFFF" font-weight="bold" text-anchor="middle">QUANTITATIVO</text>
+<text x="278" y="1523" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="start">Numeros congelados dos relatorios das Fases 2-6; fonte abaixo e no catalogo.</text>
+<text x="48" y="1564" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#555555" font-weight="normal" text-anchor="start">Fonte: FASE3-relatorio.md secao 3: GF_tte() vs drcte::drmte() direto, diferenca maxima de coeficientes 0 no modelo restrito,</text>
+<text x="48" y="1584" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#555555" font-weight="normal" text-anchor="start">no saturado e nos 4 datasets do drcSeedGerm (rape, hordeum, phalaris, barley).</text>
+<text x="48" y="1676" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#555555" font-weight="normal" text-anchor="start">germinaFlow 0.5.0 - GF_tte(); GF_tte_diag()</text>
+<text x="1152" y="1676" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#555555" font-weight="normal" text-anchor="end">2026-12-14</text>
+</svg>

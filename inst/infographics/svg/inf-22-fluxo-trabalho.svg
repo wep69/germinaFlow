@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1700" viewBox="0 0 1200 1700">
+<rect width="1200" height="1700" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1200" height="14" rx="0" fill="#CC79A7" stroke="none" stroke-width="1"/>
+<text x="48" y="58" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="bold" text-anchor="start">INFOGRAFICO 22 / 24</text>
+<text x="1152" y="58" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#A85B8A" font-weight="bold" text-anchor="end">Relato e pacote</text>
+<text x="48" y="118" font-family="DejaVu Sans, sans-serif" font-size="37" fill="#1A1A1A" font-weight="bold" text-anchor="start">Fluxo de trabalho do germinaFlow</text>
+<text x="48" y="166" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#555555" font-weight="normal" text-anchor="start" font-style="italic">15 funcoes publicas, um desenho declarado do inicio ao relato</text>
+<line x1="48" y1="211" x2="1152" y2="211" stroke="#CCCCCC" stroke-width="2"/>
+<rect x="48" y="231" width="10" height="24" rx="0" fill="#A85B8A" stroke="none" stroke-width="1"/>
+<text x="68" y="251" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#A85B8A" font-weight="bold" text-anchor="start">DO DADO AO RELATO</text>
+<rect x="48" y="295" width="353" height="150" rx="10" fill="#F7F7F7" stroke="#CCCCCC" stroke-width="1"/>
+<rect x="48" y="295" width="353" height="8" rx="3" fill="#0072B2" stroke="none" stroke-width="1"/>
+<text x="62" y="331" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#1A1A1A" font-weight="bold" text-anchor="start">1. Declarar</text>
+<text x="62" y="355" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="start">GF_data(): desenho, unidade,</text>
+<text x="62" y="378" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="start">denominador, censura intervalar</text>
+<rect x="423" y="295" width="353" height="150" rx="10" fill="#F7F7F7" stroke="#CCCCCC" stroke-width="1"/>
+<rect x="423" y="295" width="353" height="8" rx="3" fill="#E69F00" stroke="none" stroke-width="1"/>
+<text x="437" y="331" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#1A1A1A" font-weight="bold" text-anchor="start">2. Diagnosticar</text>
+<text x="437" y="355" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="start">GF_preflight(): censura, plato,</text>
+<text x="437" y="378" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="start">replicacao, rota</text>
+<rect x="799" y="295" width="353" height="150" rx="10" fill="#F7F7F7" stroke="#CCCCCC" stroke-width="1"/>
+<rect x="799" y="295" width="353" height="8" rx="3" fill="#009E73" stroke="none" stroke-width="1"/>
+<text x="813" y="331" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#1A1A1A" font-weight="bold" text-anchor="start">3. Descrever</text>
+<text x="813" y="355" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="start">GF_indices() e GF_curve():</text>
+<text x="813" y="378" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="start">indices por unidade, curva</text>
+<text x="813" y="401" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="start">descritiva</text>
+<rect x="48" y="467" width="353" height="150" rx="10" fill="#F7F7F7" stroke="#CCCCCC" stroke-width="1"/>
+<rect x="48" y="467" width="353" height="8" rx="3" fill="#D55E00" stroke="none" stroke-width="1"/>
+<text x="62" y="503" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#1A1A1A" font-weight="bold" text-anchor="start">4. Modelar</text>
+<text x="62" y="527" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="start">GF_tte(), GF_hydrothermal(),</text>
+<text x="62" y="550" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="start">GF_vigor(): estimandos com IC</text>
+<rect x="423" y="467" width="353" height="150" rx="10" fill="#F7F7F7" stroke="#CCCCCC" stroke-width="1"/>
+<rect x="423" y="467" width="353" height="8" rx="3" fill="#56B4E9" stroke="none" stroke-width="1"/>
+<text x="437" y="503" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#1A1A1A" font-weight="bold" text-anchor="start">5. Comparar</text>
+<text x="437" y="527" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="start">GF_compare() + GF_bootstrap():</text>
+<text x="437" y="550" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="start">contrastes, familia, contextos</text>
+<rect x="799" y="467" width="353" height="150" rx="10" fill="#F7F7F7" stroke="#CCCCCC" stroke-width="1"/>
+<rect x="799" y="467" width="353" height="8" rx="3" fill="#CC79A7" stroke="none" stroke-width="1"/>
+<text x="813" y="503" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#1A1A1A" font-weight="bold" text-anchor="start">6. Relatar</text>
+<text x="813" y="527" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="start">GF_table(), GF_plot(), alt text</text>
+<text x="813" y="550" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="start">e GF_power() para o proximo</text>
+<text x="813" y="573" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="start">ensaio</text>
+<circle cx="54" cy="641" r="5" fill="#A85B8A"/>
+<text x="76" y="647" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">Cada objeto guarda B/seed/B.used/B.failed, escolhas e motivos — o relato nao depende de</text>
+<text x="76" y="678" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">memoria.</text>
+<circle cx="54" cy="709" r="5" fill="#A85B8A"/>
+<text x="76" y="715" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">Tres exemplos executados por funcao publica: ecologico/dormencia, agronomico/lotes e</text>
+<text x="76" y="746" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">diagnostico com verdade conhecida.</text>
+<rect x="48" y="779" width="10" height="24" rx="0" fill="#A85B8A" stroke="none" stroke-width="1"/>
+<text x="68" y="799" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#A85B8A" font-weight="bold" text-anchor="start">AUDITABILIDADE</text>
+<circle cx="54" cy="837" r="5" fill="#A85B8A"/>
+<text x="76" y="843" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">Objeto guarda escolhas, seeds, falhas e motivos: o manuscrito sai do objeto, nao da</text>
+<text x="76" y="874" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">memoria.</text>
+<circle cx="54" cy="905" r="5" fill="#A85B8A"/>
+<text x="76" y="911" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">Degradacao graciosa sem motores Suggests: mensagem acionavel, diagnostico continua.</text>
+<circle cx="54" cy="942" r="5" fill="#A85B8A"/>
+<text x="76" y="948" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">O proximo ensaio nasce do GF_power() sobre o ajuste atual — o fluxo e um ciclo.</text>
+<rect x="48" y="981" width="10" height="24" rx="0" fill="#A85B8A" stroke="none" stroke-width="1"/>
+<text x="68" y="1001" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#A85B8A" font-weight="bold" text-anchor="start">FUNCOES RELACIONADAS</text>
+<rect x="48" y="1041" width="121" height="40" rx="8" fill="#FFFFFF" stroke="#A85B8A" stroke-width="1.8"/>
+<text x="108" y="1068" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#A85B8A" font-weight="bold" text-anchor="middle">GF_data()</text>
+<rect x="183" y="1041" width="172" height="40" rx="8" fill="#FFFFFF" stroke="#A85B8A" stroke-width="1.8"/>
+<text x="269" y="1068" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#A85B8A" font-weight="bold" text-anchor="middle">GF_preflight()</text>
+<rect x="369" y="1041" width="152" height="40" rx="8" fill="#FFFFFF" stroke="#A85B8A" stroke-width="1.8"/>
+<text x="445" y="1068" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#A85B8A" font-weight="bold" text-anchor="middle">GF_indices()</text>
+<rect x="535" y="1041" width="111" height="40" rx="8" fill="#FFFFFF" stroke="#A85B8A" stroke-width="1.8"/>
+<text x="590" y="1068" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#A85B8A" font-weight="bold" text-anchor="middle">GF_tte()</text>
+<rect x="660" y="1041" width="152" height="40" rx="8" fill="#FFFFFF" stroke="#A85B8A" stroke-width="1.8"/>
+<text x="736" y="1068" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#A85B8A" font-weight="bold" text-anchor="middle">GF_compare()</text>
+<rect x="826" y="1041" width="172" height="40" rx="8" fill="#FFFFFF" stroke="#A85B8A" stroke-width="1.8"/>
+<text x="912" y="1068" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#A85B8A" font-weight="bold" text-anchor="middle">GF_bootstrap()</text>
+<rect x="48" y="1093" width="203" height="40" rx="8" fill="#FFFFFF" stroke="#A85B8A" stroke-width="1.8"/>
+<text x="150" y="1120" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#A85B8A" font-weight="bold" text-anchor="middle">GF_hydrothermal()</text>
+<rect x="265" y="1093" width="132" height="40" rx="8" fill="#FFFFFF" stroke="#A85B8A" stroke-width="1.8"/>
+<text x="331" y="1120" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#A85B8A" font-weight="bold" text-anchor="middle">GF_vigor()</text>
+<rect x="411" y="1093" width="132" height="40" rx="8" fill="#FFFFFF" stroke="#A85B8A" stroke-width="1.8"/>
+<text x="477" y="1120" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#A85B8A" font-weight="bold" text-anchor="middle">GF_power()</text>
+<rect x="557" y="1093" width="132" height="40" rx="8" fill="#FFFFFF" stroke="#A85B8A" stroke-width="1.8"/>
+<text x="623" y="1120" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#A85B8A" font-weight="bold" text-anchor="middle">GF_table()</text>
+<rect x="703" y="1093" width="121" height="40" rx="8" fill="#FFFFFF" stroke="#A85B8A" stroke-width="1.8"/>
+<text x="764" y="1120" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#A85B8A" font-weight="bold" text-anchor="middle">GF_plot()</text>
+<text x="48" y="1151" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="start">Ver tambem: infografico(s) 21, 24.</text>
+<line x1="48" y1="1536" x2="1152" y2="1536" stroke="#CCCCCC" stroke-width="2"/>
+<rect x="48" y="1552" width="210" height="36" rx="8" fill="#555555" stroke="none" stroke-width="1"/>
+<text x="153" y="1577" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#FFFFFF" font-weight="bold" text-anchor="middle">ESQUEMATICO</text>
+<text x="278" y="1577" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="start">Diagrama conceitual: sem valores numericos de ensaio.</text>
+<text x="48" y="1676" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#555555" font-weight="normal" text-anchor="start">germinaFlow 0.5.0 - GF_data(); GF_preflight(); GF_indices(); GF_tte(); GF_compare(); GF_bootstrap(); ... (catalogo)</text>
+<text x="1152" y="1676" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#555555" font-weight="normal" text-anchor="end">2026-12-14</text>
+</svg>

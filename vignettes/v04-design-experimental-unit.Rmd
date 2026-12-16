@@ -1,0 +1,211 @@
+---
+title: "Design and the Experimental Unit: Pseudoreplication"
+output: rmarkdown::html_vignette
+bibliography: references.bib
+link-citations: true
+vignette: >
+  %\VignetteIndexEntry{Design and the Experimental Unit: Pseudoreplication}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>",
+                      fig.width = 7, fig.height = 5)
+has_drcte <- requireNamespace("drcte", quietly = TRUE)
+```
+
+## The unit is the dish, not the seed
+
+A germination assay with 4 dishes of 100 seeds per treatment has
+**4 replicates**, not 400. Seeds in a dish share substrate,
+moisture, temperature micro-environment, fungal load and the
+technician's hand; their outcomes are correlated, and the
+treatment was applied to the dish. Analysing seeds as independent
+--- pooling counts, binomial tests on totals, bootstrap over seeds
+--- is pseudoreplication: it manufactures precision that the
+design never bought [@ranalSantana2006; @onofri2022], and it is the most consequential error in
+routine germination analysis because it always errs in the
+direction of significance.
+
+`germinaFlow` makes the unit impossible to lose: `GF_data()`
+declares the design (CRD, randomized complete block, factorial),
+the unit identifier and the denominator once, and every interval
+in the package resamples **units within design cells** (or whole
+blocks), never seeds. The one exception proves the rule:
+`GF_bootstrap(context = "seeds")` exists as a labelled diagnostic
+so you can measure how much precision pseudoreplication would
+have invented (v08).
+
+## Learning objectives
+
+1. declare CRD, RCBD and factorial designs and read what changes;
+2. quantify pseudoreplication: seed-level vs unit-level intervals
+   on data with known between-unit heterogeneity;
+3. choose block handling and bootstrap context that match the
+   design actually run.
+
+## Data: simulated, truth declared, heterogeneity included
+
+Two treatments, 6 dishes $\times$ 50 seeds, daily to day 14.
+Crucially, dishes differ: each dish's $d$ is drawn on the logit
+scale with SD 0.6 around the treatment mean (A: $d = 0.70$,
+$e = 4.5$; B: $d = 0.85$, $e = 4.5$; $b = 3$ common). This
+between-unit heterogeneity is the variation the design must
+price in --- and the variation seed-level analysis assumes away.
+
+```{r simulate}
+library(germinaFlow)
+sim_hetero <- function(d, e, b, nunits, n = 50, days = 14,
+                       sd_logit_d = 0.6) {
+  do.call(rbind, lapply(seq_len(nunits), function(u) {
+    du <- plogis(qlogis(d) + rnorm(1, 0, sd_logit_d))
+    uu <- runif(n)
+    tt <- ifelse(uu < du, e * (uu / (du - uu))^(1 / b), Inf)
+    data.frame(unit_id = paste0("u", u), time = seq_len(days),
+               count = tabulate(ceiling(tt[tt <= days]), nbins = days),
+               n_seeds = n)
+  }))
+}
+set.seed(4242)
+df <- do.call(rbind, Map(function(nm, d) {
+  z <- sim_hetero(d, 4.5, 3, nunits = 6)
+  z$treatment <- nm; z$unit_id <- paste(nm, z$unit_id, sep = "-"); z
+}, c("A", "B"), c(0.70, 0.85)))
+gf <- GF_data(df, design = ~ treatment)
+gf
+GF_plot(gf)
+```
+
+The thin lines are dishes. Their spread at the plateau is the
+between-unit variation; the band is computed from that spread.
+If the thin lines were on top of each other, seed-level and
+unit-level analyses would agree --- they are not, so they will
+not.
+
+## Step 1: the honest interval
+
+```{r honest}
+idx <- GF_indices(gf, B = 999, seed = 1)
+idx$summary[idx$summary$index == "grp",
+            c("cell", "mean", "sd", "ci_lower", "ci_upper",
+              "n_units", "method")]
+```
+
+## Step 2: the pseudoreplicated interval, for comparison
+
+Pool the seeds and pretend they are independent --- the analysis
+this package refuses to do silently:
+
+```{r pseudo}
+tot <- aggregate(count ~ treatment, data = df, sum)
+tot$n <- 6 * 50; tot$p <- tot$count / tot$n
+tot$se_binom <- sqrt(tot$p * (1 - tot$p) / tot$n)
+tot$lo <- 100 * (tot$p - 1.96 * tot$se_binom)
+tot$hi <- 100 * (tot$p + 1.96 * tot$se_binom)
+tot
+```
+
+```{r read-pseudo, echo=FALSE}
+s <- idx$summary[idx$summary$index == "grp", ]
+w_unit <- s$ci_upper - s$ci_lower
+w_seed <- tot$hi - tot$lo
+```
+
+Unit-level 95% interval widths for `grp` are
+`r sprintf("%.1f and %.1f", w_unit[1], w_unit[2])` percentage
+points; the pooled-binomial widths are
+`r sprintf("%.1f and %.1f", w_seed[1], w_seed[2])` points ---
+narrower by a factor of about
+`r sprintf("%.1f", mean(w_unit / w_seed))`, precision invented by
+counting each seed as a replicate. With a true difference of 15
+points in $d$, the pseudoreplicated analysis will "detect"
+effects the design cannot support, at whatever rate the
+heterogeneity dictates. The same inflation appears in the
+time-to-event model if seeds are resampled instead of units;
+`GF_bootstrap(fit, context = "seeds")` prints it with a
+diagnostic-only warning (v08).
+
+## Step 3: blocks and factorials are declarations, not afterthoughts
+
+In a randomized complete block design the block is part of the
+design formula, and the bootstrap resamples **whole blocks** ---
+the resampling entity must be exchangeable under the design:
+
+```{r rcbd}
+set.seed(7)
+agro <- do.call(rbind, lapply(1:5, function(blk)
+  do.call(rbind, lapply(c("lotA", "lotB"), function(lot)
+    do.call(rbind, lapply(c("untreated", "primed"), function(tr) {
+      d <- if (lot == "lotA") 0.92 else 0.78
+      if (tr == "primed") d <- min(0.99, d + 0.05)
+      g <- rbinom(1, 50, d)
+      tt <- ceiling(rlnorm(g, log(if (tr == "primed") 3 else 4.5),
+                           0.35))
+      data.frame(unit_id = paste(blk, lot, tr, sep = "-"),
+                 block = blk, lot = lot, treatment = tr,
+                 time = 1:10,
+                 count = tabulate(tt[tt <= 10], nbins = 10),
+                 n_seeds = 50)
+    }))))))
+gf_agro <- GF_data(agro, design = ~ block + lot * treatment)
+gf_agro
+GF_preflight(gf_agro)
+```
+
+Cells are the lot $\times$ treatment combinations; blocks are
+carried through `GF_tte(block_effect = "auto")`, `GF_bootstrap()`
+(whole-block context) and `GF_vigor()`. Declaring the design after
+seeing the results --- or analysing a blocked assay as a CRD
+because the block "was not significant" --- breaks the
+exchangeability the intervals rely on.
+
+**Honest limitation.** Blocked/factorial coverage is below nominal
+even with the $t$-inflated interval: in the Phase 4 simulation,
+0.906 with 4 blocks and 0.874 with 8 blocks at nominal 95%
+(whole blocks are few resampling entities and refits in blocked
+designs are more fragile; refit failures are recorded, not
+hidden). Report blocked-design intervals with that caveat, prefer
+more blocks over more seeds per unit when planning (v08), and do
+not "fix" the width by resampling units within blocks --- that is
+pseudoreplication in a blocked costume.
+
+## Step 4: denominator and unit definition
+
+Two further declarations belong to design, not to analysis
+taste: the denominator (seeds sown vs viable seeds --- $d$ means
+different things under each) and what the unit physically is
+(dish, roll, tray, field plot). If treatments were applied to
+trays but counted by dish within tray, the unit is the tray and
+dishes are subsamples; declaring the dish as unit is
+pseudoreplication no software can detect for you. `GF_data()`
+records the declaration so a reviewer can.
+
+## Common mistakes
+
+1. **Pooling seeds** for a binomial test, chi-square, or
+   seed-bootstrap interval. The unit is the replicate.
+2. **More seeds instead of more units.** Beyond ~50 seeds/unit,
+   precision is bought with units; `GF_power()` quantifies the
+   trade (v08).
+3. **Analysing a blocked/factorial assay as a CRD**, or resampling
+   units within blocks.
+4. **Declaring subsamples as units** (dishes within a treated
+   tray).
+5. **Switching denominator** (sown/viable) between treatments or
+   between the abstract and the table.
+
+## Reporting checklist
+
+- [ ] Design named (CRD/RCBD/factorial), factors, blocks, cells.
+- [ ] Experimental unit defined physically; units per cell; seeds
+  per unit; subsampling declared if present.
+- [ ] Denominator (sown/viable) and how viability was assessed.
+- [ ] Resampling entity for every interval (units within cells /
+  whole blocks), $B$, seed, `B.used`/`B.failed`.
+- [ ] Between-unit heterogeneity visible (unit curves or SD), not
+  only cell means.
+- [ ] Blocked-design coverage caveat stated where intervals are
+  headlined.
+
+## References

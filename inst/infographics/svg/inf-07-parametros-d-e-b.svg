@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1700" viewBox="0 0 1200 1700">
+<rect width="1200" height="1700" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1200" height="14" rx="0" fill="#D55E00" stroke="none" stroke-width="1"/>
+<text x="48" y="58" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="bold" text-anchor="start">INFOGRAFICO 07 / 24</text>
+<text x="1152" y="58" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#D55E00" font-weight="bold" text-anchor="end">Tempo-ate-evento</text>
+<text x="48" y="118" font-family="DejaVu Sans, sans-serif" font-size="37" fill="#1A1A1A" font-weight="bold" text-anchor="start">Anatomia da curva: d, e e b</text>
+<text x="48" y="166" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#555555" font-weight="normal" text-anchor="start" font-style="italic">Fracao germinavel, mediana do modelo e uniformidade</text>
+<line x1="48" y1="211" x2="1152" y2="211" stroke="#CCCCCC" stroke-width="2"/>
+<rect x="48" y="231" width="10" height="24" rx="0" fill="#D55E00" stroke="none" stroke-width="1"/>
+<text x="68" y="251" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#D55E00" font-weight="bold" text-anchor="start">TRES PARAMETROS, TRES PERGUNTAS</text>
+<rect x="48" y="295" width="1104" height="400" rx="10" fill="#F7F7F7" stroke="#CCCCCC" stroke-width="1"/>
+<line x1="138" y1="319" x2="138" y2="649" stroke="#555555" stroke-width="1.5"/>
+<line x1="138" y1="649" x2="1022" y2="649" stroke="#555555" stroke-width="1.5"/>
+<text x="580" y="679" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="middle">tempo desde a semeadura</text>
+<text x="130" y="333" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="end">F(t)</text>
+<polyline points="138,635 153,634 167,632 182,630 197,628 212,626 226,623 241,620 256,617 271,613 285,610 300,606 315,601 330,596 344,591 359,586 374,580 388,574 403,567 418,561 433,554 447,546 462,539 477,531 492,523 506,515 521,507 536,500 551,492 565,484 580,477 595,470 609,463 624,456 639,450 654,444 668,438 683,433 698,428 713,423 727,419 742,415 757,412 772,409 786,406 801,403 816,400 830,398 845,396 860,394 875,393 889,391 904,390 919,389 934,387 948,387 963,386 978,385 993,384 1007,384 1022,383" fill="none" stroke="#0072B2" stroke-width="4"/>
+<line x1="138" y1="378" x2="1022" y2="378" stroke="#D55E00" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="1016" y="366" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#D55E00" font-weight="bold" text-anchor="end">d = fracao germinavel (plato)</text>
+<line x1="509" y1="649" x2="509" y2="514" stroke="#009E73" stroke-width="2" stroke-dasharray="7 5"/>
+<circle cx="509" cy="514" r="7" fill="#009E73" stroke="none" stroke-width="1"/>
+<text x="523" y="558" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#009E73" font-weight="bold" text-anchor="start">e = mediana do modelo (T50 de d)</text>
+<text x="668" y="524" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#0072B2" font-weight="bold" text-anchor="start">b = inclinacao (uniformidade)</text>
+<text x="1016" y="635" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="end" font-style="italic">1 - d nunca germina</text>
+<circle cx="54" cy="719" r="5" fill="#D55E00"/>
+<text x="76" y="725" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">d: fracao germinavel — o plato. 1 - d e a fracao que nunca germina (dormencia,</text>
+<text x="76" y="756" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">inviabilidade), nao censura.</text>
+<circle cx="54" cy="787" r="5" fill="#D55E00"/>
+<text x="76" y="793" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">e: mediana do modelo, o T50 relativo a fracao germinavel — nao o tempo para 50% das</text>
+<text x="76" y="824" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">sementes semeadas.</text>
+<circle cx="54" cy="855" r="5" fill="#D55E00"/>
+<text x="76" y="861" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">b: inclinacao em torno de e — uniformidade/sincronia da germinacao no tempo.</text>
+<circle cx="54" cy="892" r="5" fill="#D55E00"/>
+<text x="76" y="898" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">Estimandos por celula: d, e, b, T10/T50/T90 relativos a d e P(t) absoluto em tempos</text>
+<text x="76" y="929" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">declarados.</text>
+<rect x="48" y="962" width="10" height="24" rx="0" fill="#D55E00" stroke="none" stroke-width="1"/>
+<text x="68" y="982" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#D55E00" font-weight="bold" text-anchor="start">FAMILIAS DE CURVA</text>
+<circle cx="54" cy="1020" r="5" fill="#D55E00"/>
+<text x="76" y="1026" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">Log-logistica (padrao), log-normal e Weibull: mesma leitura d/e/b, caudas diferentes.</text>
+<circle cx="54" cy="1057" r="5" fill="#D55E00"/>
+<text x="76" y="1063" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">Em Weibull, e e parametro de escala, nao mediana — o pacote corrige o T50 e rotula.</text>
+<circle cx="54" cy="1094" r="5" fill="#D55E00"/>
+<text x="76" y="1100" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">Bloco pode deslocar e (velocidade) sem tocar d: params_by declara o que varia por</text>
+<text x="76" y="1131" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">celula.</text>
+<rect x="48" y="1164" width="10" height="24" rx="0" fill="#D55E00" stroke="none" stroke-width="1"/>
+<text x="68" y="1184" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#D55E00" font-weight="bold" text-anchor="start">FUNCOES RELACIONADAS</text>
+<rect x="48" y="1224" width="111" height="40" rx="8" fill="#FFFFFF" stroke="#D55E00" stroke-width="1.8"/>
+<text x="104" y="1251" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#D55E00" font-weight="bold" text-anchor="middle">GF_tte()</text>
+<rect x="173" y="1224" width="132" height="40" rx="8" fill="#FFFFFF" stroke="#D55E00" stroke-width="1.8"/>
+<text x="239" y="1251" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#D55E00" font-weight="bold" text-anchor="middle">GF_curve()</text>
+<rect x="319" y="1224" width="162" height="40" rx="8" fill="#FFFFFF" stroke="#D55E00" stroke-width="1.8"/>
+<text x="400" y="1251" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#D55E00" font-weight="bold" text-anchor="middle">GF_tte_diag()</text>
+<text x="48" y="1282" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="start">Ver tambem: infografico(s) 8, 10.</text>
+<rect x="48" y="1318" width="1104" height="94" rx="10" fill="#F7F7F7" stroke="#D55E00" stroke-width="2"/>
+<rect x="48" y="1318" width="10" height="94" rx="4" fill="#D55E00" stroke="none" stroke-width="1"/>
+<text x="80" y="1356" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="bold" text-anchor="start">Confundir e com o T50 do denominador mistura velocidade com capacidade. O pacote</text>
+<text x="80" y="1385" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="bold" text-anchor="start">entrega os dois, rotulados.</text>
+<line x1="48" y1="1536" x2="1152" y2="1536" stroke="#CCCCCC" stroke-width="2"/>
+<rect x="48" y="1552" width="210" height="36" rx="8" fill="#555555" stroke="none" stroke-width="1"/>
+<text x="153" y="1577" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#FFFFFF" font-weight="bold" text-anchor="middle">ESQUEMATICO</text>
+<text x="278" y="1577" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="start">Diagrama conceitual: sem valores numericos de ensaio.</text>
+<text x="48" y="1676" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#555555" font-weight="normal" text-anchor="start">germinaFlow 0.5.0 - GF_tte(); GF_curve(); GF_tte_diag()</text>
+<text x="1152" y="1676" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#555555" font-weight="normal" text-anchor="end">2026-12-14</text>
+</svg>

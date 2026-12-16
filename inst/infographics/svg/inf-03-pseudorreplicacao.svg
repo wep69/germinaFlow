@@ -1,0 +1,171 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1700" viewBox="0 0 1200 1700">
+<rect width="1200" height="1700" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1200" height="14" rx="0" fill="#0072B2" stroke="none" stroke-width="1"/>
+<text x="48" y="58" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="bold" text-anchor="start">INFOGRAFICO 03 / 24</text>
+<text x="1152" y="58" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#0072B2" font-weight="bold" text-anchor="end">Dados e delineamento</text>
+<text x="48" y="118" font-family="DejaVu Sans, sans-serif" font-size="37" fill="#1A1A1A" font-weight="bold" text-anchor="start">Pseudorreplicacao: sementes nao sao replicas</text>
+<text x="48" y="166" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#555555" font-weight="normal" text-anchor="start" font-style="italic">O n do ensaio e o numero de unidades, nao o de sementes</text>
+<line x1="48" y1="211" x2="1152" y2="211" stroke="#CCCCCC" stroke-width="2"/>
+<rect x="48" y="231" width="10" height="24" rx="0" fill="#0072B2" stroke="none" stroke-width="1"/>
+<text x="68" y="251" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#0072B2" font-weight="bold" text-anchor="start">O ERRO CLASSICO</text>
+<text x="48" y="295" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">Cem sementes numa placa compartilham umidade, temperatura e microambiente: nao sao 100</text>
+<text x="48" y="326" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">replicas independentes. Tratar semente como replica encolhe o erro-padrao e fabrica</text>
+<text x="48" y="357" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">significancia.</text>
+<rect x="48" y="406" width="1104" height="330" rx="10" fill="#F7F7F7" stroke="#CCCCCC" stroke-width="1"/>
+<text x="318" y="450" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#D55E00" font-weight="bold" text-anchor="middle">ERRADO: n = sementes</text>
+<circle cx="198" cy="556" r="92" fill="#FFFFFF" stroke="#555555" stroke-width="2"/>
+<circle cx="264" cy="556" r="6" fill="#D55E00" stroke="none" stroke-width="1"/>
+<line x1="264" y1="556" x2="272" y2="546" stroke="#009E73" stroke-width="2.5"/>
+<circle cx="234" cy="577" r="6" fill="#D55E00" stroke="none" stroke-width="1"/>
+<line x1="234" y1="577" x2="242" y2="567" stroke="#009E73" stroke-width="2.5"/>
+<circle cx="231" cy="613" r="6" fill="#D55E00" stroke="none" stroke-width="1"/>
+<line x1="231" y1="613" x2="239" y2="603" stroke="#009E73" stroke-width="2.5"/>
+<circle cx="198" cy="597" r="6" fill="#D55E00" stroke="none" stroke-width="1"/>
+<line x1="198" y1="597" x2="206" y2="587" stroke="#009E73" stroke-width="2.5"/>
+<circle cx="165" cy="613" r="6" fill="#D55E00" stroke="none" stroke-width="1"/>
+<line x1="165" y1="613" x2="173" y2="603" stroke="#009E73" stroke-width="2.5"/>
+<circle cx="162" cy="577" r="6" fill="#D55E00" stroke="none" stroke-width="1"/>
+<line x1="162" y1="577" x2="170" y2="567" stroke="#009E73" stroke-width="2.5"/>
+<circle cx="132" cy="556" r="6" fill="#D55E00" stroke="none" stroke-width="1"/>
+<line x1="132" y1="556" x2="140" y2="546" stroke="#009E73" stroke-width="2.5"/>
+<circle cx="162" cy="535" r="6" fill="#D55E00" stroke="none" stroke-width="1"/>
+<line x1="162" y1="535" x2="170" y2="525" stroke="#009E73" stroke-width="2.5"/>
+<circle cx="165" cy="499" r="6" fill="#D55E00" stroke="none" stroke-width="1"/>
+<line x1="165" y1="499" x2="173" y2="489" stroke="#009E73" stroke-width="2.5"/>
+<circle cx="198" cy="515" r="6" fill="#FFFFFF" stroke="#555555" stroke-width="1.5"/>
+<circle cx="231" cy="499" r="6" fill="#FFFFFF" stroke="#555555" stroke-width="1.5"/>
+<circle cx="234" cy="535" r="6" fill="#FFFFFF" stroke="#555555" stroke-width="1.5"/>
+<circle cx="438" cy="556" r="92" fill="#FFFFFF" stroke="#555555" stroke-width="2"/>
+<circle cx="504" cy="556" r="6" fill="#D55E00" stroke="none" stroke-width="1"/>
+<line x1="504" y1="556" x2="512" y2="546" stroke="#009E73" stroke-width="2.5"/>
+<circle cx="474" cy="577" r="6" fill="#D55E00" stroke="none" stroke-width="1"/>
+<line x1="474" y1="577" x2="482" y2="567" stroke="#009E73" stroke-width="2.5"/>
+<circle cx="471" cy="613" r="6" fill="#D55E00" stroke="none" stroke-width="1"/>
+<line x1="471" y1="613" x2="479" y2="603" stroke="#009E73" stroke-width="2.5"/>
+<circle cx="438" cy="597" r="6" fill="#FFFFFF" stroke="#555555" stroke-width="1.5"/>
+<circle cx="405" cy="613" r="6" fill="#FFFFFF" stroke="#555555" stroke-width="1.5"/>
+<circle cx="402" cy="577" r="6" fill="#FFFFFF" stroke="#555555" stroke-width="1.5"/>
+<circle cx="372" cy="556" r="6" fill="#FFFFFF" stroke="#555555" stroke-width="1.5"/>
+<circle cx="402" cy="535" r="6" fill="#FFFFFF" stroke="#555555" stroke-width="1.5"/>
+<circle cx="405" cy="499" r="6" fill="#FFFFFF" stroke="#555555" stroke-width="1.5"/>
+<circle cx="438" cy="515" r="6" fill="#FFFFFF" stroke="#555555" stroke-width="1.5"/>
+<circle cx="471" cy="499" r="6" fill="#FFFFFF" stroke="#555555" stroke-width="1.5"/>
+<circle cx="474" cy="535" r="6" fill="#FFFFFF" stroke="#555555" stroke-width="1.5"/>
+<text x="318" y="690" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="middle">sementes da mesma placa nao sao</text>
+<text x="318" y="714" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="middle">replicas independentes</text>
+<line x1="600" y1="430" x2="600" y2="712" stroke="#CCCCCC" stroke-width="2"/>
+<text x="870" y="450" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#009E73" font-weight="bold" text-anchor="middle">CERTO: n = unidades</text>
+<circle cx="720" cy="518" r="50" fill="#FFFFFF" stroke="#555555" stroke-width="2"/>
+<circle cx="756" cy="518" r="6" fill="#0072B2" stroke="none" stroke-width="1"/>
+<line x1="756" y1="518" x2="764" y2="508" stroke="#009E73" stroke-width="2.5"/>
+<circle cx="739" cy="529" r="6" fill="#0072B2" stroke="none" stroke-width="1"/>
+<line x1="739" y1="529" x2="747" y2="519" stroke="#009E73" stroke-width="2.5"/>
+<circle cx="738" cy="549" r="6" fill="#0072B2" stroke="none" stroke-width="1"/>
+<line x1="738" y1="549" x2="746" y2="539" stroke="#009E73" stroke-width="2.5"/>
+<circle cx="720" cy="540" r="6" fill="#0072B2" stroke="none" stroke-width="1"/>
+<line x1="720" y1="540" x2="728" y2="530" stroke="#009E73" stroke-width="2.5"/>
+<circle cx="702" cy="549" r="6" fill="#0072B2" stroke="none" stroke-width="1"/>
+<line x1="702" y1="549" x2="710" y2="539" stroke="#009E73" stroke-width="2.5"/>
+<circle cx="701" cy="529" r="6" fill="#0072B2" stroke="none" stroke-width="1"/>
+<line x1="701" y1="529" x2="709" y2="519" stroke="#009E73" stroke-width="2.5"/>
+<circle cx="684" cy="518" r="6" fill="#0072B2" stroke="none" stroke-width="1"/>
+<line x1="684" y1="518" x2="692" y2="508" stroke="#009E73" stroke-width="2.5"/>
+<circle cx="701" cy="507" r="6" fill="#0072B2" stroke="none" stroke-width="1"/>
+<line x1="701" y1="507" x2="709" y2="497" stroke="#009E73" stroke-width="2.5"/>
+<circle cx="702" cy="487" r="6" fill="#0072B2" stroke="none" stroke-width="1"/>
+<line x1="702" y1="487" x2="710" y2="477" stroke="#009E73" stroke-width="2.5"/>
+<circle cx="720" cy="496" r="6" fill="#FFFFFF" stroke="#555555" stroke-width="1.5"/>
+<circle cx="738" cy="487" r="6" fill="#FFFFFF" stroke="#555555" stroke-width="1.5"/>
+<circle cx="739" cy="507" r="6" fill="#FFFFFF" stroke="#555555" stroke-width="1.5"/>
+<circle cx="980" cy="518" r="50" fill="#FFFFFF" stroke="#555555" stroke-width="2"/>
+<circle cx="1016" cy="518" r="6" fill="#0072B2" stroke="none" stroke-width="1"/>
+<line x1="1016" y1="518" x2="1024" y2="508" stroke="#009E73" stroke-width="2.5"/>
+<circle cx="999" cy="529" r="6" fill="#0072B2" stroke="none" stroke-width="1"/>
+<line x1="999" y1="529" x2="1007" y2="519" stroke="#009E73" stroke-width="2.5"/>
+<circle cx="998" cy="549" r="6" fill="#0072B2" stroke="none" stroke-width="1"/>
+<line x1="998" y1="549" x2="1006" y2="539" stroke="#009E73" stroke-width="2.5"/>
+<circle cx="980" cy="540" r="6" fill="#0072B2" stroke="none" stroke-width="1"/>
+<line x1="980" y1="540" x2="988" y2="530" stroke="#009E73" stroke-width="2.5"/>
+<circle cx="962" cy="549" r="6" fill="#0072B2" stroke="none" stroke-width="1"/>
+<line x1="962" y1="549" x2="970" y2="539" stroke="#009E73" stroke-width="2.5"/>
+<circle cx="961" cy="529" r="6" fill="#0072B2" stroke="none" stroke-width="1"/>
+<line x1="961" y1="529" x2="969" y2="519" stroke="#009E73" stroke-width="2.5"/>
+<circle cx="944" cy="518" r="6" fill="#0072B2" stroke="none" stroke-width="1"/>
+<line x1="944" y1="518" x2="952" y2="508" stroke="#009E73" stroke-width="2.5"/>
+<circle cx="961" cy="507" r="6" fill="#FFFFFF" stroke="#555555" stroke-width="1.5"/>
+<circle cx="962" cy="487" r="6" fill="#FFFFFF" stroke="#555555" stroke-width="1.5"/>
+<circle cx="980" cy="496" r="6" fill="#FFFFFF" stroke="#555555" stroke-width="1.5"/>
+<circle cx="998" cy="487" r="6" fill="#FFFFFF" stroke="#555555" stroke-width="1.5"/>
+<circle cx="999" cy="507" r="6" fill="#FFFFFF" stroke="#555555" stroke-width="1.5"/>
+<circle cx="720" cy="636" r="50" fill="#FFFFFF" stroke="#555555" stroke-width="2"/>
+<circle cx="756" cy="636" r="6" fill="#0072B2" stroke="none" stroke-width="1"/>
+<line x1="756" y1="636" x2="764" y2="626" stroke="#009E73" stroke-width="2.5"/>
+<circle cx="739" cy="647" r="6" fill="#0072B2" stroke="none" stroke-width="1"/>
+<line x1="739" y1="647" x2="747" y2="637" stroke="#009E73" stroke-width="2.5"/>
+<circle cx="738" cy="667" r="6" fill="#0072B2" stroke="none" stroke-width="1"/>
+<line x1="738" y1="667" x2="746" y2="657" stroke="#009E73" stroke-width="2.5"/>
+<circle cx="720" cy="658" r="6" fill="#0072B2" stroke="none" stroke-width="1"/>
+<line x1="720" y1="658" x2="728" y2="648" stroke="#009E73" stroke-width="2.5"/>
+<circle cx="702" cy="667" r="6" fill="#FFFFFF" stroke="#555555" stroke-width="1.5"/>
+<circle cx="701" cy="647" r="6" fill="#FFFFFF" stroke="#555555" stroke-width="1.5"/>
+<circle cx="684" cy="636" r="6" fill="#FFFFFF" stroke="#555555" stroke-width="1.5"/>
+<circle cx="701" cy="625" r="6" fill="#FFFFFF" stroke="#555555" stroke-width="1.5"/>
+<circle cx="702" cy="605" r="6" fill="#FFFFFF" stroke="#555555" stroke-width="1.5"/>
+<circle cx="720" cy="614" r="6" fill="#FFFFFF" stroke="#555555" stroke-width="1.5"/>
+<circle cx="738" cy="605" r="6" fill="#FFFFFF" stroke="#555555" stroke-width="1.5"/>
+<circle cx="739" cy="625" r="6" fill="#FFFFFF" stroke="#555555" stroke-width="1.5"/>
+<circle cx="980" cy="636" r="50" fill="#FFFFFF" stroke="#555555" stroke-width="2"/>
+<circle cx="1016" cy="636" r="6" fill="#0072B2" stroke="none" stroke-width="1"/>
+<line x1="1016" y1="636" x2="1024" y2="626" stroke="#009E73" stroke-width="2.5"/>
+<circle cx="999" cy="647" r="6" fill="#0072B2" stroke="none" stroke-width="1"/>
+<line x1="999" y1="647" x2="1007" y2="637" stroke="#009E73" stroke-width="2.5"/>
+<circle cx="998" cy="667" r="6" fill="#0072B2" stroke="none" stroke-width="1"/>
+<line x1="998" y1="667" x2="1006" y2="657" stroke="#009E73" stroke-width="2.5"/>
+<circle cx="980" cy="658" r="6" fill="#0072B2" stroke="none" stroke-width="1"/>
+<line x1="980" y1="658" x2="988" y2="648" stroke="#009E73" stroke-width="2.5"/>
+<circle cx="962" cy="667" r="6" fill="#0072B2" stroke="none" stroke-width="1"/>
+<line x1="962" y1="667" x2="970" y2="657" stroke="#009E73" stroke-width="2.5"/>
+<circle cx="961" cy="647" r="6" fill="#0072B2" stroke="none" stroke-width="1"/>
+<line x1="961" y1="647" x2="969" y2="637" stroke="#009E73" stroke-width="2.5"/>
+<circle cx="944" cy="636" r="6" fill="#FFFFFF" stroke="#555555" stroke-width="1.5"/>
+<circle cx="961" cy="625" r="6" fill="#FFFFFF" stroke="#555555" stroke-width="1.5"/>
+<circle cx="962" cy="605" r="6" fill="#FFFFFF" stroke="#555555" stroke-width="1.5"/>
+<circle cx="980" cy="614" r="6" fill="#FFFFFF" stroke="#555555" stroke-width="1.5"/>
+<circle cx="998" cy="605" r="6" fill="#FFFFFF" stroke="#555555" stroke-width="1.5"/>
+<circle cx="999" cy="625" r="6" fill="#FFFFFF" stroke="#555555" stroke-width="1.5"/>
+<text x="870" y="714" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="middle">incerteza entre unidades, nunca dentro delas</text>
+<rect x="48" y="746" width="10" height="24" rx="0" fill="#0072B2" stroke="none" stroke-width="1"/>
+<text x="68" y="766" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#0072B2" font-weight="bold" text-anchor="start">COMO O PACOTE IMPEDE</text>
+<circle cx="54" cy="804" r="5" fill="#0072B2"/>
+<text x="76" y="810" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">Indices sao calculados por unidade; o resumo por celula usa media e IC bootstrap</text>
+<text x="76" y="841" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">reamostrando unidades.</text>
+<circle cx="54" cy="872" r="5" fill="#0072B2"/>
+<text x="76" y="878" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">O contexto bootstrap de sementes existe so como diagnostico: inferential = FALSE, com</text>
+<text x="76" y="909" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">aviso de pseudorreplicacao.</text>
+<circle cx="54" cy="940" r="5" fill="#0072B2"/>
+<text x="76" y="946" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">GF_compare() recusa bootstrap de sementes com erro claro e acionavel.</text>
+<circle cx="54" cy="977" r="5" fill="#0072B2"/>
+<text x="76" y="983" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">No vigor, plantulas sao individuos medidos dentro da unidade — correlacoes sao entre</text>
+<text x="76" y="1014" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">unidades, nunca entre plantulas.</text>
+<rect x="48" y="1047" width="10" height="24" rx="0" fill="#0072B2" stroke="none" stroke-width="1"/>
+<text x="68" y="1067" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#0072B2" font-weight="bold" text-anchor="start">COMO DETECTAR</text>
+<circle cx="54" cy="1105" r="5" fill="#0072B2"/>
+<text x="76" y="1111" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">Desconfie de erro-padrao minusculo com poucas placas: provavelmente o n usado foi o de</text>
+<text x="76" y="1142" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">sementes.</text>
+<circle cx="54" cy="1173" r="5" fill="#0072B2"/>
+<text x="76" y="1179" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">Pergunte sempre: quantas unidades independentes por tratamento? Esse e o n que sustenta</text>
+<text x="76" y="1210" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">a inferencia.</text>
+<circle cx="54" cy="1241" r="5" fill="#0072B2"/>
+<text x="76" y="1247" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">O contexto seeds do GF_bootstrap() mostra o tamanho da ilusao: compare o IC diagnostico</text>
+<text x="76" y="1278" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">com o IC entre unidades.</text>
+<rect x="48" y="1331" width="1104" height="94" rx="10" fill="#F7F7F7" stroke="#0072B2" stroke-width="2"/>
+<rect x="48" y="1331" width="10" height="94" rx="4" fill="#0072B2" stroke="none" stroke-width="1"/>
+<text x="80" y="1369" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="bold" text-anchor="start">Mais sementes por placa refina a placa; mais placas refinam o tratamento. Sao</text>
+<text x="80" y="1398" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="bold" text-anchor="start">perguntas diferentes — ver poder, infografico 19.</text>
+<line x1="48" y1="1536" x2="1152" y2="1536" stroke="#CCCCCC" stroke-width="2"/>
+<rect x="48" y="1552" width="210" height="36" rx="8" fill="#555555" stroke="none" stroke-width="1"/>
+<text x="153" y="1577" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#FFFFFF" font-weight="bold" text-anchor="middle">ESQUEMATICO</text>
+<text x="278" y="1577" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="start">Diagrama conceitual: sem valores numericos de ensaio.</text>
+<text x="48" y="1676" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#555555" font-weight="normal" text-anchor="start">germinaFlow 0.5.0 - GF_data(); GF_bootstrap(); GF_compare()</text>
+<text x="1152" y="1676" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#555555" font-weight="normal" text-anchor="end">2026-12-14</text>
+</svg>

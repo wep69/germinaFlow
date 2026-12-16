@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1700" viewBox="0 0 1200 1700">
+<rect width="1200" height="1700" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1200" height="14" rx="0" fill="#E69F00" stroke="none" stroke-width="1"/>
+<text x="48" y="58" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="bold" text-anchor="start">INFOGRAFICO 19 / 24</text>
+<text x="1152" y="58" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#A66E00" font-weight="bold" text-anchor="end">Hidrotermotempo, vigor e poder</text>
+<text x="48" y="118" font-family="DejaVu Sans, sans-serif" font-size="37" fill="#1A1A1A" font-weight="bold" text-anchor="start">Poder: unidades vencem sementes</text>
+<text x="48" y="166" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#555555" font-weight="normal" text-anchor="start" font-style="italic">De 0,220 a 0,850 mudando o desenho, nao o efeito</text>
+<line x1="48" y1="211" x2="1152" y2="211" stroke="#CCCCCC" stroke-width="2"/>
+<rect x="48" y="231" width="10" height="24" rx="0" fill="#A66E00" stroke="none" stroke-width="1"/>
+<text x="68" y="251" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#A66E00" font-weight="bold" text-anchor="start">MESMO EFEITO, DESENHOS DIFERENTES</text>
+<rect x="48" y="295" width="1104" height="406" rx="10" fill="#F7F7F7" stroke="#CCCCCC" stroke-width="1"/>
+<line x1="138" y1="319" x2="138" y2="629" stroke="#555555" stroke-width="1.5"/>
+<line x1="138" y1="629" x2="1002" y2="629" stroke="#555555" stroke-width="1.5"/>
+<text x="130" y="333" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="end">poder</text>
+<line x1="138" y1="381" x2="1002" y2="381" stroke="#555555" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="146" y="371" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#555555" font-weight="normal" text-anchor="start">alvo 0,80</text>
+<text x="138" y="657" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#555555" font-weight="normal" text-anchor="middle">4</text>
+<text x="1002" y="657" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#555555" font-weight="normal" text-anchor="middle">12</text>
+<polyline points="138,561 1002,366" fill="none" stroke="#0072B2" stroke-width="4"/>
+<circle cx="138" cy="561" r="8" fill="#0072B2" stroke="none" stroke-width="1"/>
+<text x="138" y="543" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#0072B2" font-weight="bold" text-anchor="middle">0,220</text>
+<circle cx="1002" cy="366" r="8" fill="#0072B2" stroke="none" stroke-width="1"/>
+<text x="1002" y="348" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#0072B2" font-weight="bold" text-anchor="middle">0,850</text>
+<text x="988" y="458" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#0072B2" font-weight="bold" text-anchor="end">extremos: 4x25 -&gt; 12x50</text>
+<text x="570" y="693" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="middle">unidades por celula (sementes/unidade no rotulo)</text>
+<circle cx="54" cy="725" r="5" fill="#A66E00"/>
+<text x="76" y="731" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">Grade completa unidades x sementes x duracao, com verdade conhecida e censura</text>
+<text x="76" y="762" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">intervalar na grade de inspecoes.</text>
+<circle cx="54" cy="793" r="5" fill="#A66E00"/>
+<text x="76" y="799" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">Falhas de ajuste contam como nao-rejeicoes no poder headline (regra declarada), com</text>
+<text x="76" y="830" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">poder condicional ao lado.</text>
+<circle cx="54" cy="861" r="5" fill="#A66E00"/>
+<text x="76" y="867" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">IC de Monte Carlo (Clopper-Pearson) para cada poder; custo por cenario registrado.</text>
+<circle cx="54" cy="898" r="5" fill="#A66E00"/>
+<text x="76" y="904" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">Recomendacao = menor cenario que atinge o alvo — ou NA explicito se nenhum atinge.</text>
+<rect x="48" y="937" width="10" height="24" rx="0" fill="#A66E00" stroke="none" stroke-width="1"/>
+<text x="68" y="957" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#A66E00" font-weight="bold" text-anchor="start">REGRA DE BOLSO</text>
+<circle cx="54" cy="995" r="5" fill="#A66E00"/>
+<text x="76" y="1001" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">Heterogeneidade entre unidades manda: sementes a mais nao compensam placas a menos.</text>
+<circle cx="54" cy="1032" r="5" fill="#A66E00"/>
+<text x="76" y="1038" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">Tipo I simulado perto do nominal valida a regra de decisao antes de confiar no poder.</text>
+<circle cx="54" cy="1069" r="5" fill="#A66E00"/>
+<text x="76" y="1075" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">Guarde a grade e a seed: planejamento reproduzivel tambem e metodo.</text>
+<rect x="48" y="1108" width="10" height="24" rx="0" fill="#A66E00" stroke="none" stroke-width="1"/>
+<text x="68" y="1128" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#A66E00" font-weight="bold" text-anchor="start">FUNCOES RELACIONADAS</text>
+<rect x="48" y="1168" width="132" height="40" rx="8" fill="#FFFFFF" stroke="#A66E00" stroke-width="1.8"/>
+<text x="114" y="1195" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#A66E00" font-weight="bold" text-anchor="middle">GF_power()</text>
+<text x="48" y="1226" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="start">Ver tambem: infografico(s) 20, 3.</text>
+<rect x="48" y="1262" width="1104" height="94" rx="10" fill="#F7F7F7" stroke="#E69F00" stroke-width="2"/>
+<rect x="48" y="1262" width="10" height="94" rx="4" fill="#E69F00" stroke="none" stroke-width="1"/>
+<text x="80" y="1300" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="bold" text-anchor="start">Planejar com GF_power() antes de semear e mais barato que descobrir depois que 4</text>
+<text x="80" y="1329" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="bold" text-anchor="start">placas nao bastam.</text>
+<line x1="48" y1="1482" x2="1152" y2="1482" stroke="#CCCCCC" stroke-width="2"/>
+<rect x="48" y="1498" width="210" height="36" rx="8" fill="#009E73" stroke="none" stroke-width="1"/>
+<text x="153" y="1523" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#FFFFFF" font-weight="bold" text-anchor="middle">QUANTITATIVO</text>
+<text x="278" y="1523" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="start">Numeros congelados dos relatorios das Fases 2-6; fonte abaixo e no catalogo.</text>
+<text x="48" y="1564" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#555555" font-weight="normal" text-anchor="start">Fonte: FASE5-relatorio.md secao 3: grade sandwich d 0,70-&gt;0,85, NREP = 200; poder 0,220 (4 unid. x 25 sem.) ate 0,850</text>
+<text x="48" y="1584" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#555555" font-weight="normal" text-anchor="start">[0,793;0,896] (12 x 50, recomendacao); tipo I 0,045-0,058.</text>
+<text x="48" y="1676" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#555555" font-weight="normal" text-anchor="start">germinaFlow 0.5.0 - GF_power()</text>
+<text x="1152" y="1676" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#555555" font-weight="normal" text-anchor="end">2026-12-14</text>
+</svg>

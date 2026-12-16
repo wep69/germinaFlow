@@ -1,0 +1,19 @@
+$resampling_unit
+[1] "whole block (all cells of the block together)"
+
+$measures
+[1] "between-block uncertainty, preserving block pairing"
+
+$does_not_measure
+[1] "within-block unit variation separately; fragile with few blocks"
+
+germinaFlow bootstrap (context: blocks ; method: t ; source: indices )
+  resampling unit: whole block (all cells of the block together) 
+  measures: between-block uncertainty, preserving block pairing 
+  does not measure: within-block unit variation separately; fragile with few blocks 
+          label estimand estimate ci_lower ci_upper   se_boot B.used B.failed
+ lotA:untreated      grp     90.4 83.94525 94.43178 1.8679432    199        0
+    lotA:primed      grp     94.0 91.10718 95.99318 0.8405731    199        0
+ lotB:untreated      grp     69.2 62.72289 75.00025 2.2196725    199        0
+    lotB:primed      grp     84.4 76.97125 89.75142 2.2520998    199        0
+  B = 199, B.used = 199, B.failed = 0, seed = 2

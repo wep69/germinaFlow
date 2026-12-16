@@ -1,0 +1,229 @@
+---
+title: "Censoring and Time-to-Event: Why Percentage + ANOVA Fails"
+output: rmarkdown::html_vignette
+bibliography: references.bib
+link-citations: true
+vignette: >
+  %\VignetteIndexEntry{Censoring and Time-to-Event: Why Percentage + ANOVA Fails}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>",
+                      fig.width = 7, fig.height = 5)
+has_drcte <- requireNamespace("drcte", quietly = TRUE)
+```
+
+## The assay is a censored time-to-event experiment
+
+A germination assay does not observe germination times. It observes,
+at each inspection, how many seeds germinated **since the previous
+inspection**: each event is interval-censored in $(t_{i-1}, t_i]$.
+And it observes a final group that did not germinate by the end:
+right-censored at $t_{end}$, a mixture of dead, dormant and merely
+slow seeds. The statistical framework that respects both facts is
+time-to-event analysis with a never-germinating ("cure") fraction
+[@farewell1982; @onofri2010; @mcnair2012; @onofri2022]:
+
+$$F(t) = d \cdot G(t),$$
+
+where $d$ is the germinable fraction and $G$ the distribution of
+germination time **among seeds that will germinate**. The classical
+alternative --- final percentage per dish, then ANOVA --- discards
+the timing, treats censored seeds as failures, and confounds
+capacity with speed whenever the assay ends before the plateau.
+This vignette demonstrates each failure on data with known truth
+and then fits the model that avoids them.
+
+## Learning objectives
+
+1. read the interval-censored structure `GF_data()` builds,
+   including the `Inf` row;
+2. show, numerically, how final percentage confounds $d$ with speed
+   and how truncation reverses conclusions;
+3. fit `GF_tte()` (orchestrating `drcte` [@drcte]) and read
+   identifiability flags;
+4. use `GF_tte_diag()` (Turnbull NPMLE + no-cure AFT) as an
+   independent diagnostic, knowing what it cannot estimate.
+
+## Data: simulated, truth declared
+
+CRD, 6 dishes $\times$ 50 seeds per treatment, daily inspections
+to day 14. Log-logistic truth: A: $d = 0.60$, $e = 4$, $b = 3$
+(low capacity, fast); B: $d = 0.90$, $e = 7$, $b = 3$ (high
+capacity, slow).
+
+```{r simulate}
+library(germinaFlow)
+sim_cell <- function(d, e, b, nunits, n = 50, days = 14) {
+  do.call(rbind, lapply(seq_len(nunits), function(u) {
+    uu <- runif(n)
+    tt <- ifelse(uu < d, e * (uu / (d - uu))^(1 / b), Inf)
+    data.frame(unit_id = paste0("u", u), time = seq_len(days),
+               count = tabulate(ceiling(tt[tt <= days]), nbins = days),
+               n_seeds = n)
+  }))
+}
+set.seed(99)
+df <- do.call(rbind, Map(function(nm, p) {
+  z <- sim_cell(p[1], p[2], p[3], nunits = 6)
+  z$treatment <- nm; z$unit_id <- paste(nm, z$unit_id, sep = "-"); z
+}, c("A", "B"), list(c(0.60, 4, 3), c(0.90, 7, 3))))
+gf <- GF_data(df, design = ~ treatment)
+gf
+head(gf$intervals, 8)
+gf$intervals[gf$intervals$t_end == Inf, ]
+```
+
+Each finite row says "this many seeds germinated in
+$(t_{start}, t_{end}]$"; the `Inf` row says "this many had not
+germinated by day 14" --- right-censored, not dead. Any analysis
+that deletes the `Inf` row or scores it as failure has already
+decided, wrongly, what those seeds are.
+
+## Step 1: what percentage + ANOVA sees
+
+```{r percentage}
+idx <- GF_indices(gf, B = 499, seed = 1)
+idx$summary[idx$summary$index == "grp",
+            c("cell", "mean", "ci_lower", "ci_upper", "n_units")]
+GF_preflight(gf)
+```
+
+```{r read-pct, echo=FALSE}
+s <- idx$summary
+grp <- function(cell) s$mean[s$cell == cell & s$index == "grp"]
+```
+
+Final germinability is `r sprintf("%.1f%%", grp("A"))` (A) vs
+`r sprintf("%.1f%%", grp("B"))` (B): a gap of
+`r sprintf("%.1f", grp("B") - grp("A"))` percentage points, when
+the true capacity gap is 30 points (0.60 vs 0.90). The missing
+points are B's slow seeds still censored at day 14. An ANOVA on
+these percentages would test, precisely, the wrong estimand: a
+duration-dependent mixture of capacity and speed. Shorten the
+assay and it gets worse --- at day 7 the ranking by final
+percentage can even reverse, because A has nearly finished while
+B has barely started:
+
+```{r truncate}
+for (dur in c(7, 10, 14)) {
+  g <- GF_data(df[df$time <= dur, ], design = ~ treatment)
+  i <- GF_indices(g, method = "none")
+  cat("duration", dur, "d: grp A =",
+      round(i$summary$mean[i$summary$cell == "A" &
+                           i$summary$index == "grp"], 1),
+      "%  B =",
+      round(i$summary$mean[i$summary$cell == "B" &
+                           i$summary$index == "grp"], 1), "%\n")
+}
+```
+
+The seeds did not change; the estimand did. That is the whole
+argument against percentage + ANOVA as primary inference when the
+plateau is absent --- and the pre-flight above already warned that
+it is absent here.
+
+## Step 2: the time-to-event model
+
+`GF_tte()` orchestrates `drcte::drmte()` [@drcte; @onofri2022]
+with the declared design: parameters by cell, interval counts as
+the likelihood input, bootstrap resampling of units (or whole
+blocks) for intervals. It needs the `drcte` `Suggests`; without it
+the chunk is skipped gracefully.
+
+```{r tte, eval=has_drcte}
+fit <- GF_tte(gf, B = 99, seed = 1)
+fit
+GF_table(fit)[, c("cell", "estimand", "estimate", "ci_lower",
+                  "ci_upper", "ci_method", "flag")]
+```
+
+```{r read-tte, eval=has_drcte, echo=FALSE}
+est <- fit$estimands
+get <- function(cell, w) est$estimate[est$cell == cell &
+                                      est$estimand == w]
+```
+
+```{r prose-1, echo=FALSE, results='asis'}
+cat(if (has_drcte) sprintf("Against the truth: $\\hat d_A = %.3f$ (0.60), $\\hat d_B = %.3f$ (0.90), $\\hat e_A = %.2f$ d (4), $\\hat e_B = %.2f$ d (7). Capacity and speed are separated, as the percentage could not. But B carries the identifiability flag: the model curve at day 14 has reached less than 90%% of its plateau $d$, so $\\hat d_B$ is still partly an extrapolation and $P(14) = %.3f$ --- the model probability of germination by the last inspection --- is the honest estimand to headline for B, with $\\hat d_B$ reported as flagged. Extending the assay, not modelling harder, is what identifies $d$ (see the planning tools in v08).", get("A","d"), get("B","d"), get("A","e"), get("B","e"), get("B","P(14)")) else "The 'drcte' engine is not installed, so the model step was skipped; the percentage analysis above stands as the demonstration of what not to headline.")
+```
+
+The identifiability rule ($G(t_{end}) = P(t_{end})/\hat d \ge
+0.90$) was calibrated by simulation in the package's Phase 4: in
+2,092 cell-replicates, flagged cells had mean $|\hat d - d|$ of
+0.051 against 0.024 in identified cells, and
+$P(|\hat d - d| > 0.05)$ of 0.45 against 0.11. A flagged $d$ is
+not a failed fit; it is the assay telling you it ended too early
+for the question asked.
+
+**Interval limitation.** The default `GF_tte()` interval is
+bootstrap percentile, measured to undercover with few units
+(nominal 95%: 0.828 for $d$ in the Phase 4 CRD simulation, vs
+0.951 for the $t$-inflated interval). Migration of the default is
+a pending maintainer decision (it changes earlier numbers); use
+`GF_bootstrap(fit, method = "t")` for reported intervals (v08).
+
+```{r figure, eval=has_drcte, fig.cap="Model cumulative curves F(t) with plateau at d, observed unit curves and between-unit band."}
+GF_plot(fit)
+```
+
+## Step 3: an independent diagnostic
+
+`GF_tte_diag()` fits, via `survival`, the Turnbull nonparametric
+maximum likelihood estimator (model-free, but pooling units within
+cell) and a no-cure AFT model. The AFT has no never-germinating
+fraction, so its curve tends to 1 and it inflates median/scale
+when a real cure fraction exists --- which is exactly the
+diagnostic value: disagreement between the AFT median and the
+`GF_tte()` median $e$ signals the cure fraction the AFT cannot
+represent [@mcnair2012].
+
+```{r diag}
+dg <- GF_tte_diag(gf)
+dg
+GF_plot(dg)
+```
+
+## Removals, denominator, distributions
+
+Three declarations change the likelihood and must be reported:
+removed seeds (mouldy, damaged) as censored at removal (default),
+as non-germinated, or excluded (`removals=`); the denominator
+(seeds sown vs viable seeds, declared in `GF_data()`); and the
+event-time distribution (`dist = "loglogistic"` default,
+`"lognormal"`, `"weibull"`). None is a cosmetic choice: each
+redefines the estimand. Sensitivity to the removals rule is cheap
+to report and expensive to omit.
+
+## Common mistakes
+
+1. **Final percentage + ANOVA as primary inference** without a
+   plateau: tests a duration-dependent mixture, not capacity.
+2. **Deleting or zero-scoring the censored seeds.** They are the
+   `Inf` row; they carry the information that $d < 1$.
+3. **Headlining a flagged $\hat d$.** Report $P(t_{end})$ and say
+   the assay ended before identification.
+4. **Reading the no-cure AFT median as $e$.** Without a cure
+   fraction it estimates a different, inflated quantity.
+5. **Treating cumulative counts as independent points** (least
+   squares on cumulative curves, `GF_curve()`): descriptive only,
+   with its caveat printed.
+6. **Quoting percentile intervals as nominal.** See the limitation
+   above; prefer the $t$-inflated interval.
+
+## Reporting checklist
+
+- [ ] Inspection schedule, duration, denominator, removals rule.
+- [ ] Censoring fraction and plateau/identifiability flags from
+  `GF_preflight()` / `GF_tte()`.
+- [ ] Model: distribution, parameters by cell, engine (`drcte`
+  version), block handling.
+- [ ] Estimands $d$, $e$, $b$, $T_{10/50/90}$, $P(t)$ with
+  intervals, interval method, bootstrap context, $B$, `B.used`,
+  `B.failed`, seed.
+- [ ] Flagged cells: $P(t_{end})$ headlined instead of $\hat d$.
+- [ ] Diagnostic (Turnbull/AFT) agreement or disagreement stated.
+
+## References

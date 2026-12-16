@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1700" viewBox="0 0 1200 1700">
+<rect width="1200" height="1700" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1200" height="14" rx="0" fill="#D55E00" stroke="none" stroke-width="1"/>
+<text x="48" y="58" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="bold" text-anchor="start">INFOGRAFICO 11 / 24</text>
+<text x="1152" y="58" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#D55E00" font-weight="bold" text-anchor="end">Tempo-ate-evento</text>
+<text x="48" y="118" font-family="DejaVu Sans, sans-serif" font-size="37" fill="#1A1A1A" font-weight="bold" text-anchor="start">Remocoes de sementes: a regra importa</text>
+<text x="48" y="166" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#555555" font-weight="normal" text-anchor="start" font-style="italic">Censurar, contar como nao germinada ou excluir — vies medido</text>
+<line x1="48" y1="211" x2="1152" y2="211" stroke="#CCCCCC" stroke-width="2"/>
+<rect x="48" y="231" width="10" height="24" rx="0" fill="#D55E00" stroke="none" stroke-width="1"/>
+<text x="68" y="251" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#D55E00" font-weight="bold" text-anchor="start">VIES MEDIDO, NAO PRESUMIDO</text>
+<text x="48" y="317" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#1A1A1A" font-weight="normal" text-anchor="start">remocao censurada: |vies de d|</text>
+<rect x="478" y="295" width="564" height="34" rx="4" fill="#EEEEEE" stroke="none" stroke-width="1"/>
+<rect x="478" y="295" width="4" height="34" rx="4" fill="#009E73" stroke="none" stroke-width="1"/>
+<text x="1054" y="317" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#1A1A1A" font-weight="bold" text-anchor="start">0,0015</text>
+<text x="48" y="371" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#1A1A1A" font-weight="normal" text-anchor="start">mortas = nao germinadas: |vies de d|</text>
+<rect x="478" y="349" width="564" height="34" rx="4" fill="#EEEEEE" stroke="none" stroke-width="1"/>
+<rect x="478" y="349" width="4" height="34" rx="4" fill="#009E73" stroke="none" stroke-width="1"/>
+<text x="1054" y="371" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#1A1A1A" font-weight="bold" text-anchor="start">0,0015</text>
+<text x="48" y="425" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#1A1A1A" font-weight="normal" text-anchor="start">excluir do denominador: |vies de e|</text>
+<rect x="478" y="403" width="564" height="34" rx="4" fill="#EEEEEE" stroke="none" stroke-width="1"/>
+<rect x="478" y="403" width="354" height="34" rx="4" fill="#E69F00" stroke="none" stroke-width="1"/>
+<text x="1054" y="425" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#1A1A1A" font-weight="bold" text-anchor="start">0,1380</text>
+<text x="48" y="479" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#1A1A1A" font-weight="normal" text-anchor="start">remocao = nao germinada: |vies de d|</text>
+<rect x="478" y="457" width="564" height="34" rx="4" fill="#EEEEEE" stroke="none" stroke-width="1"/>
+<rect x="478" y="457" width="538" height="34" rx="4" fill="#D55E00" stroke="none" stroke-width="1"/>
+<text x="1054" y="479" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#1A1A1A" font-weight="bold" text-anchor="start">0,2100</text>
+<text x="48" y="533" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#1A1A1A" font-weight="normal" text-anchor="start">mortas censuradas: vies de d</text>
+<rect x="478" y="511" width="564" height="34" rx="4" fill="#EEEEEE" stroke="none" stroke-width="1"/>
+<rect x="478" y="511" width="385" height="34" rx="4" fill="#D55E00" stroke="none" stroke-width="1"/>
+<text x="1054" y="533" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#1A1A1A" font-weight="bold" text-anchor="start">0,1500</text>
+<circle cx="54" cy="581" r="5" fill="#D55E00"/>
+<text x="76" y="587" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">Padrao removals = &quot;censor&quot;: remocao nao-informativa vira censura a direita no intervalo</text>
+<text x="76" y="618" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">da remocao.</text>
+<circle cx="54" cy="649" r="5" fill="#D55E00"/>
+<text x="76" y="655" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">Semente morta identificada e outro caso: contar como nao germinada e o correto;</text>
+<text x="76" y="686" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">censurar infla d.</text>
+<circle cx="54" cy="717" r="5" fill="#D55E00"/>
+<text x="76" y="723" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">A escolha e declarada no argumento e registrada no objeto — o leitor sabe qual regra</text>
+<text x="76" y="754" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">gerou o numero.</text>
+<rect x="48" y="787" width="10" height="24" rx="0" fill="#D55E00" stroke="none" stroke-width="1"/>
+<text x="68" y="807" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#D55E00" font-weight="bold" text-anchor="start">NA BANCADA</text>
+<circle cx="54" cy="845" r="5" fill="#D55E00"/>
+<text x="76" y="851" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">Anote remocao com data e motivo: contaminada removida nao e o mesmo que morta</text>
+<text x="76" y="882" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">identificada.</text>
+<circle cx="54" cy="913" r="5" fill="#D55E00"/>
+<text x="76" y="919" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">Remocao informativa (so as piores saem) quebra qualquer regra — o registro permite</text>
+<text x="76" y="950" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">julgar.</text>
+<circle cx="54" cy="981" r="5" fill="#D55E00"/>
+<text x="76" y="987" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#1A1A1A" font-weight="normal" text-anchor="start">A fracao removida entra no relato (checklist, infografico 24).</text>
+<rect x="48" y="1020" width="10" height="24" rx="0" fill="#D55E00" stroke="none" stroke-width="1"/>
+<text x="68" y="1040" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#D55E00" font-weight="bold" text-anchor="start">FUNCOES RELACIONADAS</text>
+<rect x="48" y="1080" width="121" height="40" rx="8" fill="#FFFFFF" stroke="#D55E00" stroke-width="1.8"/>
+<text x="108" y="1107" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#D55E00" font-weight="bold" text-anchor="middle">GF_data()</text>
+<rect x="183" y="1080" width="111" height="40" rx="8" fill="#FFFFFF" stroke="#D55E00" stroke-width="1.8"/>
+<text x="238" y="1107" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#D55E00" font-weight="bold" text-anchor="middle">GF_tte()</text>
+<text x="48" y="1138" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="start">Ver tambem: infografico(s) 1, 24.</text>
+<rect x="48" y="1174" width="1104" height="94" rx="10" fill="#F7F7F7" stroke="#D55E00" stroke-width="2"/>
+<rect x="48" y="1174" width="10" height="94" rx="4" fill="#D55E00" stroke="none" stroke-width="1"/>
+<text x="80" y="1212" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="bold" text-anchor="start">Regra de remocao e decisao cientifica com vies quantificado, nao detalhe de</text>
+<text x="80" y="1241" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#1A1A1A" font-weight="bold" text-anchor="start">planilha.</text>
+<line x1="48" y1="1482" x2="1152" y2="1482" stroke="#CCCCCC" stroke-width="2"/>
+<rect x="48" y="1498" width="210" height="36" rx="8" fill="#009E73" stroke="none" stroke-width="1"/>
+<text x="153" y="1523" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#FFFFFF" font-weight="bold" text-anchor="middle">QUANTITATIVO</text>
+<text x="278" y="1523" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#555555" font-weight="normal" text-anchor="start">Numeros congelados dos relatorios das Fases 2-6; fonte abaixo e no catalogo.</text>
+<text x="48" y="1564" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#555555" font-weight="normal" text-anchor="start">Fonte: FASE3-relatorio.md secao 1 (spike B, R = 200 replicas): remocao nao-informativa censurada, vies de d -0,0015; excluir,</text>
+<text x="48" y="1584" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#555555" font-weight="normal" text-anchor="start">vies de e -0,138; nao germinada, vies de d -0,210. Mortas identificadas como nao germinadas: -0,0015.</text>
+<text x="48" y="1676" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#555555" font-weight="normal" text-anchor="start">germinaFlow 0.5.0 - GF_data(); GF_tte()</text>
+<text x="1152" y="1676" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#555555" font-weight="normal" text-anchor="end">2026-12-14</text>
+</svg>
