@@ -195,6 +195,11 @@ reporting checklist. The package also ships, under `inst/`:
   plus an HTML index and a catalog. Quantitative panels use only
   numbers frozen from the validation reports, with the source cited;
   schematic panels are marked as schematic.
+- **Dense English infographics**: 16 image panels in a seed palette
+  covering the exported `GF_` functions, with a 17-page atlas,
+  [`inst/infographics/image-en/atlas-infographics-image-en.pdf`](inst/infographics/image-en/atlas-infographics-image-en.pdf),
+  and alt texts in `inst/infographics/image-en/alt-texts.md`. Numbers
+  in these panels are schematic/illustrative.
 - **Cheatsheets**: eight thematic one-page sheets in
   `inst/cheatsheets/`.
 - **Cookbook**: 28 practical topics with executed evidence in
