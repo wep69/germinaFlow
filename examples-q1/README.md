@@ -1,8 +1,10 @@
-# germinaFlow 0.7.0 — Q1-style worked examples (staging)
+# germinaFlow 0.7.0 — Q1 worked examples
 
-Executed 2026-12-29 with R 4.6.2 and germinaFlow 0.7.0 (source tree via `pkgload::load_all()`). All data are **simulated with planted truth declared before estimation**; seeds are recorded in `examples-q1.R`. Estimates are reported as estimate [95% interval]; uncertainty is between experimental units (dishes/rolls), never between seeds within a unit. Palette A: `#17351F`, `#2E7D32`, `#7CB342`, `#F7F3E3`, `#E8A33D`.
+Executed with R 4.6.2 and germinaFlow 0.7.0 (source tree via `pkgload::load_all()`). All data are **simulated with planted truth declared before estimation**; seeds are recorded in `examples-q1.R`. Estimates are reported as estimate [95% interval]; uncertainty is between experimental units (dishes/rolls), never between seeds within a unit. Palette A: `#17351F`, `#2E7D32`, `#7CB342`, `#F7F3E3`, `#E8A33D`.
 
 **Status.** Examples 1-4 and 6 use exported functions only (19 exports in 0.7.0; Example 4 uses the new export `GF_bayes()`, Example 6 the new export `GF_wavelet()`). Example 5 is a cross-validation **workflow written in the script** -- germinaFlow 0.7.0 exports no cross-validation function. Examples 4 and 6 were re-executed against the exported wrappers in the 19-export validation.
+
+**What Q1 means here.** Q1 refers to the classification of the target journal (a Q1-classified journal), not to a quartile of the data: tables, figures and interpretation are written to that journal standard, with estimands named t25/T50/t75 and editorial style `style = "journal"`. 
 
 
 ## Example 1 — Complete basic sequence: dormancy-breaking (CRD)
@@ -17,7 +19,8 @@ pf  <- GF_preflight(gf)                     # plateau / censoring
 idx <- GF_indices(gf, method = "t")         # classical indices
 fit <- GF_tte(gf, dist = "lognormal", params_by = c("d", "e"),
               B = 199, seed = 11)           # interval-censored TTE
-cmp <- GF_compare(fit, estimands = c("d", "T50"), adjust = "holm")
+cmp <- GF_compare(fit, estimands = c("d", "T50"), adjust = "holm",
+                  letters = TRUE)  # Scott-Knott letters via ScottKnottX
 GF_table(fit); GF_plot(fit); GF_plot(cmp)
 ```
 
@@ -27,28 +30,28 @@ GF_table(fit); GF_plot(fit); GF_plot(cmp)
 
 **Table 1. Example 1: interval-censored time-to-event estimands by treatment (log-normal model, common shape).**
 
-| Cell | Estimand | Planted truth | Estimate [95% CI] | n units | Flag |
-|---|---|---|---|---|---|
-| control | d | 0.350 | 0.351 [0.302, 0.403] | 8 |  |
-| control | e | 7.000 | 6.902 [6.394, 7.450] | 8 |  |
-| control | T25 | 5.528 | 5.510 [5.087, 5.968] | 8 |  |
-| control | T50 | 7.000 | 6.902 [6.394, 7.450] | 8 |  |
-| control | T75 | 8.864 | 8.646 [8.013, 9.329] | 8 |  |
-| control | P(14) | 0.342 | 0.345 [0.296, 0.398] | 8 |  |
-| scarified | d | 0.850 | 0.843 [0.795, 0.881] | 8 |  |
-| scarified | e | 4.000 | 3.873 [3.728, 4.023] | 8 |  |
-| scarified | T25 | 3.159 | 3.092 [2.992, 3.194] | 8 |  |
-| scarified | T50 | 4.000 | 3.873 [3.728, 4.023] | 8 |  |
-| scarified | T75 | 5.065 | 4.851 [4.624, 5.090] | 8 |  |
-| scarified | P(14) | 0.850 | 0.842 [0.795, 0.881] | 8 |  |
-| GA | d | 0.650 | 0.635 [0.594, 0.675] | 8 |  |
-| GA | e | 5.000 | 4.695 [4.421, 4.987] | 8 |  |
-| GA | T25 | 3.949 | 3.748 [3.529, 3.981] | 8 |  |
-| GA | T50 | 5.000 | 4.695 [4.421, 4.987] | 8 |  |
-| GA | T75 | 6.331 | 5.882 [5.516, 6.272] | 8 |  |
-| GA | P(14) | 0.649 | 0.635 [0.594, 0.675] | 8 |  |
+| Cell | Estimand | Planted truth | Estimate [95% CI] | n units | SK letter | Flag |
+|---|---|---|---|---|---|---|
+| control | d | 0.350 | 0.351 [0.302, 0.403] | 8 | c |  |
+| control | e | 7.000 | 6.902 [6.394, 7.450] | 8 |  |  |
+| control | T25 | 5.528 | 5.510 [5.087, 5.968] | 8 |  |  |
+| control | T50 | 7.000 | 6.902 [6.394, 7.450] | 8 | c |  |
+| control | T75 | 8.864 | 8.646 [8.013, 9.329] | 8 |  |  |
+| control | P(14) | 0.342 | 0.345 [0.296, 0.398] | 8 |  |  |
+| scarified | d | 0.850 | 0.843 [0.795, 0.881] | 8 | a |  |
+| scarified | e | 4.000 | 3.873 [3.728, 4.023] | 8 |  |  |
+| scarified | T25 | 3.159 | 3.092 [2.992, 3.194] | 8 |  |  |
+| scarified | T50 | 4.000 | 3.873 [3.728, 4.023] | 8 | a |  |
+| scarified | T75 | 5.065 | 4.851 [4.624, 5.090] | 8 |  |  |
+| scarified | P(14) | 0.850 | 0.842 [0.795, 0.881] | 8 |  |  |
+| GA | d | 0.650 | 0.635 [0.594, 0.675] | 8 | b |  |
+| GA | e | 5.000 | 4.695 [4.421, 4.987] | 8 |  |  |
+| GA | T25 | 3.949 | 3.748 [3.529, 3.981] | 8 |  |  |
+| GA | T50 | 5.000 | 4.695 [4.421, 4.987] | 8 | b |  |
+| GA | T75 | 6.331 | 5.882 [5.516, 6.272] | 8 |  |  |
+| GA | P(14) | 0.649 | 0.635 [0.594, 0.675] | 8 |  |  |
 
-*Note.* d = germinable fraction; e = T50 = median time of the germinable fraction (days); P(14) = absolute proportion germinated by day 14. Intervals: t-inflated bootstrap SD resampling dishes (B = 199). The Figure 1 curve band is a pointwise bootstrap PERCENTILE band from the same refits, not this t-inflated interval. Flags from GF_table(): none.
+*Note.* d = germinable fraction; e = T50 = median time of the germinable fraction (days); P(14) = absolute proportion germinated by day 14. Intervals: t-inflated bootstrap SD resampling dishes (B = 199). The Figure 1 curve band is a pointwise bootstrap PERCENTILE band from the same refits, not this t-inflated interval. SK letter: Scott-Knott grouping letters for d and T50 only, computed by ScottKnottX::SK_estimands() (published development version 0.4.0.9001) from the same bootstrap theta/vcov, via GF_compare(letters = TRUE); for d 'a' is the largest germinable fraction, for T50 'a' is the fastest (smallest median). Cells sharing a letter were not separated by the partition; letters summarise, intervals govern. Flags from GF_table(): none.
 
 **Table 2. Example 1: pairwise contrasts (family: 3 pairs x 2 estimands, Holm).**
 
@@ -68,6 +71,8 @@ GF_table(fit); GF_plot(fit); GF_plot(cmp)
 **Figure 1.** Top: log-normal TTE curves F(t) plateauing at d (thick line = model, points = observed cell means, thin lines = dishes; colours control #17351F, scarified #2E7D32, GA #7CB342, with shape/linetype redundancy). Shaded band: pointwise 95% bootstrap PERCENTILE band from B = 199 dish refits -- a different interval construction from the t-inflated intervals in Tables 1-2, declared here rather than silently mixed. Bottom: primary contrasts (d odds ratio #2E7D32, T50 ratio #E8A33D, log scale) with nominal per-contrast 95% t whiskers, UNADJUSTED for multiplicity; annotated p_adj is Holm-adjusted (family of 6) and equals 0.060 throughout, the attainable floor at this B.
 
 **Interpretation vs planted truth.** Estimated d was 0.351 [0.302, 0.403] (control, truth 0.35), 0.843 [0.795, 0.881] (scarified, truth 0.85) and 0.635 [0.594, 0.675] (GA, truth 0.65); estimated T50 was 6.90 [6.39, 7.45] d, 3.87 [3.73, 4.02] d and 4.70 [4.42, 4.99] d against truths of 7, 4 and 5 d. The planted ordering (scarified > GA > control in capacity; scarified fastest) is recovered in every point estimate, and every nominal per-contrast 95% CI (unadjusted) excludes the null. Formally, however, NO contrast is significant after Holm adjustment over the declared family of 6: every raw bootstrap p is at its resolution floor 2/(B+1) = 0.010 (B = 199; no replicate crossed the null), so every Holm p = 0.060 > 0.05. That is a Monte Carlo resolution limit, not evidence against the effects -- at B = 199 this family cannot produce a Holm p below 0.060 however strong the effects; a confirmatory run needs B >= 240 (in practice >= 999). P(14) is germination *by day 14*, not capacity: it is not comparable with assays of a different duration.
+
+**Scott-Knott letters (Table 1).** Via ScottKnottX::SK_estimands() the partition gave, for d, control 'c', scarified 'a', GA 'b' ('a' = largest germinable fraction) and, for T50, control 'c', scarified 'a', GA 'b' ('a' = fastest). Letters are a grouping summary of the same bootstrap theta/vcov; they do not override the Holm resolution limit above, and the intervals remain authoritative.
 
 **Limitations.** One simulated assay: recovery here does not prove coverage (that needs a simulation study). Common shape b across cells was declared (`params_by = c("d", "e")`); if uniformity differs by treatment, T25/T75 inherit that restriction. d is only identified because the curves plateau before day 14 — see the GF_table() flag column and `GF_tte_diag()` for the model-free check.
 

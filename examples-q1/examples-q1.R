@@ -1,5 +1,6 @@
 #!/usr/bin/env Rscript
-# germinaFlow 0.7.0 -- Q1-style worked examples (STAGING, English)
+# germinaFlow 0.7.0 -- Q1 worked examples (English)
+# Q1 here means the classification of the target journal, not a quartile.
 # =====================================================================
 # Six executed examples with PLANTED TRUTH declared before estimation.
 # Every number in README.md / tables is generated here from fitted
@@ -50,7 +51,7 @@ globalCallingHandlers(warning = function(cn) {
   invokeRestart("muffleWarning")
 })
 
-## Palette A (declared for this staging series) -----------------------
+## Palette A (declared for this series) -------------------------------
 palA <- c(dark = "#17351F", green = "#2E7D32", light = "#7CB342",
            cream = "#F7F3E3", amber = "#E8A33D")
 pal_series <- unname(palA[c("dark", "green", "light", "amber")])
@@ -188,9 +189,9 @@ capture_warn <- function(example, expr) {
 
 readme <- character()
 add <- function(...) readme <<- c(readme, ..., "")
-add("# germinaFlow 0.7.0 — Q1-style worked examples (staging)",
+add("# germinaFlow 0.7.0 — Q1 worked examples",
     "",
-    sprintf(paste0("Executed %s with R %s and germinaFlow %s ",
+    sprintf(paste0("Executed with R %s and germinaFlow %s ",
                    "(source tree via `pkgload::load_all()`). ",
                    "All data are **simulated with planted truth ",
                    "declared before estimation**; seeds are recorded ",
@@ -198,7 +199,6 @@ add("# germinaFlow 0.7.0 — Q1-style worked examples (staging)",
                    "estimate [95%% interval]; uncertainty is between ",
                    "experimental units (dishes/rolls), never between ",
                    "seeds within a unit. Palette A: `%s`."),
-            format(Sys.Date(), "%Y-%m-%d"),
             getRversion(), as.character(utils::packageVersion("germinaFlow")),
             paste(palA, collapse = "`, `")),
     "",
@@ -208,6 +208,12 @@ add("# germinaFlow 0.7.0 — Q1-style worked examples (staging)",
            "Example 5 is a cross-validation **workflow written in ",
            "the script** -- germinaFlow 0.7.0 exports no ",
            "cross-validation function. Examples 4 and 6 were re-executed against the exported wrappers in the 19-export validation."),
+    "",
+    paste0("**What Q1 means here.** Q1 refers to the classification ",
+           "of the target journal (a Q1-classified journal), not to ",
+           "a quartile of the data: tables, figures and interpretation ",
+           "are written to that journal standard, with estimands named ",
+           "t25/T50/t75 and editorial style `style = \"journal\"`. "),
     "")
 
 ## =====================================================================
@@ -232,7 +238,15 @@ fit1 <- capture_warn("ex1", GF_tte(gf1, dist = "lognormal",
                                    params_by = c("d", "e"),
                                    B = 199, seed = 11))
 cmp1 <- capture_warn("ex1", GF_compare(fit1, estimands = c("d", "T50"),
-                                       adjust = "holm"))
+                                       adjust = "holm", letters = TRUE))
+## Scott-Knott letters via ScottKnottX::SK_estimands() (published dev
+## 0.4.0.9001); stop rather than publish without them.
+stopifnot(!is.null(cmp1$letters), !is.null(cmp1$letters$d),
+          !is.null(cmp1$letters$T50))
+letters1 <- list(d = cmp1$letters$d$letters,
+                 T50 = cmp1$letters$T50$letters)
+cat("Example 1 letters d:", paste(names(letters1$d), letters1$d), "\n")
+cat("Example 1 letters T50:", paste(names(letters1$T50), letters1$T50), "\n")
 tab1 <- GF_table(fit1, estimands = c("d", "e", "T25", "T50", "T75",
                                      "P(14)"))
 truth_est1 <- function(cell, estimand) {
@@ -248,6 +262,10 @@ disp1 <- data.frame(
   `Estimate [95% CI]` = ci_fmt(tab1$estimate, tab1$ci_lower,
                                tab1$ci_upper),
   `n units` = tab1$n_units,
+  `SK letter` = mapply(function(cell, est)
+    if (est %in% names(letters1) && cell %in% names(letters1[[est]]))
+      unname(letters1[[est]][[cell]]) else "",
+    tab1$cell, tab1$estimand),
   Flag = ifelse(nzchar(tab1$flag), "see note", ""),
   check.names = FALSE, stringsAsFactors = FALSE)
 for (i in seq_len(nrow(tab1)))
@@ -264,7 +282,15 @@ md1 <- write_table(
          "germinated by day 14. Intervals: t-inflated bootstrap SD ",
          "resampling dishes (B = 199). The Figure 1 curve band is a ",
          "pointwise bootstrap PERCENTILE band from the same refits, ",
-         "not this t-inflated interval. Flags from GF_table(): ",
+         "refits, not this t-inflated interval. SK letter: Scott-Knott ",
+         "grouping letters for d and T50 only, computed by ",
+         "ScottKnottX::SK_estimands() (published development version ",
+         "0.4.0.9001) from the same bootstrap theta/vcov, via ",
+         "GF_compare(letters = TRUE); for d 'a' is the largest ",
+         "germinable fraction, for T50 'a' is the fastest (smallest ",
+         "median). Cells sharing a letter were not separated by the ",
+         "partition; letters summarise, intervals govern. ",
+         "Flags from GF_table(): ",
          paste(unique(tab1$flag[nzchar(tab1$flag)]), collapse = " | "),
          if (!any(nzchar(tab1$flag))) "none." else ""))
 ct1 <- cmp1$contrasts
@@ -387,7 +413,8 @@ add("## Example 1 — Complete basic sequence: dormancy-breaking (CRD)",
     "idx <- GF_indices(gf, method = \"t\")         # classical indices",
     "fit <- GF_tte(gf, dist = \"lognormal\", params_by = c(\"d\", \"e\"),",
     "              B = 199, seed = 11)           # interval-censored TTE",
-    "cmp <- GF_compare(fit, estimands = c(\"d\", \"T50\"), adjust = \"holm\")",
+    "cmp <- GF_compare(fit, estimands = c(\"d\", \"T50\"), adjust = \"holm\",",
+    "                  letters = TRUE)  # Scott-Knott letters via ScottKnottX",
     "GF_table(fit); GF_plot(fit); GF_plot(cmp)",
     "```",
     "",
@@ -477,6 +504,18 @@ add("## Example 1 — Complete basic sequence: dormancy-breaking (CRD)",
             truth1$control$med, truth1$scarified$med, truth1$GA$med,
             cmp1$family$n_contrasts, p_floor1, B1, holm_floor1, B1,
             holm_floor1),
+    "",
+    sprintf(paste0("**Scott-Knott letters (Table 1).** Via ",
+                   "ScottKnottX::SK_estimands() the partition gave, for ",
+                   "d, control '%s', scarified '%s', GA '%s' ('a' = ",
+                   "largest germinable fraction) and, for T50, control ",
+                   "'%s', scarified '%s', GA '%s' ('a' = fastest). ",
+                   "Letters are a grouping summary of the same bootstrap ",
+                   "theta/vcov; they do not override the Holm resolution ",
+                   "limit above, and the intervals remain authoritative."),
+            letters1$d[["control"]], letters1$d[["scarified"]],
+            letters1$d[["GA"]], letters1$T50[["control"]],
+            letters1$T50[["scarified"]], letters1$T50[["GA"]]),
     "",
     paste0("**Limitations.** One simulated assay: recovery here does ",
            "not prove coverage (that needs a simulation study). ",
@@ -1374,7 +1413,7 @@ md6 <- write_table(
          "Arrows/contour only inside the cone of influence (COI); ",
          "grey shading marks outside-COI cells in both surface ",
          "panels. Association is not a causal effect."))
-# --- Figure truthfulness fixes (staging-level, declared) -----------
+# --- Figure truthfulness fixes (declared) ---------------------------
 # The GF_wavelet() figure builder builds the surface ramps from `color` but
 # hard-codes Okabe-Ito blue (#0072B2) for panel 1 bars and panel 4
 # line/points, and its COI grey (alpha 0.45) is barely visible over
