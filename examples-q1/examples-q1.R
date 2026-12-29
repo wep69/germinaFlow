@@ -1304,14 +1304,16 @@ envelope6 <- 26 * stats::dlnorm(tt6, log(40), 0.45) /
   max(stats::dlnorm(tt6, log(40), 0.45))
 lambda6 <- envelope6 * (1 + 0.55 * sin(2 * pi * (tt6 - lag6) /
                                          (period6 / dt6)))
-incr6 <- stats::rpois(n6, pmax(lambda6, 0.05))
+units6 <- t(replicate(8, stats::rpois(n6, pmax(lambda6, 0.05) / 8)))
+incr6 <- colSums(units6)  # 8 dishes; unit_series enables unit bootstrap
 # Exported GF_wavelet() (new in 0.7.0); four-panel figure assumed in
 # $figure when figure = TRUE -- confirm on re-run (see note above).
 wav6 <- GF_wavelet(
   incr6, driver = driver6, dt = dt6, unit = "days",
   input = "increments", null = "ar1", contour = TRUE,
   n_surrogates = 199L, seed = 20270103L, color = palA[["green"]],
-  phase_min_coherence = 0.5, figure = TRUE)
+  phase_min_coherence = 0.5, figure = TRUE, ci = TRUE, B_ci = 399L,
+  ci_band = c(2, 8), unit_series = units6)
 fig6 <- wav6$figure
 coi6 <- wav6$cwt$coi_valid
 rsq6 <- wav6$coherence$rsq
@@ -1365,7 +1367,14 @@ disp6 <- data.frame(
                sprintf("%s (median over COI %s)",
                        fmt(contour_at_max6), fmt(contour_med6)),
                sprintf("%s of COI cells", pct(mean(sig6[coi6])))),
-  `95% interval` = rep("— (none returned; see note)", 9),
+  `95% interval` = c("— (planted constant)",
+    sprintf("[%s, %s] days", fmt(wav6$ci$table$ci_lower[1], 2), fmt(wav6$ci$table$ci_upper[1], 2)),
+    sprintf("[%s, %s]", fmt(wav6$ci$table$ci_lower[2]), fmt(wav6$ci$table$ci_upper[2])),
+    sprintf("[%s, %s] days", fmt(wav6$ci$table$ci_lower[3], 2), fmt(wav6$ci$table$ci_upper[3], 2)),
+    "— (location, not an estimand)",
+    sprintf("[%s, %s] (at peak scale)", fmt(wav6$ci$table$ci_lower[5]), fmt(wav6$ci$table$ci_upper[5])),
+    sprintf("[%s, %s] days (at peak scale)", fmt(wav6$ci$table$ci_lower[6], 2), fmt(wav6$ci$table$ci_upper[6], 2)),
+    "— (null quantile)", "— (share)"),
   check.names = FALSE, stringsAsFactors = FALSE)
 add_audit("ex6_wavelet", "global_peak_period_days",
           "(increments)", period6, peak6,
@@ -1403,10 +1412,12 @@ md6 <- write_table(
   paste0("GF_wavelet() is exported in germinaFlow 0.7.0 (new ",
          "export). Morlet (omega0 = 6) CWT on increments ",
          "(never the cumulative curve), dt = 0.25 d, 96 intervals. ",
-         "No confidence/credible interval is returned by the module ",
-         "for peak period, coherence, phase or lead, hence the ",
-         "interval column is explicitly empty rather than omitted; ",
-         "uncertainty is expressed only through the pointwise 95% ",
+         "95% intervals are whole-dish (experimental-unit) bootstrap ",
+         "CIs (B = 399, t-inflated percentile; GF_wavelet(ci = TRUE, ",
+         "unit_series = units)); phase/lead intervals are at the ",
+         "peak scale. Lead intervals undercover with few units ",
+         "(calibration 0.850 at nominal 95%, 8 units). Contour ",
+         "uncertainty is the pointwise 95% ",
          "AR(1) surrogate contour (199 surrogates, seed recorded), ",
          "with no family-wise correction. Phase converts to days ",
          "as lead = -phase/(2*pi)*period at the maximum. ",

@@ -85,7 +85,8 @@ test_that("GF_wavelet() public wrapper: figure on/off, print, exports", {
   expect_identical(names(formals(GF_wavelet)),
                    c("increments", "driver", "dt", "unit", "input",
                      "null", "contour", "n_surrogates", "seed", "color",
-                     "phase_min_coherence", "max_arrows", "figure"))
+                     "phase_min_coherence", "max_arrows", "figure", "ci", "B_ci",
+                     "ci_level", "ci_band", "block_length", "unit_series"))
   d <- gf_wavelet_planted()
   w0 <- GF_wavelet(d$inc, d$driver, dt = 1, unit = "hours",
                    figure = FALSE)
@@ -103,4 +104,21 @@ test_that("GF_wavelet() public wrapper: figure on/off, print, exports", {
   expect_true(all(vapply(w$figure$panels, inherits, logical(1),
                          "ggplot")))
   expect_output(print(w), "Four-panel figure")
+})
+
+test_that("GF_wavelet(ci=TRUE): block and unit bootstrap CIs", {
+  skip_if_not_installed("S7")
+  d <- gf_wavelet_planted()
+  w <- GF_wavelet(d$inc, d$driver, dt = 1, figure = FALSE, ci = TRUE,
+                  B_ci = 99, seed = 1)
+  expect_true(all(c("peak_period", "max_coherence", "lead_at_peak") %in%
+                    w$ci$table$estimand))
+  expect_true(all(w$ci$table$ci_lower <= w$ci$table$ci_upper))
+  expect_match(w$ci$method, "moving-block")
+  units <- t(replicate(6, rpois(length(d$inc), pmax(d$inc, 0.1))))
+  w2 <- GF_wavelet(colSums(units), d$driver, dt = 1, figure = FALSE,
+                   ci = TRUE, B_ci = 99, seed = 1, unit_series = units)
+  expect_match(w2$ci$method, "experimental-unit")
+  expect_error(GF_wavelet(d$inc, figure = FALSE, ci = TRUE, B_ci = 10),
+               "B_ci")
 })

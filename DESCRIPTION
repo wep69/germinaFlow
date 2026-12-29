@@ -1,6 +1,6 @@
 Package: germinaFlow
 Type: Package
-Version: 0.7.0
+Version: 0.7.0.9001
 Date: 2026-12-28
 Title: Germination Assays with Declared Experimental Design
 Description: Design-aware analysis of seed germination, emergence and

@@ -273,6 +273,124 @@ gf_wavelet <- function(increments, driver = NULL, dt = 1,
   out
 }
 
+
+#' Wavelet estimands for bootstrap CIs
+#' @keywords internal
+#' @noRd
+gf_wavelet_estimands <- function(increments, driver, dt, band,
+                                 fixed_period = NULL) {
+  cx <- gf_cwt_morlet(increments, dt = dt)
+  glob <- rowMeans(ifelse(cx$coi_valid, cx$power, NA), na.rm = TRUE)
+  peak <- cx$periods[which.max(glob)]
+  out <- c(peak_period = peak, max_coherence = NA_real_,
+           period_at_max = NA_real_, coherence_at_peak = NA_real_,
+           phase_at_peak = NA_real_, lead_at_peak = NA_real_)
+  if (!is.null(driver)) {
+    cy <- gf_cwt_morlet(driver, dt = dt)
+    coh <- gf_wavelet_coherence(cx, cy)
+    rsq <- coh$rsq; rsq[!cx$coi_valid] <- NA_real_
+    if (!is.null(band)) rsq[cx$periods < band[1] | cx$periods > band[2], ] <- NA_real_
+    if (any(is.finite(rsq))) {
+      ij <- which(rsq == max(rsq, na.rm = TRUE), arr.ind = TRUE)[1, ]
+      out["max_coherence"] <- rsq[ij[1], ij[2]]
+      out["period_at_max"] <- cx$periods[ij[1]]
+    }
+    ## Phase/lead at the (fixed) peak scale: coherence-weighted
+    ## circular mean over COI cells within +-0.25 log2 period of the
+    ## peak scale -- stable under resampling, unlike the single
+    ## maximum cell, whose time location is not resampling-invariant.
+    fp <- if (is.null(fixed_period)) peak else fixed_period
+    sel <- cx$coi_valid & abs(log2(cx$periods / fp)) <= 0.25
+    if (any(sel)) {
+      w <- coh$rsq[sel]; ph <- coh$phase[sel]
+      out["coherence_at_peak"] <- mean(w)
+      out["phase_at_peak"] <- atan2(sum(w * sin(ph)), sum(w * cos(ph)))
+      out["lead_at_peak"] <- -out["phase_at_peak"] / (2 * pi) * fp
+    }
+  }
+  out
+}
+
+#' Bootstrap CIs for wavelet estimands
+#'
+#' Circular moving-block bootstrap resampling increments and driver
+#' jointly (same blocks), preserving their phase relation; or, when
+#' `unit_series` (units x time matrix) is supplied, resampling whole
+#' experimental units with replacement and analysing the unit mean
+#' (driver fixed). Percentile intervals. Peak period is discrete on
+#' the period grid, so its interval is a grid interval.
+#' @keywords internal
+#' @noRd
+gf_wavelet_ci <- function(increments, driver, dt, band = NULL,
+                          B = 199L, level = 0.95, seed = 20261228L,
+                          block_length = NULL, unit_series = NULL) {
+  if (B < 99L) stop("`B_ci` >= 99 for bootstrap CIs.", call. = FALSE)
+  if (level <= 0 || level >= 1) stop("`ci_level` in (0, 1).", call. = FALSE)
+  if (!is.null(band) && (length(band) != 2L || band[1] <= 0 || band[2] <= band[1]))
+    stop("`ci_band` must be c(lower, upper) periods, lower < upper.", call. = FALSE)
+  n <- length(increments)
+  method <- "circular moving-block bootstrap (increments+driver jointly)"
+  if (!is.null(unit_series)) {
+    unit_series <- as.matrix(unit_series)
+    if (ncol(unit_series) != n || nrow(unit_series) < 3L || anyNA(unit_series))
+      stop("`unit_series` must be a units x time matrix with ",
+           ">= 3 units and one column per interval.", call. = FALSE)
+    method <- paste0("experimental-unit bootstrap (whole units, driver ",
+                   "fixed; percentile interval t-inflated, df = units - 1)")
+  } else if (is.null(block_length)) {
+    block_length <- max(4L, round(n^(1/3)) * 2L)
+  }
+  if (is.null(unit_series) &&
+      (block_length < 2L || block_length > n))
+    stop("`block_length` in [2, length(increments)].", call. = FALSE)
+  est <- gf_wavelet_estimands(increments, driver, dt, band)
+  old <- if (exists(".Random.seed", envir = .GlobalEnv))
+    get(".Random.seed", envir = .GlobalEnv) else NULL
+  on.exit(if (!is.null(old)) assign(".Random.seed", old, envir = .GlobalEnv),
+          add = TRUE)
+  set.seed(seed)
+  reps <- matrix(NA_real_, B, length(est), dimnames = list(NULL, names(est)))
+  failed <- 0L
+  for (b in seq_len(B)) {
+    rb <- tryCatch({
+      if (!is.null(unit_series)) {
+        idx <- sample.int(nrow(unit_series), replace = TRUE)
+        inc_b <- colMeans(unit_series[idx, , drop = FALSE]); drv_b <- driver
+      } else {
+        starts <- sample.int(n, ceiling(n / block_length), replace = TRUE)
+        idx <- as.integer(unlist(lapply(starts, function(st)
+          ((st - 1L + seq_len(block_length) - 1L) %% n) + 1L)))[seq_len(n)]
+        inc_b <- increments[idx]
+        drv_b <- if (is.null(driver)) NULL else driver[idx]
+      }
+      if (stats::sd(inc_b) == 0) stop("constant replicate")
+      gf_wavelet_estimands(inc_b, drv_b, dt, band,
+                                 fixed_period = est[["peak_period"]])
+    }, error = function(e) NULL)
+    if (is.null(rb)) failed <- failed + 1L else reps[b, ] <- rb
+  }
+  a <- (1 - level) / 2
+  lo <- apply(reps, 2, stats::quantile, a, na.rm = TRUE, names = FALSE)
+  hi <- apply(reps, 2, stats::quantile, 1 - a, na.rm = TRUE, names = FALSE)
+  if (!is.null(unit_series)) {  # t-inflation, as in GF_indices/GF_tte
+    infl <- stats::qt(1 - a, df = nrow(unit_series) - 1L) /
+      stats::qnorm(1 - a)
+    lo <- est - (est - lo) * infl; hi <- est + (hi - est) * infl
+    lo[names(est) == "max_coherence"] <-
+      pmax(lo[names(est) == "max_coherence"], 0)
+    hi[names(est) == "max_coherence"] <-
+      pmin(hi[names(est) == "max_coherence"], 1)
+  }
+  tab <- data.frame(
+    estimand = names(est), estimate = unname(est),
+    ci_lower = lo, ci_upper = hi,
+    B = B, B_failed = failed, level = level,
+    row.names = NULL, stringsAsFactors = FALSE)
+  list(table = tab, replicates = reps, method = method,
+       block_length = if (is.null(unit_series)) block_length else NA_integer_,
+       band = band, seed = seed)
+}
+
 #' Four-panel standard wavelet figure (ggplot2 >= 4.0.5 + S7 spec)
 #' @keywords internal
 #' @noRd
@@ -527,6 +645,24 @@ gf_wavelet_save <- function(fig, file, width = 10, height = 7.5,
 #'   arrows to be drawn inside the COI (default 0.5).
 #' @param max_arrows Maximum number of phase arrows drawn
 #'   (default 400).
+#' @param ci If \code{TRUE}, add bootstrap confidence intervals
+#'   (\code{$ci}) for the global-spectrum peak period and, with a
+#'   driver, max coherence inside the COI (in \code{ci_band} when
+#'   declared), its period, phase and implied lead. Circular
+#'   moving-block bootstrap resampling increments and driver jointly
+#'   (same blocks, phase preserved), or whole experimental units when
+#'   \code{unit_series} is supplied. Percentile intervals; the peak
+#'   period interval is on the discrete period grid. Default
+#'   \code{FALSE} (0.7.0 behaviour).
+#' @param B_ci Bootstrap replicates for \code{ci} (>= 99; default 199).
+#' @param ci_level Confidence level (default 0.95).
+#' @param ci_band Optional declared period band \code{c(lower, upper)}
+#'   (in \code{unit}s) restricting the max-coherence estimand.
+#' @param block_length Moving-block length in intervals; default
+#'   \code{max(4, 2 * round(n^(1/3)))}.
+#' @param unit_series Optional units x time matrix of per-unit
+#'   increments; when supplied, whole units are resampled and the
+#'   unit mean analysed (driver fixed) instead of time blocks.
 #' @param figure If \code{TRUE} (default), build the four-panel
 #'   figure and return it as \code{$figure}; if \code{FALSE},
 #'   \code{$figure} is \code{NULL} and no \pkg{ggplot2} version
@@ -541,6 +677,7 @@ gf_wavelet_save <- function(fig, file, width = 10, height = 7.5,
 #'   (pointwise 95\% level under the named null, or \code{NULL}),
 #'   \code{provenance} (mother, period range, padding, COI, null,
 #'   seed, phase convention, colour, exploratory flag) and
+#'   \code{ci} (bootstrap CI table/replicates/method, or \code{NULL}),
 #'   \code{figure} (a \code{germinaFlow_wavelet_figure} with four
 #'   \pkg{ggplot2} \code{panels}, \code{alt_text} and
 #'   \code{peak_period}, or \code{NULL} when \code{figure = FALSE}).
@@ -578,7 +715,9 @@ GF_wavelet <- function(increments, driver = NULL, dt = 1,
                        contour = FALSE, n_surrogates = 199L,
                        seed = 20261228L, color = NULL,
                        phase_min_coherence = 0.5, max_arrows = 400L,
-                       figure = TRUE) {
+                       figure = TRUE, ci = FALSE, B_ci = 199L,
+                       ci_level = 0.95, ci_band = NULL,
+                       block_length = NULL, unit_series = NULL) {
   if (!is.logical(figure) || length(figure) != 1L || is.na(figure))
     stop("`figure` must be TRUE or FALSE.", call. = FALSE)
   out <- gf_wavelet(increments, driver = driver, dt = dt, unit = unit,
@@ -587,6 +726,12 @@ GF_wavelet <- function(increments, driver = NULL, dt = 1,
                     color = color,
                     phase_min_coherence = phase_min_coherence,
                     max_arrows = max_arrows)
+  out["ci"] <- list(if (isTRUE(ci))
+    gf_wavelet_ci(increments, driver, dt, band = ci_band, B = B_ci,
+                  level = ci_level, seed = seed,
+                  block_length = block_length,
+                  unit_series = unit_series) else NULL)
+  if (isTRUE(ci)) out$provenance$ci <- out$ci$method
   out["figure"] <- list(if (figure) gf_wavelet_plot(out, color = color)
                         else NULL)
   out
@@ -609,6 +754,13 @@ print.germinaFlow_wavelet <- function(x, ...) {
                 "pointwise 95% (named null)"))
   if (isTRUE(x$descriptive))
     cat("  DESCRIPTIVE ONLY: fewer than 32 intervals.\n")
+  if (!is.null(x$ci)) {
+    cat(sprintf("  bootstrap CIs (%s, B = %d):\n", x$ci$method, x$ci$table$B[1]))
+    for (i in seq_len(nrow(x$ci$table)))
+      cat(sprintf("    %s = %g [%g, %g]\n", x$ci$table$estimand[i],
+                  x$ci$table$estimate[i], x$ci$table$ci_lower[i],
+                  x$ci$table$ci_upper[i]))
+  }
   cat(sprintf("  colour: %s\n", x$provenance$colour))
   cat(if (!is.null(x$figure))
     "  Four-panel figure in $figure (print(x$figure) to draw).\n"

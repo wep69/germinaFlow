@@ -17,7 +17,13 @@ GF_wavelet(
   color = NULL,
   phase_min_coherence = 0.5,
   max_arrows = 400L,
-  figure = TRUE
+  figure = TRUE,
+  ci = FALSE,
+  B_ci = 199L,
+  ci_level = 0.95,
+  ci_band = NULL,
+  block_length = NULL,
+  unit_series = NULL
 )
 }
 \arguments{
@@ -65,6 +71,30 @@ arrows to be drawn inside the COI (default 0.5).}
 figure and return it as \code{$figure}; if \code{FALSE},
 \code{$figure} is \code{NULL} and no \pkg{ggplot2} version
 check is made.}
+
+\item{ci}{If \code{TRUE}, add bootstrap confidence intervals
+(\code{$ci}) for the global-spectrum peak period and, with a
+driver, max coherence inside the COI (in \code{ci_band} when
+declared), its period, phase and implied lead. Circular
+moving-block bootstrap resampling increments and driver jointly
+(same blocks, phase preserved), or whole experimental units when
+\code{unit_series} is supplied. Percentile intervals; the peak
+period interval is on the discrete period grid. Default
+\code{FALSE} (0.7.0 behaviour).}
+
+\item{B_ci}{Bootstrap replicates for \code{ci} (>= 99; default 199).}
+
+\item{ci_level}{Confidence level (default 0.95).}
+
+\item{ci_band}{Optional declared period band \code{c(lower, upper)}
+(in \code{unit}s) restricting the max-coherence estimand.}
+
+\item{block_length}{Moving-block length in intervals; default
+\code{max(4, 2 * round(n^(1/3)))}.}
+
+\item{unit_series}{Optional units x time matrix of per-unit
+increments; when supplied, whole units are resampled and the
+unit mean analysed (driver fixed) instead of time blocks.}
 }
 \value{
 An object of class \code{germinaFlow_wavelet}: list with
@@ -76,6 +106,7 @@ An object of class \code{germinaFlow_wavelet}: list with
   (pointwise 95\% level under the named null, or \code{NULL}),
   \code{provenance} (mother, period range, padding, COI, null,
   seed, phase convention, colour, exploratory flag) and
+  \code{ci} (bootstrap CI table/replicates/method, or \code{NULL}),
   \code{figure} (a \code{germinaFlow_wavelet_figure} with four
   \pkg{ggplot2} \code{panels}, \code{alt_text} and
   \code{peak_period}, or \code{NULL} when \code{figure = FALSE}).

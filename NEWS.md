@@ -1,3 +1,7 @@
+# germinaFlow 0.7.0.9001 (development)
+
+* `GF_wavelet(ci = TRUE)` adds bootstrap confidence intervals (`$ci`) for peak period, max coherence in a declared band, and coherence/phase/lead at the peak scale: circular moving-block bootstrap (increments + driver jointly) for a single series, or whole experimental-unit bootstrap (t-inflated percentile) when `unit_series` is supplied. Calibration (60 planted assays, 8 units, period 4 d, lead 0.75 d; `inst/validation/wavelet-ci-calibration.R`): peak-period coverage 1.000, lead coverage 0.850 (B = 399; 0.867 at B = 99) at nominal 95% -- lead intervals undercover with few units and are declared as such. Default `ci = FALSE` preserves 0.7.0 behaviour.
+
 # germinaFlow 0.7.0
 
 Modernisation release consolidating phases A--H (development versions
