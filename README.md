@@ -300,7 +300,7 @@ from the repository.
 - **Citation**: `citation("germinaFlow")` (from `inst/CITATION`);
   the package has no DOI yet, so cite the version used.
 
-## Six executed examples
+## Nine executed examples
 
 All data below are simulated with declared truth; every table and figure
 was produced by running the code shown (B = 199 bootstrap refits where
@@ -543,6 +543,118 @@ while the Turnbull median is honestly `NA` because the curve never
 reaches 50%. Compare Example 1, where the cure-fraction model separates
 `d` = 0.262 from T50 = 4.708 days. `GF_curve()` likewise warns that it
 ignores interval censoring and is for comparability, not inference.
+
+### Example 7 — Bayesian Beta-binomial pooling with GF_bayes()
+
+**Status declaration.** This example calls the exported `GF_bayes()` (new export in germinaFlow 0.7.0) with `engine = "grid"` and `sensitivity = TRUE`. It is an opt-in Bayesian route and never a replacement for the frequentist default.
+
+**Question.** With few dishes per cell and real dish-to-dish heterogeneity, what is the cell mean final germinability, and how much does the prior move it?
+
+**Planted truth.** Unit proportions p_i ~ Beta(mu*kappa, (1-mu)*kappa) with mu = 0.35 (control) / 0.75 (primed), kappa = 12; 8 dishes x 50 seeds per cell; counts y_i ~ Binomial(50, p_i).
+
+```r
+# GF_bayes() -- exported in 0.7.0 (new export)
+fit  <- GF_bayes(gf, prior = "physiological", sensitivity = TRUE,
+                 engine = "grid")
+sens <- fit$sensitivity  # 3 declared priors
+```
+
+**Table 7. Example 7 (GF_bayes()): Beta-binomial partial pooling of final germinability, prior sensitivity.**
+
+| Prior | Cell | Planted mu | Posterior mean mu [95% CrI] | 95% HDI | Kappa median (truth 12) | Raw mean |
+|---|---|---|---|---|---|---|
+| physiological | control | 0.35 | 0.328 [0.240, 0.430] | [0.240, 0.420] | 16.3 | 0.320 |
+| physiological | primed | 0.75 | 0.700 [0.580, 0.800] | [0.590, 0.805] | 8.7 | 0.708 |
+| weak | control | 0.35 | 0.329 [0.235, 0.440] | [0.235, 0.430] | 13.2 | 0.320 |
+| weak | primed | 0.75 | 0.696 [0.560, 0.805] | [0.575, 0.810] | 7.1 | 0.708 |
+| flat | control | 0.35 | 0.328 [0.230, 0.440] | [0.230, 0.430] | 13.2 | 0.320 |
+| flat | primed | 0.75 | 0.697 [0.555, 0.810] | [0.570, 0.815] | 6.6 | 0.708 |
+
+*Note.* GF_bayes() is exported in germinaFlow 0.7.0 (new export; engine = "grid" here). Priors: physiological Beta(2,2) on mu, log-normal kappa (median 20); weak Beta(1.5,1.5), kappa median 10; flat Beta(1,1), kappa median 5. Grid posterior, no MCMC. Final germinability only — no time-to-event structure.
+
+![Figure 7. Partial pooling shrinkage.](man/figures/README-ex7-bayes.png)
+
+**Figure 7.** Posterior pooled vs raw unit proportion for 16 dishes (control #17351F circles, primed #E8A33D triangles; physiological prior, GF_bayes()). Vertical segments show shrinkage from the raw proportion (diagonal = no pooling) toward the cell mean; dotted lines are the planted mu values. No interval is drawn per dish; cell CrI/HDI and kappa medians are in Table 7.
+
+**Interpretation vs planted truth.** Under the physiological prior, posterior mean mu was 0.328 [0.240, 0.430] for control (truth 0.35, raw mean 0.320) and 0.700 [0.580, 0.800] for primed (truth 0.75, raw mean 0.708). Across the three declared priors the posterior mean moved by at most 0.001 (control) and 0.004 (primed), so with 8 x 50 seeds the likelihood, not the prior, is doing the work; the kappa posterior median (16.3 / 8.7 vs planted 12) sets the shrinkage visible in Figure 7.
+
+**Limitations.** Final germinability only: interval censoring, speed and the never-germinating fraction are outside this module (that is `GF_tte()` territory). Credible intervals are grid-posterior quantiles under the declared prior — report the prior with the number, as Table 7 does. engine = "grid" was used here; the optional engine = "brms" route was not exercised.
+
+
+### Example 8 — Cross-validation by experimental unit (workflow)
+
+**Status declaration.** germinaFlow 0.7.0 exports **no cross-validation function**. This is a workflow written in `examples-q1.R` on top of the declared design in `GF_data()`; cite it as such.
+
+**Question.** Does knowing the design cell actually help predict the final germinability of a *new* dish, or is the overall mean just as good?
+
+**Planted truth.** 2 x 2 factorial (lot x priming), 8 dishes x 50 seeds per cell; cell means mu = lotA:untreated 0.75, lotA:primed 0.90, lotB:untreated 0.55, lotB:primed 0.70; dish heterogeneity kappa = 15 (Beta-binomial).
+
+```r
+# Leave-one-EXPERIMENTAL-UNIT-out: held-out dish excluded from
+# both predictors; seeds within a dish are never split.
+pred_cell    <- mean(train$final[train$cell == test$cell])
+pred_overall <- mean(train$final)
+```
+
+**Table 8. Example 8 (workflow, no exported CV function): leave-one-experimental-unit-out prediction of final germinability, 32 dishes.**
+
+| Predictor | RMSE [95% CI] | MAE [95% CI] | Bias |
+|---|---|---|---|
+| Design-cell mean (leave-one-unit-out) | 0.132 [0.095, 0.167] | 0.101 [0.073, 0.133] | -0.000 |
+| Overall mean (leave-one-unit-out) | 0.182 [0.148, 0.211] | 0.153 [0.119, 0.185] | -0.000 |
+| Planted mu (oracle, not a predictor) | 0.120 [0.091, 0.148] | 0.096 [0.071, 0.122] | 0.008 |
+
+*Note.* RMSE/MAE intervals are percentile 95% CIs from a paired bootstrap resampling the 32 held-out dishes (B = 2000; same resamples for every row, so rows are correlated -- compare predictors via the improvement interval, not CI overlap). Improvement of cell-mean over overall-mean: RMSE 0.050 [0.007, 0.092], MAE 0.052 [0.013, 0.090]. The oracle row uses the planted mu and bounds what any cell-level predictor can achieve given dish heterogeneity (kappa = 15) plus binomial noise at 50 seeds.
+
+![Figure 8. Held-out prediction by cell vs overall mean.](man/figures/README-ex8-cv.png)
+
+**Figure 8.** Observed vs predicted final germinability for the 32 held-out dishes, cell-mean (left) vs overall-mean (right) predictor; diagonal = perfect prediction; colour/shape = design cell (#17351F, #2E7D32, #7CB342, #E8A33D). Predictions use training dishes only (leave-one-experimental-unit-out); no interval is drawn per dish -- RMSE/MAE with paired unit-bootstrap 95% CIs are in Table 8.
+
+**Interpretation vs planted truth.** The cell-mean predictor reached RMSE 0.132 against 0.182 for the overall mean — an improvement of 0.050 [0.007, 0.092] (paired unit-bootstrap 95% CI), i.e. 28% lower RMSE. The oracle RMSE with the planted mu was 0.120, so most of the remaining error is irreducible dish heterogeneity plus binomial noise, not predictor weakness. Splitting by seed instead of by dish would leak the held-out dish into training and flatter both predictors — the experimental unit is the fold.
+
+**Limitations.** Both predictors are deliberately naive benchmarks (no partial pooling, no time-course information); the example validates the *folding discipline*, not a modelling advance. One simulated assay of 32 dishes: the improvement interval is a unit-bootstrap over these dishes, not a guarantee for other lots. Blocked designs need leave-one-block-out folds when blocks are the deployment unit.
+
+
+### Example 9 — Wavelet coherence of increments with GF_wavelet()
+
+**Status declaration.** This example calls the exported `GF_wavelet()` (new export in germinaFlow 0.7.0) with `figure = TRUE`. The figure follows the declared colour argument (`color = "#2E7D32"`, Palette A green): a single colour builds a monotone-luminance ramp, coherence stays on a fixed [0, 1] scale, and colour is never the only encoding (grey COI shading + boundary in BOTH surface panels, black phase arrows, black significance contour, text declarations). Panels 1/4 are recoloured in this script to the same declared green (the figure builder hard-codes blue there) and panel-3 COI shading is strengthened, so the drawn figure matches this declaration.
+
+**Question.** Do germination *increments* (seeds germinating per 6-hour interval) oscillate with a periodic environmental driver, at what period, and with what phase lag?
+
+**Planted truth.** 96 intervals of 0.25 d (24 d assay); driver period 4 d; increment intensity = log-normal emergence envelope (peak near interval 40) modulated by the same 4 d cycle with the driver leading by 3 intervals (0.75 d); Poisson counts. Input is increments — a short monotone cumulative curve is refused by the module, by design.
+
+```r
+# GF_wavelet() -- exported in 0.7.0 (new export)
+wav <- GF_wavelet(increments, driver = driver,
+        dt = 0.25, unit = "days", input = "increments",
+        null = "ar1", contour = TRUE, n_surrogates = 199L,
+        seed = 20270103L, color = "#2E7D32", figure = TRUE)
+fig <- wav$figure
+```
+
+**Table 9. Example 9 (GF_wavelet()): wavelet coherence of germination increments with a periodic driver.**
+
+| Quantity | Planted / declared | Estimate | 95% interval |
+|---|---|---|---|
+| Driver period (planted) | 4 days | — | — (none returned; see note) |
+| Global-spectrum peak period of increments | 4 days | 4.00 days | — (none returned; see note) |
+| Max coherence inside COI (declared 2-8 d band) | — | 0.995 | — (none returned; see note) |
+| Period at max coherence (2-8 d band) | 4 days | 4.00 days | — (none returned; see note) |
+| Time at max coherence (2-8 d band) | — | 9.50 days | — (none returned; see note) |
+| Phase at max coherence (rad) | -1.178 rad (driver leads 3 intervals = 0.75 d) | -1.122 | — (none returned; see note) |
+| Implied driver lead at max coherence (days) | 0.75 days | 0.71 days | — (none returned; see note) |
+| Pointwise 95% AR(1) contour level at max cell | pointwise 95% under AR(1) null | 0.982 (median over COI 0.948) | — (none returned; see note) |
+| COI cells above pointwise 95% AR(1) contour | pointwise 5% under AR(1) null | 12.8% of COI cells | — (none returned; see note) |
+
+*Note.* GF_wavelet() is exported in germinaFlow 0.7.0 (new export). Morlet (omega0 = 6) CWT on increments (never the cumulative curve), dt = 0.25 d, 96 intervals. No confidence/credible interval is returned by the module for peak period, coherence, phase or lead, hence the interval column is explicitly empty rather than omitted; uncertainty is expressed only through the pointwise 95% AR(1) surrogate contour (199 surrogates, seed recorded), with no family-wise correction. Phase converts to days as lead = -phase/(2*pi)*period at the maximum. Arrows/contour only inside the cone of influence (COI); grey shading marks outside-COI cells in both surface panels. Association is not a causal effect.
+
+![Figure 9. Four-panel wavelet figure.](man/figures/README-ex9-wavelet.png)
+
+**Figure 9.** Four panels, all data ink in the declared single colour #2E7D32: (1) germination increments per 0.25 d interval; (2) Morlet CWT power (monotone ramp to #2E7D32, log2 period axis); (3) coherence with the driver on a fixed [0, 1] ramp to #2E7D32, black phase arrows only inside the COI where R2 >= 0.5 (right = in phase, up = driver leads) and black pointwise 95% contour under the AR(1) null (199 surrogates, no family-wise correction); (4) global spectrum (COI-valid mean power). Grey shading marks outside-COI cells in BOTH surface panels (2 and 3) with the COI boundary drawn; coherence under the grey is not interpreted.
+
+**Interpretation vs planted truth.** The global spectrum of the increments peaked at 4.00 d (planted 4 d) and maximum COI-valid coherence in the declared 2-8 d period band was 0.995 at period 4.00 d, time 9.50 d, with phase -1.122 rad under the declared convention (arrow right = in phase, up = driver leads). In time units that phase is an implied driver lead of -phase/(2*pi)*period = 0.71 d, against the planted lead of 0.75 d (planted phase -1.178 rad at 4 d). 12.8% of COI cells exceeded the pointwise 95% contour under the named AR(1) null. That is evidence of *association at the planted period*, recovered from increments alone — not evidence that the driver caused the rhythm.
+
+**Limitations.** Exploratory module: the contour is pointwise (no family-wise correction), so isolated contour islands are expected under the null; read contiguous regions at a declared period. Series under 32 intervals are descriptive only and contours are refused. Zero-padding and edge effects are handled by the COI, which is why arrows and the contour stop at its boundary. A causal claim would need an intervention design, not coherence.
 
 ## References
 
