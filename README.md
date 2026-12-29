@@ -615,46 +615,46 @@ pred_overall <- mean(train$final)
 **Limitations.** Both predictors are deliberately naive benchmarks (no partial pooling, no time-course information); the example validates the *folding discipline*, not a modelling advance. One simulated assay of 32 dishes: the improvement interval is a unit-bootstrap over these dishes, not a guarantee for other lots. Blocked designs need leave-one-block-out folds when blocks are the deployment unit.
 
 
-### Example 9 — Wavelet coherence of increments with GF_wavelet()
+### Example 9 — Wavelet coherence of forest-tree germination increments with temperature (GF_wavelet())
 
-**Status declaration.** This example calls the exported `GF_wavelet()` (new export in germinaFlow 0.7.0) with `figure = TRUE`. The figure follows the declared colour argument (`color = "#2E7D32"`, Palette A green): a single colour builds a monotone-luminance ramp, coherence stays on a fixed [0, 1] scale, and colour is never the only encoding (grey COI shading + boundary in BOTH surface panels, black phase arrows, black significance contour, text declarations). Panels 1/4 are recoloured in this script to the same declared green (the figure builder hard-codes blue there) and panel-3 COI shading is strengthened, so the drawn figure matches this declaration.
+**Status declaration.** This example calls the exported `GF_wavelet()` (new export in germinaFlow 0.7.0) with `figure = TRUE`. The figure follows the declared colour argument (`color = "#2E7D32"`, Palette A green): a single colour builds a monotone-luminance ramp, coherence stays on a fixed [0, 1] scale, and colour is never the only encoding (grey COI shading + boundary in BOTH surface panels, black phase arrows, black significance contour, text declarations). Panels 1/4 are recoloured in the executed script (examples-q1/examples-q1.R) to the same declared green (the figure builder hard-codes blue there) and panel-3 COI shading is strengthened, so the drawn figure matches this declaration.
 
-**Question.** Do germination *increments* (seeds germinating per 6-hour interval) oscillate with a periodic environmental driver, at what period, and with what phase lag?
+**Question.** In a slow-germinating forest-tree seed lot followed daily for 110 days, do germination *increments* (seeds germinating per day) co-vary with daily mean temperature at a declared 12-30 d period band, and does temperature precede the germination response?
 
-**Planted truth.** 96 intervals of 0.25 d (24 d assay); driver period 4 d; increment intensity = log-normal emergence envelope (peak near interval 40) modulated by the same 4 d cycle with the driver leading by 3 intervals (0.75 d); Poisson counts. Input is increments — a short monotone cumulative curve is refused by the module, by design.
+**Planted truth (simulated forest-tree lot).** Eight trays of 250 seeds, inspected daily for 110 days. The emergence envelope is Gaussian, centred at day 80 (SD 18 d), so germination is slow and peaks near day 80 rather than in the first weeks. Daily mean temperature is planted as 24 + 4 sin(2 pi (t + 10)/20) deg C plus noise (a 20 d thermal cycle, roughly 20-28 deg C); increment intensity is the day-80 envelope modulated by the same thermal cycle with temperature leading germination by 5 days. Counts are Poisson within trays. Input is daily increments — the cumulative curve is refused by the module, by design, because its monotone shape would manufacture low-frequency power.
 
 ```r
 # GF_wavelet() -- exported in 0.7.0 (new export)
-wav <- GF_wavelet(increments, driver = driver,
-        dt = 0.25, unit = "days", input = "increments",
+wav <- GF_wavelet(increments, driver = temperature,
+        dt = 1, unit = "days", input = "increments",
         null = "ar1", contour = TRUE, n_surrogates = 199L,
-        seed = 20270103L, color = "#2E7D32", figure = TRUE,
-        ci = TRUE, B_ci = 399L, ci_band = c(2, 8), unit_series = units)
+        seed = 20261229L, color = "#2E7D32", figure = TRUE,
+        ci = TRUE, B_ci = 399L, ci_band = c(12, 30),
+        unit_series = units)
 fig <- wav$figure
 ```
 
-**Table 9. Example 9 (GF_wavelet()): wavelet coherence of germination increments with a periodic driver.**
+**Table 9. Example 9 (GF_wavelet()): wavelet coherence of forest-tree germination increments with temperature over a 110-day assay (planted germination peak near day 80).**
 
 | Quantity | Planted / declared | Estimate | 95% interval |
 |---|---|---|---|
-| Driver period (planted) | 4 days | — | — (planted constant) |
-| Global-spectrum peak period of increments | 4 days | 4.00 days | [4.00, 4.00] days |
-| Max coherence inside COI (declared 2-8 d band) | — | 0.997 | [0.996, 1.000] |
-| Period at max coherence (2-8 d band) | 4 days | 4.00 days | [3.60, 4.00] days |
-| Time at max coherence (2-8 d band) | — | 9.75 days | — (location, not an estimand) |
-| Phase at max coherence (rad) | -1.178 rad (driver leads 3 intervals = 0.75 d) | -1.231 | [-1.385, -1.121] (at peak scale) |
-| Implied driver lead at max coherence (days) | 0.75 days | 0.78 days | [0.71, 0.88] days (at peak scale) |
-| Pointwise 95% AR(1) contour level at max cell | pointwise 95% under AR(1) null | 0.981 (median over COI 0.948) | — (null quantile) |
-| COI cells above pointwise 95% AR(1) contour | pointwise 5% under AR(1) null | 21.9% of COI cells | — (share) |
+| Temperature cycle period (planted) | 20 days | — | — (planted constant) |
+| Global-spectrum peak period of increments | 20 days | 20.75 days | [18.67, 20.75] days |
+| Max coherence inside COI (declared 12-30 d band) | — | 0.992 | [0.985, 0.998] |
+| Period at max coherence (12-30 d band) | 20 days | 17.45 days | [14.10, 23.70] days |
+| Time at max coherence (12-30 d band) | — | 86.00 days | — (location, not an estimand) |
+| Phase at max coherence (rad) | -1.571 rad (temperature leads 5 days = 5.00 d) | -1.535 | [-1.506, -1.283] (at peak scale) |
+| Implied temperature lead at max coherence (days) | 5.00 days | 4.26 days | [4.24, 4.97] days (at peak scale) |
+| Pointwise 95% AR(1) contour level at max cell | pointwise 95% under AR(1) null | 0.985 (median over COI 0.953) | — (null quantile) |
+| COI cells above pointwise 95% AR(1) contour | pointwise 5% under AR(1) null | 7.8% of COI cells | — (share) |
 
-*Note.* 95% intervals are whole-dish (experimental-unit) bootstrap CIs (B = 399, t-inflated percentile; `GF_wavelet(ci = TRUE, unit_series = units)`, 8 dishes); phase/lead intervals are at the peak scale. Lead intervals undercover with few units (calibration 0.850 at nominal 95%, 8 units). Morlet (omega0 = 6) CWT on increments (never the cumulative curve), dt = 0.25 d, 96 intervals. Contour uncertainty is the pointwise 95% AR(1) surrogate contour (199 surrogates, seed recorded), with no family-wise correction. Arrows/contour only inside the COI. Association is not a causal effect.
+*Note.* GF_wavelet() is exported in germinaFlow 0.7.0 (new export). Morlet (omega0 = 6) CWT on increments (never the cumulative curve), dt = 1 d, 110 daily intervals. 95% intervals are whole-tray (experimental-unit) bootstrap CIs (B = 399, t-inflated percentile; GF_wavelet(ci = TRUE, unit_series = units)); phase/lead intervals are at the peak scale. Lead intervals undercover with few units (calibration 0.850 at nominal 95%, 8 units). Contour uncertainty is the pointwise 95% AR(1) surrogate contour (199 surrogates, seed recorded), with no family-wise correction. Phase converts to days as lead = -phase/(2*pi)*period at the maximum. Arrows/contour only inside the cone of influence (COI); grey shading marks outside-COI cells in both surface panels. Association is not a causal effect.
 
-![Figure 9. Four-panel wavelet figure.](man/figures/README-ex9-wavelet.png)
+![Figure 9. Four-panel wavelet figure: forest-tree germination increments and temperature.](man/figures/README-ex9-wavelet.png)
 
-**Figure 9.** Four panels, all data ink in the declared single colour #2E7D32: (1) germination increments per 0.25 d interval; (2) Morlet CWT power (monotone ramp to #2E7D32, log2 period axis); (3) coherence with the driver on a fixed [0, 1] ramp to #2E7D32, black phase arrows only inside the COI where R2 >= 0.5 (right = in phase, up = driver leads) and black pointwise 95% contour under the AR(1) null (199 surrogates, no family-wise correction); (4) global spectrum (COI-valid mean power). Grey shading marks outside-COI cells in BOTH surface panels (2 and 3) with the COI boundary drawn; coherence under the grey is not interpreted.
+**Figure 9.** Four panels, all data ink in the declared single colour #2E7D32: (1) germination increments over the 110-day assay, peaking near day 80; (2) Morlet CWT power (monotone ramp to #2E7D32, log2 period axis); (3) coherence with temperature on a fixed [0, 1] ramp to #2E7D32, black phase arrows only inside the COI where R2 >= 0.5 (right = in phase, up = temperature leads) and black pointwise 95% contour under the AR(1) null (199 surrogates, no family-wise correction); (4) global spectrum (COI-valid mean power). Grey shading marks outside-COI cells in BOTH surface panels (2 and 3) with the COI boundary drawn; coherence under the grey is not interpreted.
 
-**Interpretation vs planted truth.** The global spectrum of the increments peaked at 4.00 d (planted 4 d) and maximum COI-valid coherence in the declared 2-8 d period band was 0.997 [0.996, 1.000] at period 4.00 d, time 9.75 d, with phase -1.231 rad under the declared convention (arrow right = in phase, up = driver leads). In time units that phase is an implied driver lead of -phase/(2*pi)*period = 0.78 d [0.71, 0.88] (whole-dish bootstrap), against the planted lead of 0.75 d. 21.9% of COI cells exceeded the pointwise 95% contour under the named AR(1) null. That is evidence of *association at the planted period*, recovered from increments alone — not evidence that the driver caused the rhythm.
-
+**Detailed interpretation vs planted truth.** Three features should be read separately. (i) *Timing of germination itself:* the planted emergence envelope peaks at day 80 of the 110-day assay and the observed daily maximum fell on day 80, with 1262 seeds germinating in total across the eight trays; panel 1 is therefore a slow, late forest-tree emergence curve, not an early flush. (ii) *Period:* the global spectrum of the daily increments peaked at 20.75 d [95% whole-tray bootstrap interval in Table 9], close to the planted 20 d temperature cycle, and maximum COI-valid coherence in the pre-declared 12-30 d band was 0.992 at period 17.45 d and day 86 -- i.e. the strongest temperature-germination coupling sits in the same late window as the germination peak, inside the cone of influence where edge effects do not manufacture it. (iii) *Phase:* phase at that maximum was -1.535 rad (arrow right = in phase, up = temperature leads), an implied temperature lead of -phase/(2 pi) x period = 4.26 d, against the planted lead of 5.00 d (planted phase -1.571 rad at 20 d). Biologically, the reading is that warmer phases of the 20 d thermal cycle preceded stronger daily germination by about four to five days in this simulated lot -- a lag consistent with thermal time accumulating before radicle emergence becomes visible at daily inspection. 7.8% of COI cells exceeded the pointwise 95% contour under the named AR(1) null, far above the 5% expected pointwise under that null, but the contour is pointwise with no family-wise correction, so the contiguous 12-30 d region around the late peak -- not isolated contour islands elsewhere -- is the interpretable signal. This is evidence of *association and precedence at the planted thermal period*, recovered from increments and temperature alone; it is not evidence that temperature caused the rhythm, which would need a manipulated-temperature design. Method: Morlet CWT and COI after Torrence & Compo (1998); coherence, smoothing and phase arrows after Grinsted et al. (2004).
 **Limitations.** Exploratory module: the contour is pointwise (no family-wise correction), so isolated contour islands are expected under the null; read contiguous regions at a declared period. Series under 32 intervals are descriptive only and contours are refused. Zero-padding and edge effects are handled by the COI, which is why arrows and the contour stop at its boundary. A causal claim would need an intervention design, not coherence.
 
 ## References
@@ -668,6 +668,12 @@ fig <- wav$figure
 - Onofri, A., Mesgaran, M. B. & Ritz, C. (2022). A unified framework for the
   analysis of germination, emergence, and other time-to-event data in weed
   science. *Weed Science* 70(3): 259–271. doi:10.1017/wsc.2022.8
+- Torrence, C. & Compo, G. P. (1998). A practical guide to wavelet
+  analysis. *Bulletin of the American Meteorological Society*
+  79(1): 61–78.
+- Grinsted, A., Moore, J. C. & Jevrejeva, S. (2004). Application of
+  the cross wavelet transform and wavelet coherence to geophysical
+  time series. *Nonlinear Processes in Geophysics* 11(5/6): 561–566.
 
 ## License
 

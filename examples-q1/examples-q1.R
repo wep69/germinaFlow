@@ -1295,33 +1295,33 @@ add("## Example 5 — Cross-validation by experimental unit (workflow)",
 ## GF_wavelet() (new export in 0.7.0).
 ## =====================================================================
 warn_log$current <- "ex6"
-n6 <- 96L; dt6 <- 0.25; period6 <- 4; lag6 <- 3L  # days; intervals
+n6 <- 110L; dt6 <- 1; period6 <- 20; lag6 <- 5L  # days; daily inspections
 tt6 <- seq_len(n6)
-set.seed(20270103)
-driver6 <- 22 + 3 * sin(2 * pi * tt6 / (period6 / dt6)) +
-  stats::rnorm(n6, sd = 0.4)
-envelope6 <- 26 * stats::dlnorm(tt6, log(40), 0.45) /
-  max(stats::dlnorm(tt6, log(40), 0.45))
-lambda6 <- envelope6 * (1 + 0.55 * sin(2 * pi * (tt6 - lag6) /
-                                         (period6 / dt6)))
+set.seed(20261229)
+driver6 <- 24 + 4 * sin(2 * pi * (tt6 + 10) / period6) +
+  stats::rnorm(n6, sd = 0.5)  # daily mean temperature (deg C)
+envelope6 <- 30 * stats::dnorm(tt6, mean = 80, sd = 18) /
+  max(stats::dnorm(tt6, mean = 80, sd = 18))
+lambda6 <- envelope6 * (1 + 0.55 * sin(2 * pi * (tt6 - lag6 + 10) /
+                                         period6))
 units6 <- t(replicate(8, stats::rpois(n6, pmax(lambda6, 0.05) / 8)))
-incr6 <- colSums(units6)  # 8 dishes; unit_series enables unit bootstrap
+incr6 <- colSums(units6)  # 8 trays x 250 forest-tree seeds
 # Exported GF_wavelet() (new in 0.7.0); four-panel figure assumed in
 # $figure when figure = TRUE -- confirm on re-run (see note above).
 wav6 <- GF_wavelet(
   incr6, driver = driver6, dt = dt6, unit = "days",
   input = "increments", null = "ar1", contour = TRUE,
-  n_surrogates = 199L, seed = 20270103L, color = palA[["green"]],
+  n_surrogates = 199L, seed = 20261229L, color = palA[["green"]],
   phase_min_coherence = 0.5, figure = TRUE, ci = TRUE, B_ci = 399L,
-  ci_band = c(2, 8), unit_series = units6)
+  ci_band = c(12, 30), unit_series = units6)
 fig6 <- wav6$figure
 coi6 <- wav6$cwt$coi_valid
 rsq6 <- wav6$coherence$rsq
 sig6 <- coi6 & (rsq6 > wav6$contour_level)
-# Declared period band of interest (2-8 d): the unrestricted maximum
+# Declared period band of interest (12-30 d): the unrestricted maximum
 # coherence sits at the shortest period, where smoothing inflates R2;
 # band restriction is declared here, before reading the maximum.
-band6 <- wav6$cwt$periods >= 2 & wav6$cwt$periods <= 8
+band6 <- wav6$cwt$periods >= 12 & wav6$cwt$periods <= 30
 rsq_band6 <- rsq6; rsq_band6[!band6, ] <- NA_real_
 imax6 <- which(rsq_band6 == max(rsq_band6[coi6], na.rm = TRUE),
                arr.ind = TRUE)[1, ]
@@ -1331,8 +1331,8 @@ peak6 <- wav6$cwt$periods[which.max(glob6)]
 # Phase in days: at period P, phase phi (rad) is a time shift of
 # phi/(2*pi)*P. Declared convention: arrow up / phi < 0 = driver
 # leads, so implied driver lead = -phi/(2*pi)*P_at_max. Planted:
-# driver leads by lag6*dt6 = 0.75 d at P = 4 d, i.e.
-# phi_planted = -2*pi*0.75/4 = -1.178 rad.
+# temperature leads by lag6*dt6 = 5 d at P = 20 d, i.e.
+# phi_planted = -2*pi*5/20 = -1.571 rad.
 period_at_max6 <- wav6$cwt$periods[imax6[1]]
 phase_truth6 <- -2 * pi * (lag6 * dt6) / period6
 lead6 <- -phase6 / (2 * pi) * period_at_max6
@@ -1340,19 +1340,19 @@ contour_at_max6 <- wav6$contour_level[imax6[1], imax6[2]]
 contour_med6 <- stats::median(wav6$contour_level[coi6])
 pct_sig6 <- 100 * mean(sig6[coi6])
 disp6 <- data.frame(
-  Quantity = c("Driver period (planted)",
+  Quantity = c("Temperature cycle period (planted)",
                "Global-spectrum peak period of increments",
-               "Max coherence inside COI (declared 2-8 d band)",
-               "Period at max coherence (2-8 d band)",
-               "Time at max coherence (2-8 d band)",
+               "Max coherence inside COI (declared 12-30 d band)",
+               "Period at max coherence (12-30 d band)",
+               "Time at max coherence (12-30 d band)",
                "Phase at max coherence (rad)",
-               "Implied driver lead at max coherence (days)",
+               "Implied temperature lead at max coherence (days)",
                "Pointwise 95% AR(1) contour level at max cell",
                "COI cells above pointwise 95% AR(1) contour"),
   `Planted / declared` = c(sprintf("%g days", period6),
                            sprintf("%g days", period6),
                            "—", sprintf("%g days", period6), "—",
-                           sprintf("%s rad (driver leads %d intervals = %.2f d)",
+                           sprintf("%s rad (temperature leads %d days = %.2f d)",
                                    fmt(phase_truth6, 3), lag6,
                                    lag6 * dt6),
                            sprintf("%.2f days", lag6 * dt6),
@@ -1361,7 +1361,7 @@ disp6 <- data.frame(
   Estimate = c("—", sprintf("%s days", fmt(peak6, 2)),
                fmt(rsq6[imax6[1], imax6[2]]),
                sprintf("%s days", fmt(period_at_max6, 2)),
-               sprintf("%s days", fmt((imax6[2] - 1) * dt6, 2)),
+               sprintf("%s days", fmt(imax6[2] * dt6, 2)),
                fmt(phase6, 3),
                sprintf("%s days", fmt(lead6, 2)),
                sprintf("%s (median over COI %s)",
@@ -1379,20 +1379,23 @@ disp6 <- data.frame(
 add_audit("ex6_wavelet", "global_peak_period_days",
           "(increments)", period6, peak6,
           source = "GF_wavelet() exported in 0.7.0")
+add_audit("ex6_wavelet", "peak_germination_day",
+          "(forest-tree increments)", 80, which.max(incr6),
+          source = "planted Gaussian emergence envelope centred at day 80; observed daily maximum")
 add_audit("ex6_wavelet", "period_at_max_coherence_days",
           "(increments x driver)", period6, period_at_max6,
-          source = "GF_wavelet() exported, COI-valid cells, declared 2-8 d band")
+          source = "GF_wavelet() exported, COI-valid cells, declared 12-30 d band")
 add_audit("ex6_wavelet", "max_coherence_coi",
           "(increments x driver)", NA_real_,
           rsq6[imax6[1], imax6[2]],
-          source = "GF_wavelet() exported, declared 2-8 d band, COI-valid cells")
+          source = "GF_wavelet() exported, declared 12-30 d band, COI-valid cells")
 add_audit("ex6_wavelet", "time_at_max_coherence_days",
           "(increments x driver)", NA_real_,
-          (imax6[2] - 1) * dt6,
-          source = "GF_wavelet() exported, declared 2-8 d band")
+          imax6[2] * dt6,
+          source = "GF_wavelet() exported, declared 12-30 d band")
 add_audit("ex6_wavelet", "phase_at_max_coherence_rad",
           "(increments x driver)", phase_truth6, phase6,
-          source = "GF_wavelet() exported; planted -2*pi*0.75/4; negative = driver leads")
+          source = "GF_wavelet() exported; planted -2*pi*5/20; negative = driver leads")
 add_audit("ex6_wavelet", "implied_driver_lead_days",
           "(increments x driver)", lag6 * dt6, lead6,
           source = "-phase/(2*pi)*period_at_max")
@@ -1408,11 +1411,12 @@ add_audit("ex6_wavelet", "pct_coi_cells_above_contour",
 md6 <- write_table(
   disp6, "table-06-wavelet",
   paste0("Table 7. Example 6 (GF_wavelet()): wavelet coherence ",
-         "of germination increments with a periodic driver."),
+         "of forest-tree germination increments with temperature ",
+         "over a 110-day assay (planted germination peak near day 80)."),
   paste0("GF_wavelet() is exported in germinaFlow 0.7.0 (new ",
          "export). Morlet (omega0 = 6) CWT on increments ",
-         "(never the cumulative curve), dt = 0.25 d, 96 intervals. ",
-         "95% intervals are whole-dish (experimental-unit) bootstrap ",
+         "(never the cumulative curve), dt = 1 d, 110 daily intervals. ",
+         "95% intervals are whole-tray (experimental-unit) bootstrap ",
          "CIs (B = 399, t-inflated percentile; GF_wavelet(ci = TRUE, ",
          "unit_series = units)); phase/lead intervals are at the ",
          "peak scale. Lead intervals undercover with few units ",
@@ -1487,27 +1491,38 @@ add("## Example 6 — Wavelet coherence of increments with GF_wavelet()",
            "COI shading is strengthened, so the drawn figure ",
            "matches this declaration."),
     "",
-    paste0("**Question.** Do germination *increments* (seeds ",
-           "germinating per 6-hour interval) oscillate with a ",
-           "periodic environmental driver, at what period, and with ",
-           "what phase lag?"),
+    paste0("**Question.** In a slow-germinating forest-tree seed ",
+           "lot followed daily for 110 days, do germination ",
+           "*increments* (seeds germinating per day) co-vary with ",
+           "daily mean temperature at a declared 12-30 d period ",
+           "band, and does temperature precede the germination ",
+           "response?"),
     "",
-    sprintf(paste0("**Planted truth.** %d intervals of %.2f d ",
-                   "(24 d assay); driver period %g d; increment ",
-                   "intensity = log-normal emergence envelope ",
-                   "(peak near interval 40) modulated by the same ",
-                   "%g d cycle with the driver leading by %d ",
-                   "intervals (%.2f d); Poisson counts. Input is ",
-                   "increments — a short monotone cumulative curve ",
-                   "is refused by the module, by design."),
-            n6, dt6, period6, period6, lag6, lag6 * dt6),
+    sprintf(paste0("**Planted truth (simulated forest-tree lot).** ",
+                   "Eight trays of 250 seeds, inspected daily for ",
+                   "%d days. The emergence envelope is Gaussian, ",
+                   "centred at day 80 (SD 18 d), so germination is ",
+                   "slow and peaks near day 80 rather than in the ",
+                   "first weeks. Daily mean temperature is planted ",
+                   "as 24 + 4 sin(2 pi (t + 10)/%g) deg C plus noise ",
+                   "(a %g d thermal cycle, roughly 20-28 deg C); ",
+                   "increment intensity is the day-80 envelope ",
+                   "modulated by the same thermal cycle with ",
+                   "temperature leading germination by %d days. ",
+                   "Counts are Poisson within trays. Input is daily ",
+                   "increments — the cumulative curve is refused by ",
+                   "the module, by design, because its monotone ",
+                   "shape would manufacture low-frequency power."),
+            n6, period6, period6, lag6),
     "",
     "```r",
     "# GF_wavelet() -- exported in 0.7.0 (new export)",
-    "wav <- GF_wavelet(increments, driver = driver,",
-    "        dt = 0.25, unit = \"days\", input = \"increments\",",
+    "wav <- GF_wavelet(increments, driver = temperature,",
+    "        dt = 1, unit = \"days\", input = \"increments\",",
     "        null = \"ar1\", contour = TRUE, n_surrogates = 199L,",
-    "        seed = 20270103L, color = \"#2E7D32\", figure = TRUE)",
+    "        seed = 20261229L, color = \"#2E7D32\", figure = TRUE,",
+    "        ci = TRUE, B_ci = 399L, ci_band = c(12, 30),",
+    "        unit_series = units)",
     "fig <- wav$figure",
     "```",
     "", md6,
@@ -1515,12 +1530,12 @@ add("## Example 6 — Wavelet coherence of increments with GF_wavelet()",
     "",
     sprintf(paste0("**Figure 6.** Four panels, all data ink in the ",
                    "declared single colour %s: (1) germination ",
-                   "increments per 0.25 d interval; (2) Morlet CWT ",
+                   "increments over the 110-day assay, peaking near day 80; (2) Morlet CWT ",
                    "power (monotone ramp to %s, log2 period axis); ",
-                   "(3) coherence with the driver on a fixed [0, 1] ",
+                   "(3) coherence with temperature on a fixed [0, 1] ",
                    "ramp to %s, black phase arrows only inside the ",
                    "COI where R2 >= 0.5 (right = in phase, up = ",
-                   "driver leads) and black pointwise 95%% contour ",
+                   "temperature leads) and black pointwise 95%% contour ",
                    "under the AR(1) null (199 surrogates, no ",
                    "family-wise correction); (4) global spectrum ",
                    "(COI-valid mean power). Grey shading marks ",
@@ -1529,28 +1544,57 @@ add("## Example 6 — Wavelet coherence of increments with GF_wavelet()",
                    "under the grey is not interpreted."),
             palA[["green"]], palA[["green"]], palA[["green"]]),
     "",
-    sprintf(paste0("**Interpretation vs planted truth.** The global ",
-                   "spectrum of the increments peaked at %s d ",
-                   "(planted %g d) and maximum COI-valid coherence in the declared 2-8 d period band ",
-                   "was %s at period %s d, time %s d, with phase ",
-                   "%s rad under the declared convention (arrow ",
-                   "right = in phase, up = driver leads). In time ",
-                   "units that phase is an implied driver lead of ",
-                   "-phase/(2*pi)*period = %s d, against the ",
-                   "planted lead of %.2f d (planted phase %s rad ",
-                   "at %g d). %s of ",
-                   "COI cells exceeded the pointwise 95%% contour ",
-                   "under the named AR(1) null. That is evidence of ",
-                   "*association at the planted period*, recovered ",
-                   "from increments alone — not evidence that the ",
-                   "driver caused the rhythm."),
+    sprintf(paste0("**Detailed interpretation vs planted truth.** ",
+                   "Three features should be read separately. ",
+                   "(i) *Timing of germination itself:* the planted ",
+                   "emergence envelope peaks at day 80 of the 110-day ",
+                   "assay and the observed daily maximum fell on day ",
+                   "%d, with %d seeds germinating in total across the ",
+                   "eight trays; panel 1 is therefore a slow, late ",
+                   "forest-tree emergence curve, not an early flush. ",
+                   "(ii) *Period:* the global spectrum of the daily ",
+                   "increments peaked at %s d [95%% whole-tray ",
+                   "bootstrap interval in Table 7], close to the ",
+                   "planted %g d temperature cycle, and maximum ",
+                   "COI-valid coherence in the pre-declared 12-30 d ",
+                   "band was %s at period %s d and day %s -- i.e. ",
+                   "the strongest temperature-germination coupling ",
+                   "sits in the same late window as the germination ",
+                   "peak, inside the cone of influence where edge ",
+                   "effects do not manufacture it. (iii) *Phase:* ",
+                   "phase at that maximum was %s rad (arrow right = ",
+                   "in phase, up = temperature leads), an implied ",
+                   "temperature lead of -phase/(2 pi) x period = ",
+                   "%s d, against the planted lead of %.2f d ",
+                   "(planted phase %s rad at %g d). Biologically, ",
+                   "the reading is that warmer phases of the 20 d ",
+                   "thermal cycle preceded stronger daily germination ",
+                   "by about four to five days in this simulated lot -- a ",
+                   "lag consistent with thermal time accumulating ",
+                   "before radicle emergence becomes visible at ",
+                   "daily inspection. %s of COI cells exceeded the ",
+                   "pointwise 95%% contour under the named AR(1) ",
+                   "null, far above the 5%% expected pointwise under ",
+                   "that null, but the contour is pointwise with no ",
+                   "family-wise correction, so the contiguous ",
+                   "12-30 d region around the late peak -- not ",
+                   "isolated contour islands elsewhere -- is the ",
+                   "interpretable signal. This is evidence of ",
+                   "*association and precedence at the planted ",
+                   "thermal period*, recovered from increments and ",
+                   "temperature alone; it is not evidence that ",
+                   "temperature caused the rhythm, which would need ",
+                   "a manipulated-temperature design. Method: ",
+                   "Morlet CWT and COI after Torrence & Compo ",
+                   "(1998); coherence, smoothing and phase arrows ",
+                   "after Grinsted et al. (2004)."),
+            which.max(incr6), sum(incr6),
             fmt(peak6, 2), period6,
             fmt(rsq6[imax6[1], imax6[2]]),
-            fmt(period_at_max6, 2),
-            fmt((imax6[2] - 1) * dt6, 2), fmt(phase6, 3),
-            fmt(lead6, 2), lag6 * dt6, fmt(phase_truth6, 3),
-            period6, pct(mean(sig6[coi6]))),
-    "",
+            fmt(period_at_max6, 2), fmt(imax6[2], 0),
+            fmt(phase6, 3), fmt(lead6, 2), lag6 * dt6,
+            fmt(phase_truth6, 3), period6,
+            pct(mean(sig6[coi6]))),
     paste0("**Limitations.** Exploratory module: the contour is ",
            "pointwise (no family-wise correction), so isolated ",
            "contour islands are expected under the null; read ",
@@ -1631,6 +1675,16 @@ add("## Audit trail",
             sum(covered$ci_covers_truth),
             pct(mean(covered$ci_covers_truth), 0), nrow(warn_df),
             nrow(warn_all)),
+    "",
+    "## References",
+    "",
+    paste0("- Torrence, C. & Compo, G. P. (1998). A practical guide ",
+           "to wavelet analysis. *Bulletin of the American ",
+           "Meteorological Society* 79(1): 61-78."),
+    paste0("- Grinsted, A., Moore, J. C. & Jevrejeva, S. (2004). ",
+           "Application of the cross wavelet transform and wavelet ",
+           "coherence to geophysical time series. *Nonlinear ",
+           "Processes in Geophysics* 11(5/6): 561-566."),
     "",
     "## Files",
     "",
