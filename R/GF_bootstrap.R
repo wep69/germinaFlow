@@ -23,7 +23,12 @@
 #'     \emph{whole blocks} with replacement, keeping every cell of a
 #'     drawn block together, so the block pairing is preserved.
 #'     Measures between-block uncertainty. With few blocks (the usual
-#'     4--5) intervals are fragile; the number of blocks is reported.
+#'     4--5) intervals are fragile; the number of blocks is reported,
+#'     and resampling fewer than 8 blocks issues a runtime warning
+#'     that is also recorded in \code{$warnings} (the same centralised
+#'     warning fires on every \code{"auto"} path that resolves to
+#'     whole-block resampling: here, [GF_tte()], [GF_compare()],
+#'     [GF_hydrothermal()] and [GF_vigor()]).
 #'     Does not measure within-block unit variation separately.}
 #'   \item{\code{"strata"}}{Resamples units within
 #'     cell \eqn{\times} stratum, where \code{strata} names a declared
@@ -104,10 +109,26 @@
 #'   \code{"normal"} or \code{"bca"}.
 #' @param strata Name of a unit-level column declaring strata; required
 #'   for \code{context = "strata"}.
+#' @param parallel,workers Optional parallel resampling (Fase F):
+#'   `parallel = FALSE` (default) runs serially and needs no backend.
+#'   `parallel = TRUE` maps resamples over `workers` base-R
+#'   `parallel` workers (forked `mclapply` on Unix-alikes, a PSOCK
+#'   cluster on Windows; `workers = NULL` uses physical cores minus
+#'   one). Per-resample seeds are pre-generated in the master process
+#'   and each resample starts from its own seed in both modes, so
+#'   serial and parallel runs with the same `seed` give `identical()`
+#'   replicates and summaries; the backend/workers actually used and
+#'   the per-resample seeds are recorded (`$parallel`,
+#'   `$replicate_seeds`). The BCa jackknife is mapped the same way.
+#'   On Windows the workers load the installed `germinaFlow`, which
+#'   must be the same version as this session (checked; a
+#'   `load_all()` development copy is refused with an error).
 #' @param estimands Optional subset of estimands (time-to-event:
-#'   \code{"d"}, \code{"e"}, \code{"b"}, \code{"T10"}, \code{"T50"},
-#'   \code{"T90"}, \code{"P(t)"} at the fitted times; indices: index
-#'   names). Default: all estimands of the object.
+#'   \code{"d"}, \code{"e"}, \code{"b"}, \code{"T10"}, \code{"T25"},
+#'   \code{"T50"}, \code{"T75"}, \code{"T90"} (quantiles of the
+#'   germinable fraction, quartiles included), \code{"P(t)"} at the
+#'   fitted times; indices: index names, quartiles \code{"t25"}/
+#'   \code{"t75"} included). Default: all estimands of the object.
 #'
 #' @return An object of class \code{germinaFlow_bootstrap}: list with
 #'   \code{summary} (one row per profile/cell \eqn{\times} estimand:
@@ -119,8 +140,31 @@
 #'   (resampling unit, what it measures, what it does not measure),
 #'   \code{inferential} (\code{FALSE} for \code{"seeds"} and
 #'   \code{"permutation"}), \code{method}, \code{B}, \code{seed},
-#'   \code{B.used}, \code{B.failed}, \code{source} (the input object
-#'   class) and \code{warnings}. The replicates can be passed to
+#'   \code{B.used}, \code{B.failed}, \code{source} (character naming
+#'   the source analysis: \code{"tte"}, \code{"indices"} or
+#'   \code{"vigor"}), \code{design} (the declared design carried from
+#'   the input object, so the bootstrap object is self-describing in
+#'   reports), \code{source_type} (the same source-analysis name as
+#'   \code{source}, under an unambiguous field name),
+#'   \code{inference_scope} (character stating what the resampling
+#'   supports inference about -- between units, between blocks,
+#'   conditional on stratum, model-based, or explicitly
+#'   non-inferential for \code{"seeds"}/\code{"permutation"}),
+#'   \code{retry_count}/\code{retry_resamples} (multi-start retry
+#'   attempts / resamples that needed them when refitting a
+#'   time-to-event model; 0 for indices/vigor),
+#'   \code{identifiability} (for a [GF_tte()] source: the per-profile
+#'   identifiability record of the fit -- \code{model_G_at_end},
+#'   \code{model_remaining}, \code{d_identified} -- carried through
+#'   so intervals published from this object keep the guard; also
+#'   merged into \code{summary} as \code{identified}/
+#'   \code{model_G_at_end}/\code{model_remaining}/
+#'   \code{extrapolated} columns) and
+#'   \code{parallel} (execution record: backend actually used and
+#'   workers), \code{replicate_seeds} (the pre-generated
+#'   per-resample seeds; replay resample \code{i} with
+#'   \code{set.seed(replicate_seeds[i])}) and
+#'   \code{warnings}. The replicates can be passed to
 #'   [GF_compare()] via its \code{boot} argument so contrasts use
 #'   exactly this distribution.
 #'
@@ -206,8 +250,10 @@ GF_bootstrap <- function(x,
                                      "seeds", "parametric", "permutation"),
                          B = 499L, seed = NULL, conf.level = 0.95,
                          method = c("t", "percentile", "normal", "bca"),
-                         strata = NULL, estimands = NULL) {
+                         strata = NULL, estimands = NULL,
+                         parallel = FALSE, workers = NULL) {
   context <- match.arg(context); method <- match.arg(method)
+  par_spec <- .gf_parallel_spec(parallel, workers)
   if (!inherits(x, c("germinaFlow_tte", "germinaFlow_indices",
                      "germinaFlow_vigor")))
     stop("`x` must be a germinaFlow_tte object from GF_tte(), a ",
@@ -255,6 +301,12 @@ GF_bootstrap <- function(x,
          call. = FALSE)
 
   warns <- character()
+  if (context == "blocks") {
+    units_fb <- if (!is.null(x$data)) x$data$units else x$by_unit
+    w_fb <- .gf_few_blocks_warning(
+      .gf_n_blocks(units_fb, design$block))
+    if (!is.null(w_fb)) warns <- c(warns, w_fb)
+  }
   if (context == "seeds")
     warns <- c(warns, paste0(
       "context = \"seeds\" is a DIAGNOSTIC ONLY: resampling seeds within ",
@@ -281,18 +333,35 @@ GF_bootstrap <- function(x,
   estimate <- prep$estimate            # profiles x estimands
   n_prof <- length(labels); n_est <- length(est_names)
 
-  if (!is.null(seed)) {
-    if (exists(".Random.seed", envir = .GlobalEnv, inherits = FALSE)) {
-      old_seed <- get(".Random.seed", envir = .GlobalEnv)
-      on.exit(assign(".Random.seed", old_seed, envir = .GlobalEnv),
-              add = TRUE)
-    } else on.exit(rm(".Random.seed", envir = .GlobalEnv), add = TRUE)
-    set.seed(seed)
-  }
-
-  reps <- matrix(NA_real_, B, n_prof * n_est)
-  for (i in seq_len(B)) {
+  ## Fase F: per-resample seeds pre-generated in the master (seeded
+  ## and guarded when `seed` is given; drawn from the caller's RNG
+  ## and recorded when it is not). Every resample -- serial or on a
+  ## worker -- starts with set.seed(replicate_seeds[i]), so the two
+  ## modes are identical() for the same `seed`. Retry counting is
+  ## returned per resample because worker processes cannot mutate
+  ## the master's retry environment.
+  restore_rng <- .gf_seed_guard(seed)
+  on.exit(restore_rng(), add = TRUE)
+  replicate_seeds <- .gf_replicate_seeds(B)
+  draw_one <- function(i) {
+    rc0 <- if (!is.null(prep$retry_env)) prep$retry_env$count else 0L
+    rr0 <- if (!is.null(prep$retry_env)) prep$retry_env$resamples else 0L
     v <- tryCatch(prep$draw(context, strata), error = function(e) NULL)
+    list(v = v,
+         retry_count = if (!is.null(prep$retry_env))
+                         prep$retry_env$count - rc0 else 0L,
+         retry_resamples = if (!is.null(prep$retry_env))
+                             prep$retry_env$resamples - rr0 else 0L)
+  }
+  mapped <- .gf_map_replicates(replicate_seeds, draw_one, par_spec)
+  reps <- matrix(NA_real_, B, n_prof * n_est)
+  retry_count <- 0L; retry_resamples <- 0L
+  for (i in seq_len(B)) {
+    val <- mapped[[i]]$value
+    if (is.null(val)) next
+    retry_count <- retry_count + val$retry_count
+    retry_resamples <- retry_resamples + val$retry_resamples
+    v <- val$v
     if (!is.null(v) && length(v) == n_prof * n_est) reps[i, ] <- v
   }
   colnames(reps) <- as.vector(outer(labels, est_names,
@@ -312,12 +381,42 @@ GF_bootstrap <- function(x,
 
   jack <- NULL
   if (method == "bca") {
-    jack <- tryCatch(prep$jackknife(context), error = function(e) NULL)
+    ## Delete-one jackknife mapped like the resamples (deterministic
+    ## refits; per-group seeds keep any RNG use inside a refit
+    ## identical between serial and parallel). Retry attempts during
+    ## the jackknife are counted too, as before Fase F.
+    jack_seeds <- .gf_replicate_seeds(prep$n_jack(context))
+    jack_one <- function(i) {
+      rc0 <- if (!is.null(prep$retry_env)) prep$retry_env$count else 0L
+      rr0 <- if (!is.null(prep$retry_env)) prep$retry_env$resamples else 0L
+      v <- tryCatch(prep$jackknife_one(context, i),
+                    error = function(e) NULL)
+      list(v = v,
+           retry_count = if (!is.null(prep$retry_env))
+                           prep$retry_env$count - rc0 else 0L,
+           retry_resamples = if (!is.null(prep$retry_env))
+                               prep$retry_env$resamples - rr0 else 0L)
+    }
+    jack_mapped <- .gf_map_replicates(jack_seeds, jack_one, par_spec)
+    jack_rows <- list()
+    for (i in seq_along(jack_mapped)) {
+      val <- jack_mapped[[i]]$value
+      if (is.null(val)) next
+      retry_count <- retry_count + val$retry_count
+      retry_resamples <- retry_resamples + val$retry_resamples
+      if (!is.null(val$v) && length(val$v) == n_prof * n_est)
+        jack_rows[[length(jack_rows) + 1L]] <- val$v
+    }
+    jack <- if (length(jack_rows) >= 3L) do.call(rbind, jack_rows)
+            else NULL
     if (is.null(jack))
       stop("BCa jackknife failed for this object/context; use ",
            "method = \"percentile\" or \"normal\".", call. = FALSE)
   }
-
+  if (retry_count > 0L)
+    warns <- c(warns, sprintf(
+      "%d multi-start retry attempt(s) in %d resample(s) whose first time-to-event refit failed or gave non-finite estimands (retry_count recorded; among viable retries the highest logLik was kept).",
+      retry_count, retry_resamples))
   df_t <- .gf_boot_df(x, context)
   scales <- vapply(est_names, function(nm)
     .gf_estimand_scale(nm, prep$source), character(1))
@@ -325,6 +424,28 @@ GF_bootstrap <- function(x,
   summary_df <- .gf_boot_summary(estimate, reps, labels, est_names,
                                  scales, guards, method, conf.level,
                                  jack, context, prep$source, df_t)
+  ## Additive (Fase B): carry the GF_tte() identifiability guard into
+  ## the summary (NA columns for indices/vigor sources).
+  ident_prof <- prep$identifiability
+  summary_df$identified <- NA
+  summary_df$model_G_at_end <- NA_real_
+  summary_df$model_remaining <- NA_real_
+  summary_df$extrapolated <- NA
+  if (!is.null(ident_prof)) {
+    pi_row <- match(summary_df$label, labels)
+    summary_df$model_G_at_end <-
+      ident_prof$model_G_at_end[pi_row]
+    summary_df$model_remaining <-
+      ident_prof$model_remaining[pi_row]
+    is_d <- summary_df$estimand == "d"
+    summary_df$identified[is_d] <-
+      ident_prof$d_identified[pi_row[is_d]]
+    summary_df$extrapolated <- vapply(seq_len(nrow(summary_df)),
+      function(i) .gf_extrapolated_flag(summary_df$estimand[i],
+                                        summary_df$model_G_at_end[i],
+                                        x$last_time),
+      logical(1))
+  }
   for (w in warns) warning(w, call. = FALSE)
   structure(
     list(summary = summary_df, replicates = reps, labels = labels,
@@ -335,6 +456,17 @@ GF_bootstrap <- function(x,
          method = method, df = df_t, B = B, seed = seed, B.used = B.used,
          B.failed = B.failed, conf.level = conf.level,
          source = prep$source, strata = strata, warnings = warns,
+         ## Additive fields (Fase A): the declared design and an
+         ## explicit source/inference record, so a bootstrap object
+         ## alone carries its design into GF_report_bundle() and
+         ## $source (kept, character, for compatibility) is no
+         ## longer the only source record. No existing field changes.
+         design = design, source_type = prep$source,
+         inference_scope = .gf_inference_scope(context),
+         parallel = par_spec, replicate_seeds = replicate_seeds,
+         retry_count = as.integer(retry_count),
+         retry_resamples = as.integer(retry_resamples),
+         identifiability = ident_prof,
          call = match.call()),
     class = "germinaFlow_bootstrap")
 }
@@ -351,9 +483,15 @@ print.germinaFlow_bootstrap <- function(x, ...) {
   print(x$summary[, c("label", "estimand", "estimate", "ci_lower",
                       "ci_upper", "se_boot", "B.used", "B.failed")],
         row.names = FALSE)
+  if (!is.null(x$parallel))
+    cat(sprintf("  execution: %s (workers = %d)\n",
+                x$parallel$backend, x$parallel$workers))
   cat(sprintf("  B = %d, B.used = %d, B.failed = %d, seed = %s\n",
               x$B, x$B.used, x$B.failed,
               if (is.null(x$seed)) "NULL" else x$seed))
+  if (!is.null(x$retry_count) && x$retry_count > 0L)
+    cat(sprintf("  multi-start retries: %d attempt(s) in %d resample(s)\n",
+                x$retry_count, x$retry_resamples))
   if (length(x$warnings)) {
     cat("  warnings:\n")
     for (w in x$warnings) cat("    -", w, "\n")
@@ -406,6 +544,25 @@ print.germinaFlow_bootstrap <- function(x, ...) {
     p <- if (source == "indices" && nm == "grp") v / 100 else v
     sum(p <= guard | p >= 1 - guard)
   } else if (scale == "log") sum(v <= 1e-4) else 0L
+}
+
+## One-line statement of what a resampling context supports inference
+## about, recorded as $inference_scope on the bootstrap object. The
+## non-inferential contexts say so in the string itself, so the scope
+## cannot be misread when the object travels without its print output.
+.gf_inference_scope <- function(context) {
+  switch(context,
+    units = "inferential: between experimental units within design cell",
+    blocks = "inferential: between whole blocks",
+    strata = paste0("inferential: between experimental units ",
+                    "conditional on the declared stratum"),
+    seeds = paste0("diagnostic only: within-unit seed variation ",
+                   "(not inferential)"),
+    parametric = paste0("inferential under the fitted model: ",
+                        "simulated assays"),
+    permutation = paste0("null distribution for testing ",
+                         "(not a confidence interval)"),
+    context)
 }
 
 .gf_context_definition <- function(context) {
@@ -555,33 +712,28 @@ print.germinaFlow_bootstrap <- function(x, ...) {
   est_names_all <- all_names
   keep_cols <- unlist(lapply(match(estimands, est_names_all), function(ei)
     (ei - 1L) * length(labels) + seq_along(labels)))
+  retry_env <- new.env(parent = emptyenv())
+  retry_env$count <- 0L; retry_env$resamples <- 0L
   refit <- function(adapter_dat) {
-    res <- tryCatch(.gf_drmte_adapter(adapter_dat, x$param_formulas,
-                                      x$dist,
-                                      pure_cell = !isTRUE(x$custom_formulas) &&
-                                        !length(switch(x$block_effect,
-                                          fixed_e = "e", fixed_d_e = "de",
-                                          character())),
-                                      cells = x$design$cells$cell,
-                                      start = x$coef),
-                    error = function(e) NULL)
-    if (is.null(res))
-      res <- tryCatch(.gf_drmte_adapter(adapter_dat, x$param_formulas,
-                                        x$dist,
-                                        pure_cell = !isTRUE(x$custom_formulas) &&
-                                          !length(switch(x$block_effect,
-                                            fixed_e = "e", fixed_d_e = "de",
-                                            character())),
-                                        cells = x$design$cells$cell),
-                      error = function(e) NULL)
-    if (is.null(res)) return(NULL)
-    cf <- coef(res$fit)
-    if (length(cf) != length(x$coef) || any(!is.finite(cf))) return(NULL)
-    est <- .gf_tte_estimands(cf, profile_mats, segments, x$dist,
-                             x$times, est_names_all)
-    v <- as.vector(est)[keep_cols]
-    if (any(!is.finite(v))) return(NULL)
-    v
+    out <- .gf_tte_refit(
+      adapter_dat, x$param_formulas, x$dist,
+      pure_cell = !isTRUE(x$custom_formulas) &&
+        !length(switch(x$block_effect, fixed_e = "e",
+                       fixed_d_e = "de", character())),
+      cells = x$design$cells$cell, start = x$coef,
+      validate = function(cf) {
+        if (length(cf) != length(x$coef)) return(NULL)
+        est <- .gf_tte_estimands(cf, profile_mats, segments, x$dist,
+                                 x$times, est_names_all)
+        v <- as.vector(est)[keep_cols]
+        if (any(!is.finite(v))) NULL else v
+      })
+    if (out$retries > 0L) {
+      retry_env$count <- retry_env$count + out$retries
+      retry_env$resamples <- retry_env$resamples + 1L
+    }
+    if (!out$ok) return(NULL)
+    out$value
   }
   draw <- function(context, strata) {
     if (context %in% c("units", "blocks")) {
@@ -615,17 +767,14 @@ print.germinaFlow_bootstrap <- function(x, ...) {
     }
     stop("Unknown context.", call. = FALSE)
   }
-  jackknife <- function(context) {
-    groups <- if (context == "blocks")
-      split(units$unit_id, units[[block_col]])
+  jack_groups <- function(context)
+    if (context == "blocks") split(units$unit_id, units[[block_col]])
     else as.list(units$unit_id)
-    rows <- lapply(groups, function(drop_ids) {
-      keep <- setdiff(units$unit_id, drop_ids)
-      refit(.gf_tte_adapter_data(x$data, units, keep, x$removals))
-    })
-    rows <- rows[!vapply(rows, is.null, logical(1))]
-    if (length(rows) < 3L) return(NULL)
-    do.call(rbind, rows)
+  n_jack <- function(context) length(jack_groups(context))
+  jackknife_one <- function(context, i) {
+    drop_ids <- jack_groups(context)[[i]]
+    keep <- setdiff(units$unit_id, drop_ids)
+    refit(.gf_tte_adapter_data(x$data, units, keep, x$removals))
   }
   guards <- matrix(1e-4, length(labels), length(estimands),
                    dimnames = list(labels, estimands))
@@ -636,8 +785,10 @@ print.germinaFlow_bootstrap <- function(x, ...) {
     guards[pi, ] <- 0.5 / denom
   }
   list(labels = labels, estimands = estimands, estimate = estimate,
-       guards = guards, draw = draw, jackknife = jackknife,
-       source = "tte")
+       guards = guards, draw = draw, n_jack = n_jack,
+       jackknife_one = jackknife_one,
+       source = "tte", retry_env = retry_env,
+       identifiability = .gf_tte_identifiability_profiles(x))
 }
 
 ## Replace interval counts in a copy of the adapter data (seeds /
@@ -801,14 +952,13 @@ print.germinaFlow_bootstrap <- function(x, ...) {
     }
     stop("Unknown context.", call. = FALSE)
   }
-  jackknife <- function(context) {
-    groups <- if (context == "blocks")
+  jack_groups <- function(context)
+    if (context == "blocks")
       split(seq_len(nrow(by_unit)), by_unit[[block_col]])
     else as.list(seq_len(nrow(by_unit)))
-    rows <- lapply(groups, function(drop_idx)
-      cell_means(by_unit[-drop_idx, , drop = FALSE]))
-    do.call(rbind, rows)
-  }
+  n_jack <- function(context) length(jack_groups(context))
+  jackknife_one <- function(context, i)
+    cell_means(by_unit[-jack_groups(context)[[i]], , drop = FALSE])
   guards <- matrix(1e-3, length(labels), length(estimands),
                    dimnames = list(labels, estimands))
   for (pi in seq_along(labels)) {
@@ -816,8 +966,8 @@ print.germinaFlow_bootstrap <- function(x, ...) {
     if (is.finite(denom) && denom > 0) guards[pi, ] <- 0.5 / denom
   }
   list(labels = labels, estimands = estimands, estimate = estimate,
-       guards = guards, draw = draw, jackknife = jackknife,
-       source = "indices")
+       guards = guards, draw = draw, n_jack = n_jack,
+       jackknife_one = jackknife_one, source = "indices")
 }
 
 .gf_indices_seeds_draw <- function(x, estimands, labels) {
@@ -921,19 +1071,18 @@ print.germinaFlow_bootstrap <- function(x, ...) {
          "GF_vigor() objects; use \"units\", \"blocks\", ",
          "\"strata\" or \"permutation\".", call. = FALSE)
   }
-  jackknife <- function(context) {
-    groups <- if (context == "blocks")
+  jack_groups <- function(context)
+    if (context == "blocks")
       split(seq_len(nrow(by_unit)), by_unit[[block_col]])
     else as.list(seq_len(nrow(by_unit)))
-    rows <- lapply(groups, function(drop_idx)
-      cell_means(by_unit[-drop_idx, , drop = FALSE]))
-    do.call(rbind, rows)
-  }
+  n_jack <- function(context) length(jack_groups(context))
+  jackknife_one <- function(context, i)
+    cell_means(by_unit[-jack_groups(context)[[i]], , drop = FALSE])
   guards <- matrix(1e-3, length(labels), length(estimands),
                    dimnames = list(labels, estimands))
   list(labels = labels, estimands = estimands, estimate = estimate,
-       guards = guards, draw = draw, jackknife = jackknife,
-       source = "vigor")
+       guards = guards, draw = draw, n_jack = n_jack,
+       jackknife_one = jackknife_one, source = "vigor")
 }
 
 .gf_boot_df <- function(x, context) {
@@ -942,4 +1091,29 @@ print.germinaFlow_bootstrap <- function(x, ...) {
   if (context == "blocks" && !is.null(x$design$block))
     return(length(unique(units[[x$design$block]])) - 1L)
   min(table(units$cell)) - 1L
+}
+
+## ---- internal: few-blocks warning (centralised, Fase B) -----------------
+## Whole-block resampling with fewer than 8 blocks rests on very few
+## resampling entities; every path that resolves to context "blocks"
+## (explicit or via "auto": GF_bootstrap(), GF_tte(), GF_compare(),
+## GF_hydrothermal(), GF_vigor()) issues this same warning and records
+## it in the object's $warnings. Returns NULL when not applicable.
+
+.gf_n_blocks <- function(units, block_col) {
+  if (is.null(block_col) || is.null(units) ||
+      !block_col %in% names(units)) return(NA_integer_)
+  length(unique(units[[block_col]]))
+}
+
+.gf_few_blocks_warning <- function(n_blocks) {
+  if (length(n_blocks) != 1L || is.na(n_blocks) || n_blocks >= 8L)
+    return(NULL)
+  sprintf(paste0(
+    "Only %d block(s) (< 8): whole-block bootstrap intervals rest on ",
+    "very few resampling entities (t df = %d) and are fragile; ",
+    "interpret with that caveat and prefer more blocks in future ",
+    "assays. The resampling context is unchanged (blocks are still ",
+    "resampled whole, preserving the pairing)."),
+    n_blocks, max(n_blocks - 1L, 0L))
 }

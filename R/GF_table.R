@@ -91,10 +91,14 @@
 #' letters status, power failure rule, ...) and `column_definitions`
 #' (a named character vector defining every column present).
 #'
-#' Grouping letters are not added: they still await a public
-#' estimands-plus-covariance entry point in \pkg{ScottKnottX} (see
-#' [GF_compare()]); the letters status is reported in `notes` instead
-#' of being faked.
+#' Grouping letters are not added to the table itself: they are
+#' computed by [GF_compare()] through the public
+#' \code{ScottKnottX::SK_estimands()} entry point (published
+#' development version 0.4.0.9001, declared direction -- time
+#' estimands: letter \code{"a"} = fastest; others: \code{"a"} =
+#' largest) and reported in the compare object; the letters status is
+#' carried in `notes`, and letters are never faked when ScottKnottX is
+#' absent or too old.
 #'
 #' @param x A germinaFlow object (see Details).
 #' @param what Which table to return for objects that carry more than
@@ -102,11 +106,26 @@
 #' @param estimands Optional character vector restricting the rows to
 #'   these estimands/indices/parameters. Unknown names are an error
 #'   listing what is available.
+#' @param engine Rendering engine: `\"data.frame\"` (default,
+#'   canonical table, unchanged), `\"tinytable\"` (primary editorial
+#'   engine; booktabs LaTeX/HTML/Typst), `\"flextable\"` (Word) or
+#'   `\"gt\"`. Engines are optional Suggests; without the package
+#'   installed the canonical data frame is returned with an actionable
+#'   warning (graceful degradation). Numbers are copied from the
+#'   canonical table, never recomputed.
+#' @param style Editorial style: `\"journal\"` (default; Q1 =
+#'   target-journal quartile: booktabs rules, estimate [CI] in one
+#'   column, footnotes declaring interval method, replication and
+#'   flags, plus an interpretation note) or `\"plain\"`.
+#' @param digits Decimal digits for rendered estimates/intervals.
+#' @param caption Optional table caption/title.
 #' @param ... Ignored (for S3 consistency).
 #'
-#' @return A data frame with the common columns described above plus
-#'   object-specific columns, and attributes `source_class`, `notes`
-#'   and `column_definitions`.
+#' @return For `engine = \"data.frame\"`, a data frame with the common
+#'   columns described above plus object-specific columns, and
+#'   attributes `source_class`, `notes` and `column_definitions`.
+#'   For other engines, the rendered table object with the canonical
+#'   specification in attribute `gf_spec`.
 #'
 #' @seealso [GF_plot()] for the figures this table is the textual
 #'   version of; [GF_plot_alt_text()] and [GF_save_plot()].
@@ -169,11 +188,21 @@
 #' suppressWarnings(GF_table(GF_curve(gf_diag, B = 99, seed = 1)))
 #'
 #' @export
-GF_table <- function(x, what = NULL, estimands = NULL, ...) {
-  UseMethod("GF_table")
+GF_table <- function(x, what = NULL, estimands = NULL,
+                     engine = c("data.frame", "tinytable",
+                                "flextable", "gt"),
+                     style = c("journal", "plain"), digits = 3L,
+                     caption = NULL, ...) {
+  engine <- match.arg(engine); style <- match.arg(style)
+  mname <- paste0("GF_table.", class(x)[1L])
+  m <- if (exists(mname, envir = asNamespace("germinaFlow"),
+                  inherits = FALSE))
+    get(mname, envir = asNamespace("germinaFlow")) else GF_table.default
+  df <- m(x, what = what, estimands = estimands, ...)
+  .gf_render_table(df, engine, style, digits, caption)
 }
 
-#' @export
+#' @exportS3Method GF_table default
 GF_table.default <- function(x, what = NULL, estimands = NULL, ...) {
   stop("`GF_table()` has no method for objects of class ",
        paste0("'", class(x), "'", collapse = ", "),
@@ -248,7 +277,7 @@ GF_table.default <- function(x, what = NULL, estimands = NULL, ...) {
 
 ## ---- data -------------------------------------------------------------
 
-#' @export
+#' @exportS3Method GF_table germinaFlow_data
 GF_table.germinaFlow_data <- function(x, what = NULL, estimands = NULL,
                                       ...) {
   units <- x$units
@@ -291,7 +320,7 @@ GF_table.germinaFlow_data <- function(x, what = NULL, estimands = NULL,
 
 ## ---- preflight --------------------------------------------------------
 
-#' @export
+#' @exportS3Method GF_table germinaFlow_preflight
 GF_table.germinaFlow_preflight <- function(x, what = NULL,
                                            estimands = NULL, ...) {
   bc <- x$by_cell
@@ -333,7 +362,7 @@ GF_table.germinaFlow_preflight <- function(x, what = NULL,
 
 ## ---- indices ----------------------------------------------------------
 
-#' @export
+#' @exportS3Method GF_table germinaFlow_indices
 GF_table.germinaFlow_indices <- function(x, what = NULL,
                                          estimands = NULL, ...) {
   s <- x$summary
@@ -383,7 +412,7 @@ GF_table.germinaFlow_indices <- function(x, what = NULL,
 
 ## ---- curve ------------------------------------------------------------
 
-#' @export
+#' @exportS3Method GF_table germinaFlow_curve
 GF_table.germinaFlow_curve <- function(x, what = NULL, estimands = NULL,
                                        ...) {
   e <- x$estimands
@@ -423,7 +452,7 @@ GF_table.germinaFlow_curve <- function(x, what = NULL, estimands = NULL,
 
 ## ---- tte --------------------------------------------------------------
 
-#' @export
+#' @exportS3Method GF_table germinaFlow_tte
 GF_table.germinaFlow_tte <- function(x, what = NULL, estimands = NULL,
                                      ...) {
   e <- x$estimands
@@ -432,13 +461,26 @@ GF_table.germinaFlow_tte <- function(x, what = NULL, estimands = NULL,
   n_units <- vapply(cell, function(cc)
     sum(x$data$units$cell == cc), integer(1))
   if (!("cell" %in% names(e))) n_units[] <- nrow(x$data$units)
-  ci_method <- sprintf("bootstrap percentile (%s, B.used = %d)",
+  ci_m <- if (is.null(x$ci_method)) "percentile" else x$ci_method
+  ci_method <- sprintf("bootstrap %s (%s, B.used = %d)",
+                       if (ci_m == "t") "t-inflated SD" else "percentile",
                        x$boot$context, x$boot$B.used)
+  g_end <- if ("model_G_at_end" %in% names(e)) e$model_G_at_end
+           else rep(NA_real_, nrow(e))
+  remaining <- if ("model_remaining" %in% names(e)) e$model_remaining
+               else rep(NA_real_, nrow(e))
+  extrapolated <- if ("extrapolated" %in% names(e)) e$extrapolated
+                  else rep(NA, nrow(e))
   flag <- vapply(seq_len(nrow(e)), function(i) {
     z <- e[i, ]
     .gf_flag_join(
-      if (identical(z$estimand, "d") && isFALSE(z$identified))
-        "d not identified (model G(t_end) < 0.90: no final plateau); report P(t_end) instead",
+      if (identical(z$estimand, "d") && isFALSE(z$identified) &&
+          is.finite(g_end[i]) && g_end[i] >= 0.85)
+        sprintf("d borderline identified (model G(t_end) = %.3f in [0.85, 0.90): near the threshold, crossing it by noise selects underestimates of d; read d next to P(t_end)", g_end[i])
+      else if (identical(z$estimand, "d") && isFALSE(z$identified))
+        "d not identified (model G(t_end) < 0.90: no final plateau); report P(t_end) -- germination by the last day, not capacity -- instead",
+      if (isTRUE(extrapolated[i]))
+        sprintf("%s extrapolated beyond the expressed fraction (model G(t_end) = %.3f)", z$estimand, g_end[i]),
       if (!is.finite(z$ci_lower))
         "no interval (bootstrap not run or fewer than 20 successful refits)")
   }, character(1))
@@ -449,21 +491,32 @@ GF_table.germinaFlow_tte <- function(x, what = NULL, estimands = NULL,
     ci_method = ifelse(is.finite(e$ci_lower), ci_method, "none"),
     n_units = n_units, flag = flag,
     se_boot = e$se_boot, se_sandwich = e$se_sandwich,
-    identified = e$identified, stringsAsFactors = FALSE)
+    identified = e$identified,
+    model_G_at_end = g_end, model_remaining = remaining,
+    extrapolated = extrapolated,
+    B.used = x$boot$B.used, B.failed = x$boot$B.failed,
+    stringsAsFactors = FALSE)
   .gf_table_finish(
     .gf_table_filter(df, estimands), "germinaFlow_tte",
     notes = c(sprintf("Interval-censored %s time-to-event model with never-germinating fraction; denominator: %s; last inspection t = %g.",
                       x$dist, x$denominator, x$last_time),
-              "d = germinable fraction (capacity), e = model median of the germinable fraction, b = uniformity/slope; T10/T50/T90 are quantiles of the germinable fraction, P(t) is the absolute germinated proportion by t.",
+              "d = germinable fraction (capacity), e = model median of the germinable fraction, b = uniformity/slope; T10/T25/T50/T75/T90 are quantiles of the germinable fraction (declared basis, quartiles included), P(t) is the absolute germinated proportion by t -- P(t_end) is germination by the last day, not capacity, and is not comparable across assays with different durations.",
+              "The G(t_end) >= 0.90 guard is a population filter computed from the fitted model, not a per-assay certificate: near the threshold, approval correlates with underestimating d, and a misspecified tail can produce a false plateau it cannot detect (cross-check GF_tte_diag()).",
+              sprintf("Bootstrap B = %d, B.used = %d, B.failed = %d (shown even when zero).", x$boot$B, x$boot$B.used, x$boot$B.failed),
               x$sandwich_note, x$warnings),
     extra_defs = c(se_boot = "bootstrap SD of the estimand",
                    se_sandwich = "cluster-robust sandwich SE (saturated cell model only; NA otherwise)",
-                   identified = "for d: whether the plateau identifies it (NA for other estimands)"))
+                   identified = "for d: whether model G(t_end) >= 0.90 identifies it (NA for other estimands)",
+                   model_G_at_end = "model fraction of the germinable population expressed by t_end, G(t_end) = P(t_end)/d",
+                   model_remaining = "model still-to-germinate remainder d - P(t_end)",
+                   extrapolated = "quantile beyond the expressed fraction (e.g. T90 when G(t_end) < 0.90, T50/e when < 0.50)",
+                   B.used = "successful bootstrap refits",
+                   B.failed = "failed/non-finite bootstrap refits (shown even when zero)"))
 }
 
 ## ---- tte_diag ---------------------------------------------------------
 
-#' @export
+#' @exportS3Method GF_table germinaFlow_tte_diag
 GF_table.germinaFlow_tte_diag <- function(x, what = NULL,
                                           estimands = NULL, ...) {
   s <- x$summary
@@ -489,7 +542,7 @@ GF_table.germinaFlow_tte_diag <- function(x, what = NULL,
 
 ## ---- compare ----------------------------------------------------------
 
-#' @export
+#' @exportS3Method GF_table germinaFlow_compare
 GF_table.germinaFlow_compare <- function(x, what = NULL,
                                          estimands = NULL, ...) {
   what <- if (is.null(what)) "contrasts" else
@@ -523,12 +576,16 @@ GF_table.germinaFlow_compare <- function(x, what = NULL,
       flag = ifelse(e$estimand == "d" & !is.na(e$d_identified) &
                       !e$d_identified,
                     "d not identified in this cell (no final plateau)", ""),
-      scale = e$scale, B.used = e$B.used, stringsAsFactors = FALSE)
+      scale = e$scale, B.used = e$B.used,
+      B.failed = if ("B.failed" %in% names(e)) e$B.failed
+                 else x$source$B.failed,
+      stringsAsFactors = FALSE)
     return(.gf_table_finish(
       .gf_table_filter(df, estimands), "germinaFlow_compare",
       notes = notes,
       extra_defs = c(scale = "inference scale of the estimand (logit/log/identity)",
-                     B.used = "bootstrap replicates behind the interval")))
+                     B.used = "bootstrap replicates behind the interval",
+                     B.failed = "failed/non-finite bootstrap replicates (shown even when zero)")))
   }
   z <- x$contrasts
   flag <- vapply(seq_len(nrow(z)), function(i) {
@@ -558,7 +615,10 @@ GF_table.germinaFlow_compare <- function(x, what = NULL,
     difference_ci_upper = z$difference_ci_upper,
     scale = z$scale, p_value = z$p_value, p_adjusted = z$p_adjusted,
     adjust = z$adjust, family_size = z$family_size,
-    B.used = z$B.used, stringsAsFactors = FALSE)
+    B.used = z$B.used,
+    B.failed = if ("B.failed" %in% names(z)) z$B.failed
+               else x$source$B.failed,
+    stringsAsFactors = FALSE)
   if (nrow(x$excluded)) {
     ex <- data.frame(
       source = "compare",
@@ -575,7 +635,8 @@ GF_table.germinaFlow_compare <- function(x, what = NULL,
       difference_ci_upper = NA_real_, scale = NA_character_,
       p_value = NA_real_, p_adjusted = NA_real_,
       adjust = x$family$adjust, family_size = NA_integer_,
-      B.used = NA_integer_, stringsAsFactors = FALSE)
+      B.used = NA_integer_, B.failed = NA_integer_,
+      stringsAsFactors = FALSE)
     df <- rbind(df, ex)
   }
   .gf_table_finish(
@@ -595,15 +656,24 @@ GF_table.germinaFlow_compare <- function(x, what = NULL,
       p_adjusted = "p-value adjusted over the declared family",
       adjust = "multiplicity adjustment method",
       family_size = "number of contrasts in the adjustment family",
-      B.used = "bootstrap replicates behind the contrast"))
+      B.used = "bootstrap replicates behind the contrast",
+      B.failed = "failed/non-finite bootstrap replicates (shown even when zero; NA for excluded contrasts)"))
 }
 
 ## ---- bootstrap --------------------------------------------------------
 
-#' @export
+#' @exportS3Method GF_table germinaFlow_bootstrap
 GF_table.germinaFlow_bootstrap <- function(x, what = NULL,
                                            estimands = NULL, ...) {
   s <- x$summary
+  ident_col <- if ("identified" %in% names(s)) s$identified
+               else rep(NA, nrow(s))
+  g_col <- if ("model_G_at_end" %in% names(s)) s$model_G_at_end
+           else rep(NA_real_, nrow(s))
+  rem_col <- if ("model_remaining" %in% names(s)) s$model_remaining
+             else rep(NA_real_, nrow(s))
+  ext_col <- if ("extrapolated" %in% names(s)) s$extrapolated
+             else rep(NA, nrow(s))
   df <- data.frame(
     source = "bootstrap", cell = s$label, estimand = s$estimand,
     estimate = s$estimate, ci_lower = s$ci_lower, ci_upper = s$ci_upper,
@@ -611,9 +681,17 @@ GF_table.germinaFlow_bootstrap <- function(x, what = NULL,
     ci_method = ifelse(is.finite(s$ci_lower),
                        .gf_ci_label(x$method, x$context), "none"),
     n_units = NA_integer_,
-    flag = ifelse(!x$inferential,
-                  "NOT inferential: diagnostic/null distribution only", ""),
+    flag = vapply(seq_len(nrow(s)), function(i) .gf_flag_join(
+      if (!x$inferential)
+        "NOT inferential: diagnostic/null distribution only",
+      if (identical(s$estimand[i], "d") && isFALSE(ident_col[i]))
+        "d not identified (model G(t_end) < 0.90); report P(t_end) -- germination by the last day, not capacity -- instead",
+      if (isTRUE(ext_col[i]))
+        sprintf("%s extrapolated beyond the expressed fraction (model G(t_end) = %.3f)", s$estimand[i], g_col[i])),
+      character(1)),
     scale = s$scale, se_boot = s$se_boot, bias_boot = s$bias_boot,
+    identified = ident_col, model_G_at_end = g_col,
+    model_remaining = rem_col, extrapolated = ext_col,
     B.used = s$B.used, B.failed = s$B.failed,
     stringsAsFactors = FALSE)
   .gf_table_finish(
@@ -630,13 +708,17 @@ GF_table.germinaFlow_bootstrap <- function(x, what = NULL,
     extra_defs = c(scale = "inference scale (logit/log/identity)",
                    se_boot = "bootstrap SD on the natural scale",
                    bias_boot = "bootstrap bias (mean of replicates - estimate)",
+                   identified = "for d from a GF_tte() source: whether model G(t_end) >= 0.90 identifies it",
+                   model_G_at_end = "model G(t_end) of the source GF_tte() profile (NA for indices/vigor)",
+                   model_remaining = "model d - P(t_end) of the source profile",
+                   extrapolated = "quantile beyond the expressed fraction",
                    B.used = "successful bootstrap replicates",
                    B.failed = "failed bootstrap replicates"))
 }
 
 ## ---- hydrothermal -----------------------------------------------------
 
-#' @export
+#' @exportS3Method GF_table germinaFlow_hydrothermal
 GF_table.germinaFlow_hydrothermal <- function(x, what = NULL,
                                               estimands = NULL, ...) {
   what <- if (is.null(what)) "parameters" else
@@ -711,7 +793,7 @@ GF_table.germinaFlow_hydrothermal <- function(x, what = NULL,
 
 ## ---- vigor ------------------------------------------------------------
 
-#' @export
+#' @exportS3Method GF_table germinaFlow_vigor
 GF_table.germinaFlow_vigor <- function(x, what = NULL, estimands = NULL,
                                        ...) {
   what <- if (is.null(what)) "summary" else
@@ -833,7 +915,7 @@ GF_table.germinaFlow_vigor <- function(x, what = NULL, estimands = NULL,
 
 ## ---- power ------------------------------------------------------------
 
-#' @export
+#' @exportS3Method GF_table germinaFlow_power
 GF_table.germinaFlow_power <- function(x, what = NULL, estimands = NULL,
                                        ...) {
   z <- x$table
@@ -861,6 +943,8 @@ GF_table.germinaFlow_power <- function(x, what = NULL, estimands = NULL,
     seeds_per_unit = z$seeds_per_unit, duration = z$duration,
     n_inspections = z$n_inspections, NREP = z$NREP,
     n_success = z$n_success, n_failed = z$n_failed,
+    n_retries = if ("n_retries" %in% names(z)) z$n_retries
+                else NA_integer_,
     n_reject = z$n_reject, power_conditional = z$power_conditional,
     mean_estimate = z$mean_estimate, mean_halfwidth = z$mean_halfwidth,
     recommended = is_rec, stringsAsFactors = FALSE)
@@ -884,9 +968,104 @@ GF_table.germinaFlow_power <- function(x, what = NULL, estimands = NULL,
       NREP = "simulated replicates per scenario",
       n_success = "replicates with a successful fit/decision",
       n_failed = "failed replicates (counted as non-rejections)",
+      n_retries = "multi-start retry attempts in inner time-to-event refits",
       n_reject = "replicates rejecting / meeting the criterion",
       power_conditional = "power among successful replicates only",
       mean_estimate = "mean contrast estimate over successful replicates",
       mean_halfwidth = "mean interval half-width over successful replicates",
       recommended = "smallest scenario reaching the target"))
+}
+
+## ---- editorial (journal) rendering: canonical spec + engines ------
+## Numbers are copied from the canonical data frame, never recomputed.
+## style="journal" targets Q1 (target-journal quartile) manuscripts:
+## booktabs rules, estimate [CI] in one column, footnotes declaring
+## interval method, replication, flags and interpretation.
+
+.gf_fmt_num <- function(z, digits) {
+  ifelse(is.finite(z), formatC(z, format = "f", digits = digits),
+         NA_character_)
+}
+
+.gf_table_spec <- function(df, style = "journal", digits = 3L,
+                           caption = NULL) {
+  stopifnot(is.data.frame(df))
+  est <- .gf_fmt_num(df$estimate, digits)
+  lo <- .gf_fmt_num(df$ci_lower, digits)
+  hi <- .gf_fmt_num(df$ci_upper, digits)
+  ci <- ifelse(is.na(lo) | is.na(hi), est,
+               sprintf("%s [%s, %s]", est, lo, hi))
+  ci[is.na(est)] <- NA_character_
+  out <- data.frame(Cell = df$cell, Estimand = df$estimand,
+                    `Estimate [CI]` = ci, n = df$n_units,
+                    Flag = ifelse(is.na(df$flag), "", df$flag),
+                    check.names = FALSE, stringsAsFactors = FALSE)
+  methods <- unique(df$ci_method[!is.na(df$ci_method) &
+                                   df$ci_method != "none"])
+  notes <- attr(df, "notes")
+  foot <- c(
+    if (length(methods)) paste0("Interval: ",
+                                 paste(methods, collapse = "; "), "."),
+    "n = experimental units (never seeds within a unit).",
+    "NA = undefined estimand; reason in Flag, never a disguised zero.",
+    notes)
+  interp <- paste0(
+    "Read each row as the cell estimate with its between-unit ",
+    "uncertainty; flagged rows (identifiability, undefined, ",
+    "excluded) must not be compared as if unflagged. ",
+    "t25/T50/t75 rows give capacity-speed timing on their declared ",
+    "basis (see notes).")
+  structure(list(data = out, caption = caption, footnotes = foot,
+                 interpretation = interp, style = style,
+                 canonical = df),
+            class = "germinaFlow_table_spec")
+}
+
+.gf_render_table <- function(df, engine, style, digits, caption) {
+  spec <- .gf_table_spec(df, style, digits, caption)
+  if (engine == "data.frame") return(df)
+  pkg <- engine
+  if (!requireNamespace(pkg, quietly = TRUE)) {
+    warning("Package '", pkg, "' is not installed; returning the ",
+            "canonical data.frame. Install it with ",
+            "install.packages('", pkg, "') for engine = \"", pkg,
+            "\".", call. = FALSE)
+    return(df)
+  }
+  d <- spec$data
+  d[is.na(d)] <- ""
+  foot <- paste(c(spec$footnotes, spec$interpretation),
+                collapse = " ")
+  if (engine == "tinytable") {
+    tt <- tinytable::tt(d, caption = caption, notes = foot)
+    tt <- tinytable::style_tt(tt, i = 0, bold = TRUE)
+    ## booktabs rules: top, header, bottom
+    tt <- tinytable::style_tt(tt, i = 0, line = "t", line_width = 0.08)
+    tt <- tinytable::style_tt(tt, i = 0, line = "b", line_width = 0.05)
+    tt <- tinytable::style_tt(tt, i = nrow(d), line = "b",
+                              line_width = 0.08)
+    attr(tt, "gf_spec") <- spec
+    return(tt)
+  }
+  if (engine == "flextable") {
+    ft <- flextable::flextable(d)
+    ft <- flextable::theme_booktabs(ft)
+    ft <- flextable::bold(ft, part = "header")
+    if (!is.null(caption))
+      ft <- flextable::set_caption(ft, caption)
+    ft <- flextable::add_footer_lines(ft, foot)
+    attr(ft, "gf_spec") <- spec
+    return(ft)
+  }
+  if (engine == "gt") {
+    g <- gt::gt(d)
+    if (!is.null(caption)) g <- gt::tab_header(g, title = caption)
+    g <- gt::tab_footnote(g, footnote = foot)
+    g <- gt::tab_options(g, table.border.top.style = "solid",
+                         table.border.bottom.style = "solid",
+                         column_labels.border.bottom.style = "solid")
+    attr(g, "gf_spec") <- spec
+    return(g)
+  }
+  df
 }

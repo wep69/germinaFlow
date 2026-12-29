@@ -317,7 +317,8 @@ GF_data <- function(data, design, unit = "unit_id", time = "time",
          surv_intervals = Surv(intervals$t_start, intervals$t_end,
                                type = "interval2"),
          call = call,
-         meta = list(package_version = "0.1.0",
+         meta = list(package_version =
+                       as.character(utils::packageVersion("germinaFlow")),
                      n_units = nrow(units),
                      inspection_times = sort(unique(tm)))),
     class = "germinaFlow_data")

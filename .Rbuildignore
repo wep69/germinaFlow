@@ -4,3 +4,16 @@
 ^\.gitignore$
 ^.*\.Rproj$
 ^\.Rproj\.user$
+^inst/infographics(/.*)?$
+^inst/cheatsheets/.*\.pdf$
+^inst/cheatsheets/build-cheatsheets\.sh$
+^inst/cheatsheets/latex-.*\.tex$
+^inst/cookbook/cookbook\.html$
+^inst/references/germinaFlow-References\.pdf$
+^inst/validation/windows-11-validation-guide\.pdf$
+^.*\.Rcheck(/.*)?$
+^.*\.tar\.gz$
+^\.DS_Store$
+(^|/)__pycache__(/.*)?$
+^.*\.(aux|log|out|toc|synctex\.gz)$
+^examples-q1$

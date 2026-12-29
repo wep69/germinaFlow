@@ -1,7 +1,7 @@
 Package: germinaFlow
 Type: Package
-Version: 0.6.0
-Date: 2026-12-14
+Version: 0.7.0
+Date: 2026-12-28
 Title: Germination Assays with Declared Experimental Design
 Description: Design-aware analysis of seed germination, emergence and
     vigor assays. The experimental design (completely randomized,
@@ -51,14 +51,28 @@ Description: Design-aware analysis of seed germination, emergence and
     forests with the correct reference line, hydrothermal response,
     vigor and power curves) in the Okabe-Ito colourblind-safe palette
     with alt text generated from the data drawn ('GF_plot_alt_text()',
-    'GF_save_plot()' with '.alt.txt' sidecar). Grouping letters await a
-    public estimands-plus-covariance entry point in 'ScottKnottX'.
+    'GF_save_plot()' with '.alt.txt' sidecar). Grouping letters use 'ScottKnottX::SK_estimands()' when available
+    (letter 'a' on the fastest for time estimands, on the largest
+    otherwise), degrading gracefully with a recorded status otherwise.
     'GF_report_bundle()' writes a self-contained HTML report
     (design, tables, figures with alt text, intervals, pre-flight,
-    session info; no raw data by default). Twelve detailed
-    vignettes, infographics with an atlas, cheatsheets, a cookbook
-    with executed evidence and a verified reference companion are
-    included. 'germinaFlow' is not
+    session info; no raw data by default). 'GF_viability()' fits
+    the Ellis-Roberts viability equation with the Mead & Gray
+    respondent fraction (species constants user-supplied, never
+    invented; dormancy and extrapolation warnings recorded).
+    'GF_bayes()' is an opt-in Bayesian Beta-binomial partial
+    pooling of final germinability by design cell (deterministic
+    grid engine, declared priors with sensitivity; never replaces
+    the frequentist default). 'GF_wavelet()' is an exploratory
+    Morlet wavelet/coherence analysis of germination increments
+    only (cumulative input refused, cone of influence always shown,
+    significance contour only under a named null, four-panel
+    figure). Twelve detailed
+    vignettes, cheatsheets, a cookbook with executed evidence and
+    a verified reference companion are included. Infographics (SVG
+    and dense English image panels with atlases) are maintained in
+    the source repository only and are not included in the built
+    package tarball. 'germinaFlow' is not
     'GerminaR' (Lozano-Isla et al. 2019) and not
     'germinationmetrics'; it complements those index calculators with
     declared design and between-unit uncertainty. Methods follow
@@ -76,8 +90,10 @@ Authors@R: c(
 License: GPL (>= 2)
 Depends: R (>= 4.1.0)
 Imports:
-    ggplot2,
+    ggplot2 (>= 3.4.0),
     graphics,
+    grid,
+    parallel,
     grDevices,
     methods,
     stats,
@@ -85,11 +101,16 @@ Imports:
     tools,
     utils
 Suggests:
-    drcte,
-    drcSeedGerm,
+    drcte (>= 1.0.65),
+    flextable,
+    gt,
+    tinytable,
+    drcSeedGerm (>= 1.0.1),
+    germinationmetrics (>= 0.1.10),
     knitr,
     rmarkdown,
     ScottKnottX,
+    S7 (>= 0.2.2),
     testthat (>= 3.0.0)
 URL: https://github.com/wep69/germinaFlow
 BugReports: https://github.com/wep69/germinaFlow/issues

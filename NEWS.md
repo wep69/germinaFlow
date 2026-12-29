@@ -1,3 +1,409 @@
+# germinaFlow 0.7.0
+
+Modernisation release consolidating phases A--H (development versions
+0.6.0.9001--0.6.0.9008, detailed below). The 16 previously exported
+`GF_` functions are preserved (additive arguments only, except the
+approved interval-default switch), and three new exports approved by
+Walter on 2026-12-28 join the public API -- `GF_viability()`,
+`GF_bayes()` and `GF_wavelet()` -- for 19 exports in total. Nothing
+was submitted to CRAN; Windows 11 validation remains pending (guide
+in `inst/validation/`).
+
+* **Stabilisation (A).** `GF_report_bundle()` no longer fails fatally
+  on a `GF_bootstrap()` object (regression-tested, including legacy
+  objects); `package_version` is read from the installed package;
+  `inst/CITATION` added (no DOI claimed); infographics restored in the
+  repository and excluded from the tarball; single synchronised
+  bibliography; `ggplot2 (>= 3.4.0)` declared.
+* **Coverage (B) and default switch (C).** Known-truth simulation
+  (800 assays/scenario, CRD/RCB/factorial, 4 and 8 entities):
+  percentile coverage 0.791--0.889 and BCa 0.785--0.891 at nominal
+  95%, against 0.923--0.944 for the t-inflated interval. As approved,
+  `GF_tte()` now defaults to `ci_method = "t"` and `GF_indices()` to
+  `method = "t"`; percentile is a documented opt-in, deprecated as a
+  default. Quartile estimands `t25`/`t75` and `T25`/`T75`, `B.failed`
+  columns, multi-start refit retry, `d` identifiability guard with
+  extrapolation flags, and a runtime warning for < 8 blocks.
+* **Editorial tables (C).** `GF_table()` gains
+  `engine = c("data.frame", "tinytable", "flextable", "gt")`,
+  `style = "journal"` (Q1 = target-journal classification), `digits`
+  and `caption`; numbers are copied from the canonical table, never
+  recomputed, with booktabs estimate [CI] rendering and footnotes
+  declaring method, replication and flags. Engines are Suggests with
+  graceful degradation.
+* **Figures/architecture (D).** `GF_plot()` gains `color = NULL`:
+  single colour by name/hex, user vectors (never recycled) or
+  classic/modern palettes (Okabe-Ito default, viridis family,
+  ColorBrewer, grey), with monotone-luminance and
+  white-centred-diverging safeguards, recorded in `gf_plot_info` and
+  declared in alt text. Theme revalidated under ggplot2 4.0.5;
+  internal validators for the 12 S3 classes; `GF_plot.R` split by
+  family. S7 migration of the classes remains a separate gate.
+* **Physiology/longevity (E).** New export `GF_viability()`:
+  Ellis--Roberts viability with Mead & Gray cV (species constants
+  KE/CW/CH/CQ user-supplied, never invented; `sigma_constants` from
+  constants + moisture + temperature), class
+  `germinaFlow_viability` with `print()`/`predict()`, dormancy and
+  extrapolation warnings recorded and signalled. Halotime and
+  thermoinhibition helpers remain internal.
+* **Parallel replicates and cross-validation (F).**
+  `GF_bootstrap()`/`GF_power()` gain `parallel = FALSE, workers = NULL`
+  (base R only); per-replicate seeds make serial and parallel results
+  `identical()` for the same `seed` (seed stream therefore differs
+  from <= 0.6.0.9005). Cross-engine checks: `drcte` direct vs
+  `GF_tte()` max difference 0; `germinationmetrics` parity where
+  definitions coincide, divergences documented; `icenReg` absent, no
+  comparison claimed. Minimum tested Suggests versions declared.
+* **Bayesian opt-in (G).** New export `GF_bayes()`: hierarchical
+  Beta-binomial partial pooling of final germinability over
+  experimental units, hyperparameters integrated on a deterministic
+  grid (`engine = "grid"`), declared priors with a sensitivity table
+  by default; planted-truth coverage 0.955 (95% interval) and 0.945
+  (HDI). `engine = "brms"` errors clearly naming the absent
+  brms/posterior/loo engines. The Bayesian route never replaces the
+  frequentist default; interval-censored cure-fraction modelling
+  remains frontier.
+* **Exploratory wavelet (H).** New export `GF_wavelet()`: Morlet
+  CWT/coherence on germination increments only (cumulative input is
+  an error), in the agriWaveInfer graphics pattern: ggplot2 >= 4.0.5
+  checked at runtime for this module's figure, S7 specification
+  (Suggests), four-panel figure returned as `$figure` (or
+  `figure = FALSE`), COI always shown, mandatory phase arrows inside
+  the COI, significance contour only under a named null, colour
+  argument with the Phase D safeguards, alt text and 600 dpi save.
+* **Grouping letters.** `GF_compare(letters = TRUE)` now computes
+  Scott-Knott grouping letters via the public
+  `ScottKnottX::SK_estimands()` entry point (published development
+  version 0.4.0.9001), checked at runtime, with declared direction:
+  letter "a" is the fastest for time estimands and the largest for
+  capacity/other estimands. Absent or older ScottKnottX degrades
+  gracefully with the reason recorded; letters are never faked and
+  never replace the intervals.
+* **README** rewritten with six executed usage examples (complete
+  sequence first), each with an interpretive table, figure and
+  interpretation of the numbers; simulated data with declared truth.
+
+# germinaFlow 0.6.0.9008
+
+Phase H (exploratory wavelet; development version, not published).
+No new exports: a public `GF_wavelet_*` API remains its own approval
+gate, like `GF_viability()` and `GF_bayes()`.
+
+* **Internal wavelet module on germination increments only**
+  (`R/GF_wavelet.R`): Morlet (omega0 = 6) CWT by FFT convolution in
+  base R (Torrence & Compo 1998), coherence with a driver by
+  time-and-scale smoothing (Grinsted et al. 2004). Cumulative curves
+  are an error asking for increments; series under 32 intervals are
+  descriptive only and significance contours are refused there.
+* **Graphics in the agriWaveInfer pattern** (Walter, 2026-12-28):
+  ggplot2 >= 4.0.5 checked at runtime for this module, an S7
+  specification object (S7 in Suggests) carrying dt/dj/null/seed/
+  thresholds/colour, and the standard four-panel figure (increments;
+  CWT power; coherence with mandatory phase arrows inside the COI
+  where R2 >= 0.5; global spectrum), period on a log2 axis limited
+  to [2*dt, n*dt/3], COI always shaded with boundary, provenance and
+  phase convention declared, alt text and 600 dpi save with
+  `.alt.txt` sidecar.
+* **Colour argument**: single colour by name/hex or classic/modern
+  palettes, under the Phase D safeguards (no silent recycling,
+  monotone luminance, coherence fixed to [0, 1], colour never the
+  only encoding, choice recorded and declared in alt text). Default:
+  magma power + blue coherence ramp.
+* **Significance contour only under a named null** (AR(1) or
+  phase-randomised surrogates, pointwise 95%, multiplicity declared);
+  without a named null it is refused. Association is never reported
+  as a causal effect. Planted-truth check: 24 h cycle recovered
+  (peak 24.68 h), coherence > 0.99 near 24 h inside the COI, phase
+  -45 degrees for a planted 3 h driver lead.
+
+# germinaFlow 0.6.0.9007
+
+Fase G (Bayesian opt-in, frontier; development version, not
+published). No new exports: `GF_bayes()` remains its own approval
+gate, and the Bayesian route never replaces the frequentist default.
+
+* **Internal hierarchical Beta-binomial partial pooling** of final
+  germinability by design cell over experimental units (block/lot
+  level): unit proportions ~ Beta(mu*kappa, (1-mu)*kappa), counts
+  binomial, hyperparameters integrated on a deterministic grid --
+  exact up to grid resolution, no MCMC engine required, fully
+  reproducible. Declared physiological priors (mu ~ Beta(2,2),
+  kappa log-normal median 20) with weak/flat sensitivity reported.
+* **Calibration (planted truth, mu = 0.7, kappa = 15, 6 units of
+  50, 200 replicates):** 95% credible-interval coverage 0.955,
+  HDI coverage 0.945; pooled unit estimates beat raw proportions
+  in MSE (0.00337 vs 0.00406). Guardrails: priors declared,
+  sensitivity shown, shrinkage toward the cell mean only.
+* **brms/Stan route** errors clearly naming missing engines
+  (brms/posterior/loo absent in the validation environment);
+  interval-censored cure-fraction modelling, R-hat/ESS/loo/PPC and
+  posterior contrasts remain frontier items until engines and
+  Windows toolchain validation exist.
+
+# germinaFlow 0.6.0.9006
+
+Fase F (parallel replicates + cross-engine validation; development
+version, not published). API additive: `GF_bootstrap()` and
+`GF_power()` gain `parallel = FALSE, workers = NULL`; no new exports.
+
+* **Optional parallel replicates, base R only.** `parallel = TRUE`
+  maps bootstrap resamples (including the BCa jackknife) and power
+  replicates over `workers` base-`parallel` workers -- forked
+  `mclapply` on Unix-alikes, a PSOCK cluster on Windows
+  (`workers = NULL` uses physical cores minus one). No
+  `future`/`mirai` dependency is added (mirai is not installed in
+  the validation environment; future is present but not required),
+  and the serial default needs no backend at all. `workers > 1`
+  without `parallel = TRUE` is an error, never silently serial.
+  The inner bootstrap of `GF_power(method = "bootstrap")` stays
+  serial inside each replicate. On Windows, PSOCK workers load the
+  installed germinaFlow and its version is checked against the
+  session (a `load_all()` development copy is refused loudly).
+* **Per-replicate seeds, identical serial/parallel results.**
+  Replicate seeds are pre-generated in the master process and each
+  replicate starts from its own seed in both modes, so serial and
+  parallel runs with the same `seed` are `identical()` in replicates
+  and summaries (power tables except elapsed-time columns). The
+  execution record (`$parallel`: backend/workers actually used) and
+  `$replicate_seeds` are stored on both objects. **Seed-stream
+  change:** because seeds are now drawn per replicate instead of
+  streaming from one RNG sequence, a given `seed` yields different
+  (equally valid) replicates than in <= 0.6.0.9005.
+* **Cross-engine validation** (`inst/validation/
+  cross_validation_faseF.R`, report `cross-validation-faseF.md`):
+  `drcte::drmte()` called directly vs `GF_tte()` on the same
+  saturated model -- max coefficient and logLik differences 0.
+  `germinationmetrics` 0.1.10 per-unit parity where definitions
+  coincide (grp/gsi/mgt/mgr/var_time/cvg/synchrony/uncertainty/
+  Farooq t50; max abs diff <= 7.1e-15 over 12 units), with
+  divergences documented where they do not (Timson divided by
+  t_last here, CV percent vs proportion, Coolbear vs Farooq t50,
+  CUGerm vs t90-t10 uniformity). `icenReg` is **absent** in the
+  validation environment: no icenReg comparison was run or is
+  claimed; the planned no-cure-submodel comparison is specified in
+  the report and icenReg stays out of `Suggests` until executed.
+* **Minimum tested Suggests versions** declared in DESCRIPTION:
+  `drcte (>= 1.0.65)`, `drcSeedGerm (>= 1.0.1)`,
+  `germinationmetrics (>= 0.1.10)` (validation only). `parallel`
+  joins `Imports` (base R).
+* **Benchmark** (`inst/validation/benchmark_faseF.R`, results
+  `benchmark-faseF.md`/`.csv`): serial vs 2/4 workers with
+  `identical()` equivalence on every workload; speedups are
+  machine/load dependent and reported as measured, including the
+  cheap-replicate case where fork overhead dominates.
+
+# germinaFlow 0.6.0.9005
+
+Fase E (physiology/longevity; development version, not published).
+No new exports: `GF_viability()` remains a separate approval gate.
+
+* Internal Ellis-Roberts viability fit (v = Ki - p/sigma) with
+  Mead & Gray control-viability cV, p50 extrapolation flag and
+  dormancy-confounding warning; sigma from user-supplied species
+  constants (KE/CW/CH/CQ), never invented.
+* Internal halotime fit (Bakhshandeh et al. 2020, normal base salt
+  concentration) by interval-censored binomial MLE; the installed
+  drcSeedGerm has no Halo engine, so this is not exposed through
+  GF_hydrothermal() yet.
+* Thermoinhibition (Alvarado & Bradford 2002) remains the
+  hydrothermal_normal_bs shift above To, with an explicit implied
+  ceiling helper for diagnostics. Single-Tb limitation declared.
+
+# germinaFlow 0.6.0.9004
+
+Fase D (figures/architecture; development version, not published).
+API additive: `GF_plot()` gains `color = NULL`.
+
+* **Colour choice.** Single colour by name/hex (single series or
+  continuous ramp only; error with multiple categories), user colour
+  vectors and classic/modern palettes (Okabe-Ito default, viridis,
+  magma, plasma, inferno, cividis, ColorBrewer dark2/set2/paired/
+  blues/reds, grey). Colours are never recycled; continuous ramps
+  require monotone luminance; diverging scales keep a white centre
+  (zero) and reject a single colour. The choice is recorded in the
+  `gf_plot_info` attribute and declared in the alt text; colour is
+  never the only encoding (linetype/shape/labels remain).
+* **Theme** revalidated under ggplot2 4.0.5 in the agriWaveInfer
+  pattern (theme_minimal, white background, #E5E5E5 major grid,
+  bold title/axes, legend at bottom, left caption carrying the
+  scientific declarations), sizes in points stable at 300/600 dpi
+  and in PDF/SVG. Export remains `GF_save_plot()` (600 dpi default,
+  `.alt.txt` sidecar).
+* **Architecture.** `GF_plot.R` split by family (theme, curves,
+  TTE, applied, save); internal validators with documented
+  contracts for the 12 S3 classes (report_bundle asymmetry kept);
+  S7 remains a separate gate, no migration.
+
+# germinaFlow 0.6.0.9003
+
+Fase C (editorial tables; development version, not published).
+API additive except the approved default switch below. "Q1" means
+the target-journal quartile (revista-alvo), not a quartile estimand.
+
+* **Default interval switched: percentile -> t-inflated.** As
+  approved after the Fase B coverage simulation (percentile
+  0.791--0.889 vs t-inflated 0.923--0.944 at nominal 95%),
+  `GF_tte()` now defaults to `ci_method = "t"` and `GF_indices()`
+  to `method = "t"` (between-unit t). Percentile remains a
+  documented opt-in (`ci_method = "percentile"` /
+  `method = "bootstrap"`), deprecated as a default. Other
+  functions already defaulted to `"t"`.
+* **Editorial tables.** `GF_table()` gains
+  `engine = c("data.frame", "tinytable", "flextable", "gt")`
+  (default unchanged), `style = "journal"`, `digits` and
+  `caption`. A canonical internal specification copies numbers
+  from the data-frame table (never recomputed), renders
+  estimate [CI] in one column with booktabs rules, and adds
+  footnotes declaring interval method, replication (experimental
+  units), flags/notes and an interpretation note covering
+  t25/T50/t75 timing rows. `tinytable` is the primary engine
+  (LaTeX/HTML/Typst), `flextable` serves Word, `gt` is secondary;
+  all are Suggests with graceful degradation to the canonical
+  data frame plus an actionable warning when absent.
+
+# germinaFlow 0.6.0.9002
+
+Fase B (statistical hardening; development version, not published).
+API preserved: every change is additive (new argument with the
+current behaviour as default, new estimands/indices, new columns
+and object fields). No default was switched -- in particular the
+percentile interval default of `GF_tte()` is unchanged (see the
+deprecation announcement below; switching it is a maintainer
+decision at a later gate) and grouping letters still await a
+public `SK_estimands()` entry point in ScottKnottX.
+
+* **Deprecation announced: percentile bootstrap interval default.**
+  A coverage simulation with known truth (CRD and randomized
+  complete blocks, 4 and 8 resampling entities, estimands `grp`
+  and `t50`, 800 assays per scenario) measured nominal-95%
+  coverage of 0.791--0.889 for the percentile interval and
+  0.785--0.891 for BCa -- both undercover, BCa does not rescue the
+  percentile interval at these replication levels -- against
+  0.923--0.944 for the t-inflated bootstrap-SD interval
+  (`method = "t"` in `GF_bootstrap()`/`GF_compare()`, already the
+  default there). The percentile default of `GF_tte()` is
+  therefore on a deprecation cycle: this version adds
+  `ci_method = c("percentile", "t")` to `GF_tte()` (default
+  `"percentile"`, unchanged, no runtime deprecation warning yet)
+  so the t-inflated interval is available in place; a later
+  version may switch the default after a maintainer decision at
+  the release gate. Until then, report t-inflated intervals
+  (`GF_tte(..., ci_method = "t")` or `GF_bootstrap(fit,
+  method = "t")`). The same undercoverage applies to `P(t_end)`;
+  it is not exempt.
+* **Few-blocks runtime warning.** Resampling whole blocks with
+  fewer than 8 blocks now issues one centralised warning, recorded
+  in `$warnings`, on every path that resolves to block resampling:
+  `GF_bootstrap(context = "blocks")` and the `"auto"` paths of
+  `GF_bootstrap()`, `GF_tte()`, `GF_compare()`,
+  `GF_hydrothermal()` and `GF_vigor()`. The resampling context is
+  unchanged; the warning states the fragility (t df = blocks - 1).
+* **`B.failed` always in the tables.** `GF_table()` for a
+  `GF_tte()` fit and for `GF_compare()` (both
+  `what = "contrasts"` and `what = "estimands"`) now carry
+  `B.used`/`B.failed` columns even when `B.failed` is zero
+  (excluded contrasts show `NA`); `GF_compare()` contrast and
+  estimand rows record `B.failed` as well.
+* **Quartiles.** `GF_indices()` adds `t25`/`t75` on the declared
+  `quantile_basis` (definitions included; undefined with a reason
+  when the basis total is not reached), and `GF_tte()` adds
+  `T25`/`T75` as quantiles of the germinable fraction, the declared
+  basis of `T10`/`T50`/`T90`. They flow through `GF_bootstrap()`,
+  `GF_compare()` and `GF_table()` like the other quantiles.
+* **Multi-start retry of time-to-event refits.** In the `GF_tte()`
+  bootstrap, in `GF_bootstrap()` refits of a `GF_tte()` fit and in
+  the inner bootstrap of `GF_power()`, a refit whose first attempt
+  fails **or gives non-finite coefficients/estimands** is retried
+  from the engine default start and from deterministic perturbed
+  starts; among viable retries the highest log-likelihood is kept.
+  Attempts are counted (`boot$retry_count`/`boot$retry_resamples`,
+  `retry_count`/`retry_resamples` on the bootstrap object,
+  `n_retries` per `GF_power()` scenario). A successful first
+  refit is not compared against other starts: this is failure
+  recovery, not a global-optimum search.
+* **Identifiability guard, propagated honestly.** `model_G_at_end`
+  is now computed per reported profile from the fitted `(b, e)`,
+  including custom `param_formulas` profiles without a `cell`
+  column; the old observed-plateau rule no longer acts as a silent
+  fallback (it remains `d_identified_old`, descriptive only), and
+  an uncomputable `G(t_end)` is `NA` with a warning, never assumed
+  identified. The continuous `model_G_at_end`/`model_remaining`,
+  a declared borderline zone (0.85 <= G(t_end) < 0.90) and
+  per-estimand `extrapolated` flags (T90 when G(t_end) < 0.90,
+  T75 below 0.75, T50/`e` below 0.50, T25/T10 analogously) are
+  recorded in `$identifiability_profiles`, in the estimand table,
+  in `GF_table()`, and propagated through `GF_bootstrap()` (object
+  field and summary columns), so intervals published from a
+  bootstrap object keep the guard. `GF_compare()` applies the `d`
+  guard per profile, custom profiles included. Documentation now
+  states what the 0.90 guard is -- a population filter computed
+  from the fitted model, not a per-assay certificate: near the
+  threshold, crossing it by noise selects underestimates of `d`,
+  and a misspecified tail can produce a false plateau the guard
+  cannot detect (cross-check `GF_tte_diag()`) -- and what
+  `P(t_end)` is: germination by the last day, not capacity,
+  mixing capacity with speed and not comparable across assay
+  durations. Duration planning is documented in multiples of `e`
+  given `b` (`t90 = e * 9^(1/b)` for the log-logistic).
+
+# germinaFlow 0.6.0.9001
+
+Fase A (packaging and documentation hygiene; development version).
+No change to `R/` code, to the public API, or to any default of the
+0.6.0 functions -- in particular the percentile defaults and the
+pending grouping-letters decision are untouched. "Q1" in the project
+roadmap means the target-journal quartile (revista-alvo) for the
+package article, not a function, estimand or release gate in this
+version.
+
+* Infographics restored to the source repository
+  (`inst/infographics/`: 24 SVG panels, 16 dense English image
+  panels, both atlases, HTML index, catalog and generation scripts;
+  51 files) and declared **repository only**: `.Rbuildignore`
+  excludes the whole directory from the built tarball, and
+  `DESCRIPTION`/`README.md` now say so explicitly instead of
+  implying the panels are installed with the package.
+* `inst/` build-artifact audit: rendered artifacts are excluded
+  from the tarball without deleting any source -- cheatsheet PDFs
+  and their LaTeX build files, `inst/cookbook/cookbook.html`,
+  `inst/references/germinaFlow-References.pdf` and the Windows 11
+  validation-guide PDF stay in the repository; the Markdown/BibTeX/
+  RIS/R/CSV/JSON sources, cookbook examples/outputs/evidence and
+  the validation executor still ship.
+* Single bibliography: `vignettes/references.bib` and
+  `inst/references/germinaFlow-References.bib` are now
+  byte-identical copies of one 33-entry bibliography (the 24
+  vignette entries, including the 5 software manuals, plus the 9
+  companion-only entries: Turnbull 1976, Efron & Tibshirani 1993,
+  Holm 1979, Benjamini & Hochberg 1995, Scott & Knott 1974,
+  Clopper & Pearson 1934, Okabe & Ito 2008, ISTA 2026, RAS 2025).
+  Vignette keys are canonical; the companion `.md`/`.ris` keys were
+  renamed to match. 21 DOIs verified against Crossref on
+  2026-12-14; entries without a located DOI still carry none.
+* `inst/CITATION` added, so `citation("germinaFlow")` works; the
+  package has no DOI yet and the citation asks for the version
+  used. No DOI was invented.
+* `DESCRIPTION`: minimum `ggplot2 (>= 3.4.0)` declared in
+  `Imports`, matching the `linewidth` aesthetic already used by
+  `GF_plot()` (renamed from `size` in ggplot2 3.4.0); no code
+  change was needed.
+* New packaging test
+  (`tests/testthat/test-packaging-faseA.R`): bibliography copies in
+  sync with unique keys and no duplicated DOI, `CITATION` parses
+  and matches `DESCRIPTION`, and (in the source tree)
+  `.Rbuildignore` covers the repository-only artifacts above while
+  their sources remain present. Source-tree checks skip cleanly
+  when run from the built tarball, where those files are absent by
+  design.
+* Roadmap recorded, not implemented in this phase: the quartile
+  estimands `t25`/`t75` (indices) and `T25`/`T75` (time-to-event)
+  are future work -- `t50`/`T50` already exist (interpolated index
+  and model median `e`) and are not part of that item -- and a
+  wavelet module is planned for Fase H on top of the new `ggplot2`
+  graphics layer with S7 classes, awaiting its specification --
+  neither is promised for 0.6.0.9001 and no API was sketched here.
+  (The quartiles were implemented in Fase B, 0.6.0.9002.)
+
 # germinaFlow 0.6.0
 
 Phase 7 (documentation and release). Minor version bump: one new

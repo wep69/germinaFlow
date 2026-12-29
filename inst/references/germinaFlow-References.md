@@ -13,6 +13,16 @@ no DOI was attributed by analogy. The verification record is
 `REFERENCES_VERIFIED.md`; raw Crossref responses are in
 `working/logs/222-doi-crossref-fase7d.json`.
 
+Since 0.6.0.9001 (Fase A) there is a single bibliography:
+`germinaFlow-References.bib` here and `vignettes/references.bib`
+are byte-identical copies (33 entries: the 28 companion references
+plus the 5 software manuals cited by the vignettes), with the
+vignette keys canonical; a packaging test enforces the
+synchronisation in the source tree. The rendered
+`germinaFlow-References.pdf` is kept in the source repository
+only and is excluded from the built package tarball
+(`.Rbuildignore`); the `.md`/`.bib`/`.ris` sources ship.
+
 Bibliographic cautions carried from Phase 1: Maguire (1962) is
 2(2), not 2(1) as part of the literature cites; Farooq et al.
 (2005) is easily confused with Basra et al. (2005, *Seed Sci.
@@ -24,7 +34,7 @@ Technol.* 33(3): 623--628); Labouriau (1983) page counts diverge
 
 ### 1. Ranal, M. A. and Santana, D. G. de (2006). How and why to measure the germination process?. *Revista Brasileira de Botanica 29(1): 1--11*. doi:10.1590/S0100-84042006000100002
 
-BibTeX key: `ranal2006`. Cited in: GF_data, GF_indices, package.
+BibTeX key: `ranalSantana2006`. Cited in: GF_data, GF_indices, package.
 
 ### 2. Maguire, J. D. (1962). Speed of germination --- aid in selection and evaluation for seedling emergence and vigor. *Crop Science 2(2): 176--177*. doi:10.2135/cropsci1962.0011183X000200020033x
 
@@ -44,7 +54,7 @@ BibTeX key: `labouriau1983`. Cited in: GF_indices (mean time/rate, variance).
 
 ### 6. Labouriau, L. G. and Valadares, M. E. B. (1976). On the germination of seeds of Calotropis procera (Ait.) Ait. f.. *Anais da Academia Brasileira de Ciencias 48: 263--284 (some derivative sources cite 48: 174--186; not confirmed)*. **No DOI located** (searched 2026-12-14).
 
-BibTeX key: `labouriau1976`. Cited in: GF_indices (uncertainty U).
+BibTeX key: `labouriauValadares1976`. Cited in: GF_indices (uncertainty U).
 
 ### 7. Farooq, M., Basra, S. M. A., Ahmad, N. and Hafeez, K. (2005). Thermal hardening: a new seed vigor enhancement tool in rice. *Journal of Integrative Plant Biology 47(2): 187--193*. doi:10.1111/j.1744-7909.2005.00031.x
 
@@ -60,11 +70,11 @@ BibTeX key: `castan2018`. Cited in: GF_vigor.
 
 ### 10. El-Kassaby, Y. A., Moss, I., Kolotelo, D. and Stoehr, M. U. (2008). Seed germination: mathematical representation and parameters extraction. *Forest Science 54(2): 220--227*. doi:10.1093/forestscience/54.2.220
 
-BibTeX key: `elkassaby2008`. Cited in: GF_curve (four-parameter Hill).
+BibTeX key: `elKassaby2008`. Cited in: GF_curve (four-parameter Hill).
 
 ### 11. Lozano-Isla, F., Benites-Alfaro, O. E. and Pompelli, M. F. (2019). GerminaR: an R package for germination analysis with the interactive web application GerminaQuant for R. *Ecological Research 34(2): 339--346*. doi:10.1111/1440-1703.1275
 
-BibTeX key: `lozano2019`. Cited in: package (complementary index calculator, not a dependency).
+BibTeX key: `lozanoIsla2019`. Cited in: package (complementary index calculator, not a dependency).
 
 ### 12. Farewell, V. T. (1982). The use of mixture models for the analysis of survival data with long-term survivors. *Biometrics 38(4): 1041--1046*. doi:10.2307/2529885
 
@@ -88,7 +98,7 @@ BibTeX key: `onofri2022`. Cited in: GF_tte, GF_compare, GF_power, package (drcte
 
 ### 17. Kebreab, E. and Murdoch, A. J. (1999). Modelling the effects of water stress and temperature on germination rate of Orobanche aegyptiaca seeds. *Journal of Experimental Botany 50(334): 655--664*. doi:10.1093/jxb/50.334.655
 
-BibTeX key: `kebreab1999`. Cited in: GF_hydrothermal (Phase 1 context).
+BibTeX key: `kebreabMurdoch1999`. Cited in: GF_hydrothermal (Phase 1 context).
 
 ### 18. Bradford, K. J. (2002). Applications of hydrothermal time to quantifying and modeling seed germination and dormancy. *Weed Science 50(2): 248--260*. doi:10.1614/0043-1745(2002)050[0248:AOHTTQ]2.0.CO;2
 
@@ -96,7 +106,7 @@ BibTeX key: `bradford2002`. Cited in: GF_hydrothermal.
 
 ### 19. Alvarado, V. and Bradford, K. J. (2002). A hydrothermal time model explains the cardinal temperatures for seed germination. *Plant, Cell & Environment 25(8): 1061--1069*. doi:10.1046/j.1365-3040.2002.00894.x
 
-BibTeX key: `alvarado2002`. Cited in: GF_hydrothermal.
+BibTeX key: `alvaradoBradford2002`. Cited in: GF_hydrothermal.
 
 ### 20. Onofri, A., Benincasa, P., Mesgaran, M. B. and Ritz, C. (2018). Hydrothermal-time-to-event models for seed germination. *European Journal of Agronomy 101: 129--139*. doi:10.1016/j.eja.2018.08.011
 

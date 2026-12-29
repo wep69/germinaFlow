@@ -96,10 +96,10 @@ values or auditable reporting; vigor disconnected from
 germination; fragmented presentation without accessibility; and
 no known-truth examples. Each maps to a vignette here (v04, v01,
 v08, v05, v02, v06, v07, v00, and the simulated-truth discipline
-throughout). One gap remains open by design: letters await the
-public `SK_estimands()` entry point in `ScottKnottX` (v05) ---
-`germinaFlow` supplies theta/vcov on declared scales and does not
-reimplement Scott-Knott.
+throughout). The letters gap is closed through the public
+`ScottKnottX::SK_estimands()` entry point (published dev 0.4.0.9001,
+v05): `germinaFlow` supplies theta/vcov on declared scales with
+declared direction and does not reimplement Scott-Knott.
 
 ## Executed cross-check: three readings of the same assay
 

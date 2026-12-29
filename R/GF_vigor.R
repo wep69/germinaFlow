@@ -454,6 +454,10 @@ GF_vigor <- function(seedlings, data = NULL, tte = NULL,
     length(unique(by_unit[[block_col]])) - 1L else
     min(table(factor(by_unit$cell, levels = cells))) - 1L
   reps <- NULL
+  if (B > 0L && context == "blocks") {
+    w_fb <- .gf_few_blocks_warning(.gf_n_blocks(by_unit, block_col))
+    if (!is.null(w_fb)) warns <- c(warns, w_fb)
+  }
   if (B > 0L) {
     restore <- .gf_seed_guard(seed)
     on.exit(restore(), add = TRUE)

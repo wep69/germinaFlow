@@ -1,0 +1,3 @@
+"example","warning","n_occurrences"
+"ex3","Best in-bounds fit came from start ""derived_threshold_shifted"", not the first start (""derived""); all attempts are recorded in $starts$attempts.",1
+"ex3","engine warning: NaNs produced",1

@@ -8,7 +8,7 @@
 #' uncertainty is quantified between experimental units and never between
 #' seeds within a unit (which would be pseudoreplication).
 #'
-#' Version 0.5.0 provides the canonical interval-censored data structure
+#' The current version provides the canonical interval-censored data structure
 #' ([GF_data()]), a pre-flight diagnostic of censoring, plateau,
 #' identifiability and replication ([GF_preflight()]), the classical
 #' germination indices per experimental unit with between-unit confidence
@@ -35,9 +35,29 @@
 #' bands, estimand/contrast forests, hydrothermal response, vigor and
 #' power curves) in the Okabe-Ito palette with alt text
 #' ([GF_plot_alt_text()], [GF_save_plot()]).
-#' Grouping letters await a public estimands-plus-covariance entry
-#' point in \pkg{ScottKnottX} (checked at runtime by [GF_compare()],
-#' never reimplemented here).
+#' [GF_viability()] fits the Ellis--Roberts viability equation with
+#' the Mead & Gray respondent fraction \eqn{c_V} (species constants
+#' user-supplied, never invented; dormancy/extrapolation warnings
+#' recorded and signalled). [GF_bayes()] is an opt-in Bayesian
+#' Beta-binomial partial pooling of final germinability by design
+#' cell (deterministic grid engine, declared priors with sensitivity
+#' table; never replaces the frequentist default). [GF_wavelet()] is
+#' an exploratory Morlet wavelet/coherence analysis of germination
+#' increments only (cumulative input refused, COI always shown,
+#' significance contour only under a named null, four-panel figure
+#' with alt text).
+#' [GF_report_bundle()] collects any combination of these objects --
+#' declared design, pre-flight, method summaries, consolidated
+#' tables, figures with alt text, reproducibility records and
+#' session info -- into one self-contained HTML report (figures
+#' embedded, no external files, no raw data by default), recording
+#' computational failures instead of aborting.
+#' Grouping letters are computed through the public
+#' estimands-plus-covariance entry point
+#' \code{ScottKnottX::SK_estimands()} (published development version
+#' 0.4.0.9001; checked at runtime by [GF_compare()], declared
+#' direction, never reimplemented here, omitted with the reason
+#' recorded when ScottKnottX is absent or too old).
 #'
 #' @section Not GerminaR, not germinationmetrics:
 #' \pkg{germinaFlow} is a different package from \pkg{GerminaR}

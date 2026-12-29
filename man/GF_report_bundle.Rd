@@ -123,11 +123,14 @@ explicit opt-in, or a refused overwrite stops the function with
 an error.
 
 **Known limitations are stated in the report.** Grouping letters
-still await a public estimands-plus-covariance entry point in
-\pkg{ScottKnottX} and are not faked; the interval defaults of
+are computed by [GF_compare()] through the public
+\code{ScottKnottX::SK_estimands()} entry point (published
+development version 0.4.0.9001) when available, with declared
+direction (time estimands: letter \code{"a"} = fastest; others:
+\code{"a"} = largest), and are omitted with the reason recorded --
+never faked -- when it is not; the interval defaults of
 [GF_indices()] and [GF_tte()] are reported as the objects record
-them. Both are pending maintainer decisions, documented in the
-report's limitations section rather than silently changed.
+them.
 
 The user's random-number state is preserved: `.Random.seed` is
 saved on entry and restored on exit (the bundle itself draws no

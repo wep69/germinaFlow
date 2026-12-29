@@ -587,6 +587,10 @@ GF_hydrothermal <- function(x,
     warns <- c(warns, sprintf(
       "%d environment stratum/strata have a single experimental unit; those strata contribute no between-unit variation to the bootstrap. Replicate units within environment combinations.",
       sum(table(strata) < 2L)))
+  if (B > 0L && context == "blocks") {
+    w_fb <- .gf_few_blocks_warning(.gf_n_blocks(units, block_col))
+    if (!is.null(w_fb)) warns <- c(warns, w_fb)
+  }
   boot <- list(B = B, seed = seed, context = context,
                conf.level = conf.level, B.used = 0L, B.failed = 0L,
                reps = NULL, df = NA_real_)

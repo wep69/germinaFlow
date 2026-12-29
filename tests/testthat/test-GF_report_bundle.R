@@ -174,7 +174,7 @@ test_that("tte + compare bundle carries contrasts with adjusted p-values", {
   expect_true(grepl("Time-to-event model (GF_tte)", html, fixed = TRUE))
   expect_true(grepl("Pairwise contrasts (GF_compare)", html, fixed = TRUE))
   expect_true(grepl("p_adjusted", html, fixed = TRUE))
-  expect_true(grepl("Grouping letters are not reported", html, fixed = TRUE))
+  expect_true(grepl("Grouping letters, when requested", html, fixed = TRUE))
 })
 
 test_that("hydrothermal object bundles (Suggests engines)", {

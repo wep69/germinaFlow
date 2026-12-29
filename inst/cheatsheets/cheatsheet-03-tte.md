@@ -21,7 +21,7 @@ $$F(t) = d\,/\,(1 + \exp\{-b[\log t - \log e]\})$$
 * `e` --- median germination time **of the germinable fraction**
   (model T50, distinct from interpolated T50, sheet 02);
 * `b` --- slope at inflection (uniformity/synchrony).
-  Derived: T10/T90, `P(t)` germinated by time `t`.
+  Derived: T10/T25/T50/T75/T90 (quantiles of the germinable fraction), `P(t)` germinated by time `t` (`P(t_end)` is germination by the last day, not capacity).
 
 ```r
 fit <- GF_tte(gf, B = 499, seed = 1)

@@ -1,0 +1,10 @@
+"workload","workers","backend","secs","identical_to_serial","speedup_vs_serial"
+"GF_bootstrap TTE B=199",1,"serial",15.15,TRUE,1
+"GF_bootstrap TTE B=199",2,"mclapply",12.176,TRUE,1.24
+"GF_bootstrap TTE B=199",4,"mclapply",12.976,TRUE,1.17
+"GF_power sandwich NREP=100",1,"serial",12.485,TRUE,1
+"GF_power sandwich NREP=100",2,"mclapply",9.594,TRUE,1.3
+"GF_power sandwich NREP=100",4,"mclapply",10.391,TRUE,1.2
+"GF_bootstrap indices B=999",1,"serial",0.559,TRUE,1
+"GF_bootstrap indices B=999",2,"mclapply",0.599,TRUE,0.93
+"GF_bootstrap indices B=999",4,"mclapply",0.743,TRUE,0.75

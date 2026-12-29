@@ -4,7 +4,16 @@
 \alias{GF_table}
 \title{Consolidated interpretation table for a germinaFlow object}
 \usage{
-GF_table(x, what = NULL, estimands = NULL, ...)
+GF_table(
+  x,
+  what = NULL,
+  estimands = NULL,
+  engine = c("data.frame", "tinytable", "flextable", "gt"),
+  style = c("journal", "plain"),
+  digits = 3L,
+  caption = NULL,
+  ...
+)
 }
 \arguments{
 \item{x}{A germinaFlow object (see Details).}
@@ -16,12 +25,31 @@ one (see Details); ignored otherwise.}
 these estimands/indices/parameters. Unknown names are an error
 listing what is available.}
 
+\item{engine}{Rendering engine: `\"data.frame\"` (default,
+canonical table, unchanged), `\"tinytable\"` (primary editorial
+engine; booktabs LaTeX/HTML/Typst), `\"flextable\"` (Word) or
+`\"gt\"`. Engines are optional Suggests; without the package
+installed the canonical data frame is returned with an actionable
+warning (graceful degradation). Numbers are copied from the
+canonical table, never recomputed.}
+
+\item{style}{Editorial style: `\"journal\"` (default; Q1 =
+target-journal quartile: booktabs rules, estimate [CI] in one
+column, footnotes declaring interval method, replication and
+flags, plus an interpretation note) or `\"plain\"`.}
+
+\item{digits}{Decimal digits for rendered estimates/intervals.}
+
+\item{caption}{Optional table caption/title.}
+
 \item{...}{Ignored (for S3 consistency).}
 }
 \value{
-A data frame with the common columns described above plus
-  object-specific columns, and attributes `source_class`, `notes`
-  and `column_definitions`.
+For `engine = \"data.frame\"`, a data frame with the common
+  columns described above plus object-specific columns, and
+  attributes `source_class`, `notes` and `column_definitions`.
+  For other engines, the rendered table object with the canonical
+  specification in attribute `gf_spec`.
 }
 \description{
 `GF_table()` returns the interpretation table behind the figures of
@@ -106,10 +134,14 @@ no-cure diagnostic, non-inferential bootstrap context, grouping
 letters status, power failure rule, ...) and `column_definitions`
 (a named character vector defining every column present).
 
-Grouping letters are not added: they still await a public
-estimands-plus-covariance entry point in \pkg{ScottKnottX} (see
-[GF_compare()]); the letters status is reported in `notes` instead
-of being faked.
+Grouping letters are not added to the table itself: they are
+computed by [GF_compare()] through the public
+\code{ScottKnottX::SK_estimands()} entry point (published
+development version 0.4.0.9001, declared direction -- time
+estimands: letter \code{"a"} = fastest; others: \code{"a"} =
+largest) and reported in the compare object; the letters status is
+carried in `notes`, and letters are never faked when ScottKnottX is
+absent or too old.
 }
 \examples{
 ## ---- Example 1 (ecological / dormancy): indices table; the

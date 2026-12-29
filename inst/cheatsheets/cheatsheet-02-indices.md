@@ -18,7 +18,7 @@ Timson 1965; Labouriau 1983):
   `timson` Timson index;
 * `mgt` mean germination time, `mgr` mean rate, `var_time`,
   `sd_time`, `cv_time`, `cvg` Kotowski velocity coefficient;
-* `t10/t50/t90` interpolated quantiles, `uniformity`,
+* `t10/t25/t50/t75/t90` interpolated quantiles (declared basis), `uniformity`,
   `synchrony` (Primack 1980 via Ranal & Santana), `uncertainty`
   (Labouriau & Valadares 1976, bits).
 

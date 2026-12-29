@@ -41,8 +41,10 @@
 #'     this quantity and \code{ger_GSP} computes Kotowski's CVG.}
 #'   \item{\code{cvg}}{Kotowski coefficient of velocity (\%):
 #'     \eqn{100 G / \sum n_i t_i = 100 / \mathrm{mgt}}.}
-#'   \item{\code{t10}, \code{t50}, \code{t90}}{Descriptive interpolated
-#'     times to 10/50/90\% by linear interpolation on the cumulative
+#'   \item{\code{t10}, \code{t25}, \code{t50}, \code{t75},
+#'     \code{t90}}{Descriptive interpolated
+#'     times to 10/25/50/75/90\% (the quartiles \code{t25}/\code{t75}
+#'     included) by linear interpolation on the cumulative
 #'     curve through \eqn{(0,0)} (Farooq et al. 2005). The basis is
 #'     declared by \code{quantile_basis}: \code{"final_germinated"}
 #'     (default; percent of the seeds that eventually germinated, the
@@ -70,8 +72,12 @@
 #' undefined when final germinability is below 50\%; synchrony needs at
 #' least two germinated seeds; \code{var_time} needs at least two.
 #'
-#' \strong{Confidence intervals.} Default \code{method = "bootstrap"}:
-#' percentile interval from resampling \emph{experimental units} within
+#' \strong{Confidence intervals.} Default \code{method = "t"}:
+#' between-unit t interval (see below), switched from the percentile
+#' bootstrap default after the coverage simulation in the NEWS
+#' (percentile undercovers at small replication).
+#' \code{method = "bootstrap"} gives the percentile interval from
+#' resampling \emph{experimental units} within
 #' the design cell (never seeds within a unit -- that would be
 #' pseudoreplication and would understate uncertainty), recomputing the
 #' cell mean of the index over units where it is defined. \code{B},
@@ -85,13 +91,17 @@
 #' suppresses intervals.
 #'
 #' @param x A \code{germinaFlow_data} object from [GF_data()].
-#' @param method Interval method: \code{"bootstrap"} (default),
-#'   \code{"t"} or \code{"none"}.
+#' @param method Interval method: \code{"t"} (default, between-unit
+#'   t), \code{"bootstrap"} (percentile, documented opt-in deprecated
+#'   as default) or \code{"none"}.
 #' @param B Number of bootstrap resamples.
 #' @param seed Optional integer seed for the bootstrap; recorded in the
 #'   result. The caller's RNG state is restored.
 #' @param conf.level Confidence level.
-#' @param quantile_basis Basis for \code{t10}/\code{t50}/\code{t90}:
+#' @param quantile_basis Basis for the interpolated quantile times
+#'   \code{t10}/\code{t25}/\code{t50}/\code{t75}/\code{t90} (the
+#'   declared basis applies to the quartiles exactly as to
+#'   \code{t50}):
 #'   \code{"final_germinated"} (default) or \code{"denominator"}.
 #'
 #' @return An object of class \code{germinaFlow_indices}: a list with
@@ -187,7 +197,7 @@
 #' idx_diag$summary[idx_diag$summary$index %in% c("grp", "t50"), ]
 #'
 #' @export
-GF_indices <- function(x, method = c("bootstrap", "t", "none"),
+GF_indices <- function(x, method = c("t", "bootstrap", "none"),
                        B = 999L, seed = NULL, conf.level = 0.95,
                        quantile_basis = c("final_germinated",
                                           "denominator")) {
@@ -346,7 +356,7 @@ print.germinaFlow_indices <- function(x, ...) {
 
   basis_total <- if (quantile_basis == "final_germinated") G else denom
   tq <- function(q, total) .gf_interp_time(t, cum, q * total)
-  for (q in c(0.1, 0.5, 0.9)) {
+  for (q in c(0.1, 0.25, 0.5, 0.75, 0.9)) {
     nm <- paste0("t", q * 100)
     if (G == 0) set(nm, NA_real_, no_germ)
     else if (q * basis_total > G)
@@ -386,7 +396,8 @@ print.germinaFlow_indices <- function(x, ...) {
 .gf_index_definitions <- function(quantile_basis) {
   data.frame(
     index = c("grp", "gsi", "timson", "mgt", "mgr", "var_time",
-              "sd_time", "cv_time", "cvg", "t10", "t50", "t90",
+              "sd_time", "cv_time", "cvg", "t10", "t25", "t50", "t75",
+              "t90",
               "uniformity", "t50_of_denominator", "synchrony",
               "uncertainty"),
     label = c("Germinability (%)", "Maguire speed index (IVG/GSI)",
@@ -395,7 +406,9 @@ print.germinaFlow_indices <- function(x, ...) {
               "SD of germination time",
               "CV of germination time (%)",
               "Kotowski velocity coefficient CVG (%)",
-              "Time to 10%", "Time to 50%", "Time to 90%",
+              "Time to 10%", "Time to 25% (first quartile)",
+              "Time to 50%", "Time to 75% (third quartile)",
+              "Time to 90%",
               "Uniformity (t90 - t10)",
               "Time to 50% of denominator",
               "Synchrony Z", "Uncertainty U (bits)"),
@@ -404,6 +417,8 @@ print.germinaFlow_indices <- function(x, ...) {
                 "1 / mgt", "sum(n_i * (t_i - mgt)^2) / (G - 1)",
                 "sqrt(var_time)", "100 * sd_time / mgt",
                 "100 * G / sum(n_i * t_i)",
+                sprintf("linear interpolation, basis: %s", quantile_basis),
+                sprintf("linear interpolation, basis: %s", quantile_basis),
                 sprintf("linear interpolation, basis: %s", quantile_basis),
                 sprintf("linear interpolation, basis: %s", quantile_basis),
                 sprintf("linear interpolation, basis: %s", quantile_basis),
@@ -416,6 +431,7 @@ print.germinaFlow_indices <- function(x, ...) {
                   "Labouriau 1983", "Ranal & Santana 2006",
                   "Ranal & Santana 2006", "Ranal & Santana 2006",
                   "Kotowski 1926 via Ranal & Santana 2006",
+                  "Farooq et al. 2005", "Farooq et al. 2005",
                   "Farooq et al. 2005", "Farooq et al. 2005",
                   "Farooq et al. 2005", "Farooq et al. 2005",
                   "Farooq et al. 2005",

@@ -28,7 +28,9 @@ GF_power(
   method = c("sandwich", "bootstrap", "unit_t"),
   NREP = 200L,
   B = 99L,
-  seed = NULL
+  seed = NULL,
+  parallel = FALSE,
+  workers = NULL
 )
 }
 \arguments{
@@ -93,6 +95,23 @@ for \eqn{e} the half-width is on the log-ratio scale).}
 \code{method = "bootstrap"}.}
 
 \item{seed}{Simulation seed (recorded; caller's RNG restored).}
+
+\item{parallel, workers}{Optional parallel replicates (Fase F):
+`parallel = FALSE` (default) runs serially and needs no backend.
+`parallel = TRUE` maps the `NREP` replicates of each scenario
+over `workers` base-R `parallel` workers (forked `mclapply` on
+Unix-alikes, a PSOCK cluster on Windows; `workers = NULL` uses
+physical cores minus one). Per-replicate seeds are pre-generated
+in the master process (one per scenario x replicate) and each
+replicate -- simulation plus decision rule, including the inner
+bootstrap of `method = "bootstrap"`, which stays serial inside
+the replicate -- starts from its own seed in both modes, so
+serial and parallel runs with the same `seed` give `identical()`
+power tables except the elapsed-time columns. The backend/
+workers actually used and the per-replicate seeds are recorded
+(`$parallel`, `$replicate_seeds`). On Windows the workers load
+the installed `germinaFlow`, which must be the same version as
+this session (checked).}
 }
 \value{
 An object of class \code{germinaFlow_power}: list with
@@ -105,8 +124,10 @@ An object of class \code{germinaFlow_power}: list with
   units, then seeds, then duration -- or \code{NA} with a note),
   \code{truth} (declared/fitted truth and effects),
   \code{decision} (method, estimand, scale, alpha, failure rule),
-  \code{cost} (total fits implied and elapsed), \code{warnings}
-  and \code{call}.
+  \code{cost} (total fits implied and elapsed), \code{parallel}
+  (execution record: backend actually used and workers),
+  \code{replicate_seeds} (pre-generated per scenario x replicate
+  seeds), \code{warnings} and \code{call}.
 }
 \description{
 Simulation-based power / precision planning for a two-cell

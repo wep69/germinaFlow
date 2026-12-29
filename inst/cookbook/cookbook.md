@@ -10,8 +10,10 @@ No value was invented: every output block is the captured
 output of the code above it.
 
 Declared limitations that appear in the topics: grouping
-letters await a public `SK_estimands()` in ScottKnottX
-(topic 16); percentile intervals undercover at small numbers
+letters awaited a public `SK_estimands()` in ScottKnottX when
+this cookbook was executed against 0.5.0 (topic 16; since
+germinaFlow 0.7.0 / ScottKnottX dev 0.4.0.9001 they are computed
+via `ScottKnottX::SK_estimands()` with declared direction); percentile intervals undercover at small numbers
 of units, hence the `t`-inflated default (topic 17); blocked
 and factorial coverage stayed below nominal in simulation
 (0.906 / 0.874 against 0.95, topic 18).
@@ -778,9 +780,18 @@ Captured output:
 [... 32 more lines in output/15-compare-indices.out.txt]
 ```
 
-## 16. Grouping letters: prepared, not faked
+## 16. Grouping letters: prepared, not faked (historical output)
 
-`letters = TRUE` asks for Scott-Knott grouping letters. They need a public estimands-plus-covariance entry point (`SK_estimands()`) in ScottKnottX, which does not exist yet; the package records the status and the ready `theta`/`vcov` input instead of inventing letters. This is a declared limitation of the current version.
+`letters = TRUE` asks for Scott-Knott grouping letters. When this
+cookbook was executed against germinaFlow 0.5.0 / ScottKnottX 0.3.0,
+the public estimands-plus-covariance entry point (`SK_estimands()`)
+did not exist yet, so the package recorded the status and the ready
+`theta`/`vcov` input instead of inventing letters -- that captured
+output is preserved below. Since germinaFlow 0.7.0 with ScottKnottX
+dev 0.4.0.9001 (published), `SK_estimands()` exists and letters are
+computed with declared direction ("a" = fastest for time estimands,
+largest otherwise), degrading gracefully when ScottKnottX is absent
+or too old.
 
 Code: `ex/16-letters-status.R` — executed: **pass** (10.22 s, exit 0).
 

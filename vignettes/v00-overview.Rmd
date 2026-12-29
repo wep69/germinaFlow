@@ -177,7 +177,11 @@ get <- function(cell, what) est$estimate[est$cell == cell &
 ```
 
 ```{r prose-1, echo=FALSE, results='asis'}
-cat(if (has_drcte) sprintf("Reading the fit against the declared truth: $\\hat d$ is %.3f in A (truth 0.60) and %.3f in B (truth 0.90); $\\hat e$ is %.2f days in A (truth 4) and %.2f days in B (truth 7). The B cell is flagged: the model curve has not reached 90%% of its plateau by day 14, so $\\hat d$ there still confounds capacity with speed and $P(14)$, the model probability of germination by day 14, is the estimand to report. That flag is a result, not an error to suppress (v02, v03).", get("A","d"), get("B","d"), get("A","e"), get("B","e")) else "The 'drcte' engine is not installed, so the time-to-event step was skipped. The indices above remain valid description; they are not a substitute for the censored model when the plateau is absent.")
+g_b <- if (has_drcte) fit$identifiability_profiles$model_G_at_end[
+  fit$identifiability_profiles$label == "B"] else NA_real_
+flag_b <- has_drcte && isTRUE(fit$identifiability_profiles$d_identified[
+  fit$identifiability_profiles$label == "B"])
+cat(if (has_drcte) sprintf("Reading the fit against the declared truth: $\\hat d$ is %.3f in A (truth 0.60) and %.3f in B (truth 0.90); $\\hat e$ is %.2f days in A (truth 4) and %.2f days in B (truth 7). For B the model has expressed $G(14) = %.3f$ of its plateau by day 14, so B %s the identifiability guard ($G(t_{end}) \\ge 0.90$): $P(14)$, germination by day 14 (not capacity), is the estimand to report next to $\\hat d$. That flag is a result, not an error to suppress (v02, v03).", get("A","d"), get("B","d"), get("A","e"), get("B","e"), g_b, if (flag_b) "passes" else "is flagged by") else "The 'drcte' engine is not installed, so the time-to-event step was skipped. The indices above remain valid description; they are not a substitute for the censored model when the plateau is absent.")
 ```
 
 **Honest limitation, stated once here and wherever it matters:** the
@@ -227,11 +231,14 @@ substr(GF_plot_alt_text(p), 1, 300)
    sown are different estimands (v03).
 4. **Deleting non-germinated seeds.** They are right-censored
    observations; the `Inf` row carries them.
-5. **Expecting grouping letters today.** Letters await a public
-   estimands-plus-covariance entry point (`SK_estimands()`) in
-   `ScottKnottX`; `GF_compare(letters = TRUE)` returns the
-   estimands, contrasts and intervals and says exactly what is
-   missing (v05). `germinaFlow` does not reimplement Scott-Knott.
+5. **Reading letters without intervals.** Letters are computed via
+   the public `ScottKnottX::SK_estimands()` entry point (published
+   dev 0.4.0.9001) with declared direction ("a" = fastest for time
+   estimands, largest otherwise); `GF_compare(letters = TRUE)` also
+   returns the estimands, contrasts and intervals, which remain
+   authoritative (v05). `germinaFlow` does not reimplement
+   Scott-Knott, and letters degrade gracefully -- omitted with the
+   reason recorded -- when ScottKnottX is absent or too old.
 6. **Quoting percentile intervals from `GF_tte()`/`GF_indices()` as
    nominal 95%.** They undercover with few units (0.828 measured for
    $d$); prefer the $t$-inflated interval via `GF_bootstrap()`.

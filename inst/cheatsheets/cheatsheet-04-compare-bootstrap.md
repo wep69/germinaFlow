@@ -26,15 +26,19 @@ cmp$contrasts
 * `pairs = "all"` or a declared subset; excluded contrasts appear
   as `NA` rows **with the reason** (e.g. unidentified `d`).
 
-## Letters: prepared, not faked (declared limitation)
+## Letters via ScottKnottX::SK_estimands()
 
-`letters = TRUE` asks for Scott-Knott grouping letters
-(Scott & Knott 1974). They need a public estimands-plus-covariance
-entry point (`SK_estimands()`) in ScottKnottX, which does not
-exist yet. Current behaviour: `$letters` is `NULL`,
+`letters = TRUE` computes Scott-Knott grouping letters
+(Scott & Knott 1974) through the public estimands-plus-covariance
+entry point `ScottKnottX::SK_estimands(theta, vcov, labels, scale,
+direction)` (published dev 0.4.0.9001), checked at runtime.
+Direction is declared: time estimands (`mgt`, `t25`/`T50`/`t75`)
+give "a" to the fastest; capacity/other estimands give "a" to the
+largest. If ScottKnottX is absent or too old, `$letters` is `NULL`,
 `$letters_status` records exactly what is missing, and
 `$letters_input` carries the ready `theta`/`vcov` per estimand
-(cookbook topic 16). No letters are invented.
+(cookbook topic 16). No letters are invented, and letters never
+replace the intervals.
 
 ## Bootstrap contexts --- resample the right thing
 

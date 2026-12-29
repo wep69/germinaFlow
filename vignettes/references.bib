@@ -1,10 +1,18 @@
-% References for the germinaFlow vignettes.
-% DOIs were verified in the Phase 1 report (working/FASE1-relatorio.md,
-% section 2 and appendix) on 2026-12-14. No DOI is asserted for entries
-% where none was located in that verification (Labouriau 1983;
-% Labouriau & Valadares 1976; Sako et al. 2001): absence of a located
-% DOI is not a claim that none exists. Software is cited as a manual
-% with the CRAN version checked on 2026-12-14.
+% Single source of truth for germinaFlow references.
+% This file (vignettes/references.bib) and
+% inst/references/germinaFlow-References.bib are byte-identical copies
+% of the same bibliography; edit one and copy it over the other.
+% tests/testthat/test-packaging-faseA.R enforces the synchronisation
+% in the source tree. Keys used by the vignettes are canonical;
+% the reference companion (inst/references/) uses the same keys.
+% DOIs were verified against Crossref on 2026-12-14 (21 verified,
+% 0 failures; see inst/references/REFERENCES_VERIFIED.md). No DOI is
+% asserted for entries where none was located in that verification
+% (Labouriau 1983; Labouriau & Valadares 1976; Sako et al. 2001;
+% Holm 1979; Okabe & Ito 2008; ISTA 2026; RAS 2025; and the software
+% manuals): absence of a located DOI is not a claim that none exists.
+% Software is cited as a manual with the CRAN version checked on
+% 2026-12-14.
 
 @article{ranalSantana2006,
   author  = {Ranal, Marli A. and Santana, Denise Garcia de},
@@ -58,7 +66,10 @@
   publisher = {Secretaria-Geral da OEA, Programa Regional de
                Desenvolvimento Cient{\'\i}fico e Tecnol{\'o}gico},
   address   = {Washington},
-  year      = {1983}
+  year      = {1983},
+  note      = {No DOI located (searched 2026-12-14); page count
+               diverges across citations (173/174 pp.), cite without
+               pages}
 }
 
 @article{labouriauValadares1976,
@@ -68,7 +79,9 @@
   journal = {Anais da Academia Brasileira de Ci{\^e}ncias},
   volume  = {48},
   pages   = {263--284},
-  year    = {1976}
+  year    = {1976},
+  note    = {No DOI located (searched 2026-12-14); some derivative
+             sources cite 48: 174--186, not confirmed}
 }
 
 @article{farooq2005,
@@ -105,7 +118,8 @@
   volume  = {29},
   number  = {3},
   pages   = {625--636},
-  year    = {2001}
+  year    = {2001},
+  note    = {No DOI located (searched 2026-12-14)}
 }
 
 @article{elKassaby2008,
@@ -228,6 +242,108 @@
   pages   = {129--139},
   year    = {2018},
   doi     = {10.1016/j.eja.2018.08.011}
+}
+
+@article{turnbull1976,
+  author  = {Turnbull, Bruce W.},
+  title   = {The empirical distribution function with arbitrarily
+             grouped, censored and truncated data},
+  journal = {Journal of the Royal Statistical Society, Series B},
+  volume  = {38},
+  number  = {3},
+  pages   = {290--295},
+  year    = {1976},
+  doi     = {10.1111/j.2517-6161.1976.tb01597.x}
+}
+
+@book{efron1993,
+  author    = {Efron, Bradley and Tibshirani, Robert J.},
+  title     = {An Introduction to the Bootstrap},
+  publisher = {Chapman \& Hall},
+  address   = {New York},
+  year      = {1993},
+  doi       = {10.1007/978-1-4899-4541-9}
+}
+
+@article{holm1979,
+  author  = {Holm, Sture},
+  title   = {A simple sequentially rejective multiple test
+             procedure},
+  journal = {Scandinavian Journal of Statistics},
+  volume  = {6},
+  number  = {2},
+  pages   = {65--70},
+  year    = {1979},
+  note    = {No DOI located (searched 2026-12-14)}
+}
+
+@article{bh1995,
+  author  = {Benjamini, Yoav and Hochberg, Yosef},
+  title   = {Controlling the false discovery rate: a practical and
+             powerful approach to multiple testing},
+  journal = {Journal of the Royal Statistical Society, Series B},
+  volume  = {57},
+  number  = {1},
+  pages   = {289--300},
+  year    = {1995},
+  doi     = {10.1111/j.2517-6161.1995.tb02031.x}
+}
+
+@article{scottknott1974,
+  author  = {Scott, A. J. and Knott, M.},
+  title   = {A cluster analysis method for grouping means in the
+             analysis of variance},
+  journal = {Biometrics},
+  volume  = {30},
+  number  = {3},
+  pages   = {507--512},
+  year    = {1974},
+  doi     = {10.2307/2529204}
+}
+
+@article{clopper1934,
+  author  = {Clopper, C. J. and Pearson, E. S.},
+  title   = {The use of confidence or fiducial limits illustrated
+             in the case of the binomial},
+  journal = {Biometrika},
+  volume  = {26},
+  number  = {4},
+  pages   = {404--413},
+  year    = {1934},
+  doi     = {10.1093/biomet/26.4.404}
+}
+
+@misc{okabe2008,
+  author       = {Okabe, Masataka and Ito, Kei},
+  title        = {Color Universal Design (CUD): how to make figures
+                  and presentations that are friendly to colorblind
+                  people},
+  howpublished = {J*FLY / color universal design guidelines},
+  year         = {2008},
+  note         = {No DOI located (searched 2026-12-14)}
+}
+
+@misc{ista2026,
+  author       = {{International Seed Testing Association}},
+  title        = {International Rules for Seed Testing, Chapter 5:
+                  The germination test},
+  howpublished = {ISTA, Wallisellen},
+  year         = {2026},
+  note         = {2026 edition, effective 2026-01-01; official rules,
+                  no DOI located for Chapter 5 (searched 2026-12-14)}
+}
+
+@misc{ras2025,
+  author       = {{Ministerio da Agricultura e Pecuaria (MAPA),
+                  Brasil}},
+  title        = {Regras para Analise de Sementes (RAS), Capitulo 4:
+                  Teste de Germinacao},
+  howpublished = {Official digital norm, in force since 2025-06-26
+                  (Portaria SDA/MAPA 1.110/2024)},
+  year         = {2025},
+  note         = {No DOI --- official norm; primary MAPA/Wikisda page
+                  not retrieved in Phase 1, confirm before citing
+                  sections}
 }
 
 @manual{drcte,

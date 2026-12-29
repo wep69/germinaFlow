@@ -8,20 +8,24 @@
 #' declared bootstrap distribution as the single source of uncertainty.
 #' The family of comparisons (which pairs, how many, which estimands)
 #' is declared in the object, multiplicity adjustment is applied and
-#' recorded, and grouping letters are prepared for -- but not faked:
-#' the installed \pkg{ScottKnottX} is checked at runtime for a public
-#' estimands-plus-covariance entry point (proposed
-#' \code{SK_estimands(theta, vcov, labels, scale)}); while it does not
-#' expose one, \code{GF_compare()} returns the estimands, contrasts and
-#' intervals and records exactly what is missing for letters, together
-#' with \code{theta}/\code{vcov}/\code{labels}/\code{scale} per
-#' estimand for future consumption. Scott-Knott partitioning is never
+#' recorded, and grouping letters are computed -- never faked -- through
+#' the public estimands-plus-covariance entry point
+#' \code{ScottKnottX::SK_estimands(theta, vcov, labels, scale,
+#' direction)} (published development version 0.4.0.9001), checked at
+#' runtime. If \pkg{ScottKnottX} is absent or too old to export
+#' \code{SK_estimands()}, \code{GF_compare()} returns the estimands,
+#' contrasts and intervals, records exactly what is missing for letters,
+#' and keeps \code{theta}/\code{vcov}/\code{labels}/\code{scale} per
+#' estimand in \code{$letters_input}. Scott-Knott partitioning is never
 #' reimplemented inside \pkg{germinaFlow}.
 #'
 #' @details
 #' \strong{Estimands and scales.} Time-to-event: \code{d}, \code{e}
-#' (model T50), \code{b}, \code{T10}/\code{T50}/\code{T90} of the
-#' germinable fraction and \code{P(t)} at the fitted times.
+#' (model T50), \code{b}, \code{T10}/\code{T25}/\code{T50}/
+#' \code{T75}/\code{T90} of the germinable fraction (the declared
+#' basis, quartiles included) and \code{P(t)} at the fitted times.
+#' Classical indices include the quartiles \code{t25}/\code{t75} on
+#' their declared basis.
 #' Indices: the classical indices per cell. Contrasts are computed on
 #' the declared inference scale -- \strong{logit} for \eqn{d},
 #' \eqn{P(t)}, germinability and synchrony, \strong{log} for
@@ -53,7 +57,8 @@
 #' unless \code{boot} is supplied. Sandwich/model covariances are
 #' never mixed with bootstrap contrasts. The source, context, \code{B},
 #' \code{B.used} and \code{B.failed} are recorded in the object and in
-#' every contrast row.
+#' every contrast and per-cell estimand row (\code{B.failed} is shown
+#' even when it is zero).
 #'
 #' If the bootstrap contrast distribution is degenerate (zero SD,
 #' for example because every unit in both cells has the same vigor
@@ -80,8 +85,9 @@
 #' labelled as such -- adjusted p-values and nominal intervals answer
 #' different questions and both are shown.
 #'
-#' \strong{Identifiability guard for d.} A cell whose \eqn{d} is
-#' flagged not identified by [GF_tte()] (model G(t_end) < 0.90) does not
+#' \strong{Identifiability guard for d.} A cell/profile whose \eqn{d} is
+#' flagged not identified by [GF_tte()] (model G(t_end) < 0.90,
+#' computed per reported profile, custom profiles included) does not
 #' enter contrasts on \code{d} by default: those contrasts are
 #' excluded, listed in \code{$excluded} with the reason, and a warning
 #' points to \eqn{P(t_{end})} as the identified alternative.
@@ -91,17 +97,23 @@
 #'
 #' \strong{Letters.} \code{letters = TRUE} asks for Scott-Knott
 #' grouping letters. At runtime the installed \pkg{ScottKnottX}
-#' namespace is inspected for a public \code{SK_estimands} entry point
-#' accepting \code{theta + vcov + labels + scale}. If present it is
+#' namespace is inspected for the public \code{SK_estimands} entry point
+#' (published development version 0.4.0.9001) accepting
+#' \code{theta + vcov + labels + scale + direction}. When present it is
 #' called per estimand (via \code{Suggests}, graceful degradation on
-#' failure); if absent -- the current state -- no letters are invented:
+#' failure) with declared direction: for time estimands (\code{e},
+#' \code{mgt}, \code{t25}/\code{T50}/\code{t75} and the other time
+#' quantiles) letter \code{"a"} goes to the fastest (smallest) value
+#' (\code{direction = "increasing"}); for capacity and other estimands
+#' \code{"a"} goes to the largest (\code{direction = "decreasing"}).
+#' If \pkg{ScottKnottX} is absent or an older version without
+#' \code{SK_estimands()} is installed, no letters are invented:
 #' \code{$letters} is \code{NULL}, \code{$letters_status} records what
-#' was checked, what is missing and the pending decision, and
-#' \code{$letters_input} carries \code{theta} (estimands on the
-#' inference scale), \code{vcov} (bootstrap covariance on that scale,
-#' same source as the contrasts), \code{labels} and \code{scale} per
-#' estimand, ready for that entry point. Letters, when they exist,
-#' never replace the intervals.
+#' was checked and what is missing, and \code{$letters_input} carries
+#' \code{theta} (estimands on the inference scale), \code{vcov}
+#' (bootstrap covariance on that scale, same source as the contrasts),
+#' \code{labels} and \code{scale} per estimand. Letters never replace
+#' the intervals.
 #'
 #' @param x A \code{germinaFlow_tte}, \code{germinaFlow_indices}
 #'   or \code{germinaFlow_vigor} object.
@@ -198,7 +210,8 @@
 #'
 #' ## ---- Example 3 (diagnostic, known truth): A d = 0.60/median 4 vs
 #' ## B d = 0.90/median 7; ask for letters and see the recorded status
-#' ## (estimands + theta/vcov are ready; letters need SK_estimands()).
+#' ## (letters via ScottKnottX::SK_estimands() when installed; otherwise
+#' ## the recorded status says exactly what is missing).
 #' set.seed(99)
 #' diag <- do.call(rbind, lapply(list(A = c(0.60, 4), B = c(0.90, 7)),
 #'   function(p) do.call(rbind, lapply(1:8, function(u) {
@@ -244,9 +257,16 @@ GF_compare <- function(x, estimands = NULL, pairs = "all",
   if (is_tte) {
     full <- .gf_tte_estimand_matrix(x)
     labels <- rownames(full)
-    ident <- x$identifiability
-    d_identified <- stats::setNames(
-      ident$d_identified[match(labels, ident$cell)], labels)
+    ## Per-profile guard (Fase B): custom profiles have no `cell`
+    ## column to match against $identifiability, so read the flag
+    ## from the profile record / estimand table in profile order.
+    ident_prof <- .gf_tte_identifiability_profiles(x)
+    d_identified <- if (!is.null(ident_prof) &&
+                        nrow(ident_prof) == length(labels))
+      stats::setNames(ident_prof$d_identified, labels)
+    else stats::setNames(
+      x$identifiability$d_identified[match(
+        labels, x$identifiability$cell)], labels)
     units <- x$data$units
     denom_cell <- vapply(labels, function(lb)
       sum(units$denominator_n[units$cell == lb]), numeric(1))
@@ -290,6 +310,15 @@ GF_compare <- function(x, estimands = NULL, pairs = "all",
                                source_kind)
   reps <- boot_rec$replicates   # B x (labels x estimands), estimand-major
   warns <- c(warns, boot_rec$warnings)
+  ## Centralised few-blocks warning: a fresh bootstrap already issued
+  ## and recorded it; stored/supplied distributions get it here.
+  if (identical(boot_rec$context, "blocks") &&
+      !isTRUE(boot_rec$fresh)) {
+    units_fb <- if (!is.null(x$data)) x$data$units else x$by_unit
+    w_fb <- .gf_few_blocks_warning(
+      .gf_n_blocks(units_fb, x$design$block))
+    if (!is.null(w_fb)) warns <- c(warns, w_fb)
+  }
   df_t <- .gf_boot_df(x, boot_rec$context)
 
   ## ---- contrasts --------------------------------------------------------
@@ -345,7 +374,9 @@ GF_compare <- function(x, estimands = NULL, pairs = "all",
           df = df_t,
           p_value = NA_real_, p_adjusted = NA_real_, adjust = adjust,
           family_scope = family_scope, family_size = NA_integer_,
-          B.used = length(delta), source = boot_rec$source,
+          B.used = length(delta),
+          B.failed = nrow(reps) - length(delta),
+          source = boot_rec$source,
           context = boot_rec$context,
           d_identified_reference = if (nm == "d") d_identified[[ref]] else NA,
           d_identified_comparator = if (nm == "d") d_identified[[comp]] else NA,
@@ -399,6 +430,7 @@ GF_compare <- function(x, estimands = NULL, pairs = "all",
         adjust = adjust, family_scope = family_scope,
         family_size = NA_integer_,
         B.used = length(delta),
+        B.failed = nrow(reps) - length(delta),
         source = boot_rec$source, context = boot_rec$context,
         d_identified_reference = if (nm == "d") d_identified[[ref]] else NA,
         d_identified_comparator = if (nm == "d") d_identified[[comp]] else NA,
@@ -471,7 +503,8 @@ GF_compare <- function(x, estimands = NULL, pairs = "all",
         ci_lower = .gf_inverse_transform(qs[1], nm, source_kind),
         ci_upper = .gf_inverse_transform(qs[2], nm, source_kind),
         scale = .gf_estimand_scale(nm, source_kind),
-        B.used = length(v), source = boot_rec$source,
+        B.used = length(v), B.failed = nrow(reps) - length(v),
+        source = boot_rec$source,
         context = boot_rec$context,
         d_identified = if (nm == "d") d_identified[[labels[pi]]] else NA,
         stringsAsFactors = FALSE)
@@ -582,7 +615,7 @@ print.germinaFlow_compare <- function(x, ...) {
     cols <- unlist(lapply(match(estimands, boot$estimands), function(ei)
       (ei - 1L) * length(labels) + seq_along(labels)))
     reps <- boot$replicates[, cols, drop = FALSE]
-    return(list(replicates = reps,
+    return(list(replicates = reps, fresh = FALSE,
                 source = paste0("GF_bootstrap context=", boot$context),
                 context = boot$context, warnings = warns,
                 record = list(
@@ -600,7 +633,7 @@ print.germinaFlow_compare <- function(x, ...) {
     cols <- unlist(lapply(match(estimands, all_names), function(ei)
       (ei - 1L) * length(labels) + seq_along(labels)))
     reps <- x$boot$estimands[, cols, drop = FALSE]
-    return(list(replicates = reps,
+    return(list(replicates = reps, fresh = FALSE,
                 source = paste0("GF_tte stored bootstrap, context=",
                                 x$boot$context),
                 context = x$boot$context, warnings = warns,
@@ -626,9 +659,13 @@ print.germinaFlow_compare <- function(x, ...) {
     warns <- c(warns, paste0(
       "GF_tte() fit stores no usable bootstrap replicates; drawing a ",
       "fresh unit/block bootstrap for the contrasts."))
-  fresh <- GF_bootstrap(x, context = "auto", B = B_use, seed = seed,
-                        estimands = estimands)
-  list(replicates = fresh$replicates,
+  ## GF_bootstrap() records its warnings in the object and they are
+  ## re-issued once, below, as part of this object's warnings --
+  ## muffle the inner emission so each warning is heard once.
+  fresh <- suppressWarnings(
+    GF_bootstrap(x, context = "auto", B = B_use, seed = seed,
+                 estimands = estimands))
+  list(replicates = fresh$replicates, fresh = TRUE,
        source = paste0("GF_bootstrap drawn by GF_compare, context=",
                        fresh$context),
        context = fresh$context, warnings = c(warns, fresh$warnings),
@@ -704,17 +741,17 @@ print.germinaFlow_compare <- function(x, ...) {
       else "is not installed",
       "; estimands + intervals returned, theta/vcov ready in $letters_input")
     status$detail <- paste0(
-      "Grouping letters need a public estimands-plus-covariance entry ",
-      "point in ScottKnottX, proposed as SK_estimands(theta, vcov, ",
-      "labels, scale) wrapping its internal generalized partition ",
-      "engine. That entry point does not exist in the installed ",
-      "ScottKnottX (checked at runtime: ",
+      "Grouping letters use the public estimands-plus-covariance entry ",
+      "point ScottKnottX::SK_estimands(theta, vcov, labels, scale, ",
+      "direction), published in ScottKnottX development version ",
+      "0.4.0.9001. It is not available in the installed ScottKnottX ",
+      "(checked at runtime: ",
       if (installed) paste0("version ", version, ", exports: ",
                             paste(sort(exports), collapse = ", "))
       else "package absent",
-      "), and germinaFlow does not reimplement Scott-Knott. Pending ",
-      "decision: add SK_estimands() to ScottKnottX in its own phase. ",
-      "Until then report the estimands, contrasts and intervals; ",
+      "), and germinaFlow does not reimplement Scott-Knott. Install ",
+      "ScottKnottX >= 0.4.0.9001 for letters; until then report the ",
+      "estimands, contrasts and intervals; ",
       "$letters_input carries theta/vcov/labels/scale per estimand ",
       "from the same bootstrap distribution as the contrasts.")
     return(list(letters = NULL, status = status,
@@ -725,9 +762,19 @@ print.germinaFlow_compare <- function(x, ...) {
   res <- list(); warns <- character()
   for (nm in names(letters_input)) {
     li <- letters_input[[nm]]
+    ## Time estimands: smaller is faster, so letter "a" must go to the
+    ## smallest theta (direction = "increasing"); capacity/speed indices
+    ## keep "a" on the largest. Older ScottKnottX without `direction`
+    ## is called without it (letters then order decreasing theta).
+    time_like <- nm %in% c("e", "mgt", "t10", "t25", "t50", "t75", "t90",
+                           "t50_of_denominator", "T10", "T25", "T50",
+                           "T75", "T90")
+    args <- list(theta = li$theta, vcov = li$vcov, labels = li$labels,
+                 scale = li$scale)
+    if ("direction" %in% names(formals(fn)))
+      args$direction <- if (time_like) "increasing" else "decreasing"
     res[[nm]] <- tryCatch(
-      fn(theta = li$theta, vcov = li$vcov, labels = li$labels,
-         scale = li$scale),
+      do.call(fn, args),
       error = function(e) {
         warns <<- c(warns, sprintf(
           "SK_estimands() failed for estimand %s (%s); letters omitted for it.",
@@ -737,6 +784,9 @@ print.germinaFlow_compare <- function(x, ...) {
   }
   status$summary <- sprintf("computed via ScottKnottX %s SK_estimands()",
                             version)
-  status$detail <- "Letters per estimand in $letters; intervals remain authoritative."
+  status$detail <- paste0(
+    "Letters per estimand in $letters via SK_estimands() with declared ",
+    "direction (time estimands: 'a' = fastest; others: 'a' = largest); ",
+    "intervals remain authoritative.")
   list(letters = res, status = status, warnings = warns)
 }

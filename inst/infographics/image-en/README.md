@@ -1,14 +1,3 @@
-# Dense English image infographics — germinaFlow
+# germinaFlow 0.7.0 dense English infographics (staging)
 
-Sixteen dense infographic panels in English (seed palette: soil brown,
-amber, sprout green, warm cream), covering the 16 exported `GF_`
-functions of germinaFlow 0.6.0, plus a 17-page atlas
-(`atlas-infographics-image-en.pdf`, cover/index + one page per panel).
-
-All numbers in the panels are schematic/illustrative, not results from
-a real assay. A small-print footnote on the overview panel cites
-illustrative utility names that are not exported functions. Declared
-limitation: `GF_report_bundle()` does not yet accept a
-`GF_bootstrap()` object.
-
-Alt texts for every panel: [`alt-texts.md`](alt-texts.md).
+20 panels, palette A radicle (#17351F #2E7D32 #7CB342 #F7F3E3 #E8A33D), coverage 19/19 exports. Schematic figures show no data values except verified coverage ranges on panels 04/09/20 and calibrated 0.955/0.945 on panel 18. GF_viability(), GF_bayes() (panel 18) and GF_wavelet() (panel 19) are exported in 0.7.0; halotime/thermoinhibition helpers remain internal, not exported. Panels 02-17 were checked: no "16 exports" / NOT EXPORTED claims (panel 02 "internal representation" is the data structure; panel 16 lists the 11 classes GF_report_bundle() supported before the new exports). Not published.

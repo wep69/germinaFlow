@@ -1,0 +1,1 @@
+Scatter of observed vs predicted final germinability for 32 held-out dishes, cell-mean predictor (RMSE 0.132) vs overall-mean predictor (RMSE 0.182). Colour/shape = design cell. Workflow in the script; germinaFlow exports no cross-validation function.

@@ -12,7 +12,9 @@ GF_bootstrap(
   conf.level = 0.95,
   method = c("t", "percentile", "normal", "bca"),
   strata = NULL,
-  estimands = NULL
+  estimands = NULL,
+  parallel = FALSE,
+  workers = NULL
 )
 }
 \arguments{
@@ -42,9 +44,26 @@ bootstrap SD; see Details), \code{"percentile"},
 for \code{context = "strata"}.}
 
 \item{estimands}{Optional subset of estimands (time-to-event:
-\code{"d"}, \code{"e"}, \code{"b"}, \code{"T10"}, \code{"T50"},
-\code{"T90"}, \code{"P(t)"} at the fitted times; indices: index
-names). Default: all estimands of the object.}
+\code{"d"}, \code{"e"}, \code{"b"}, \code{"T10"}, \code{"T25"},
+\code{"T50"}, \code{"T75"}, \code{"T90"} (quantiles of the
+germinable fraction, quartiles included), \code{"P(t)"} at the
+fitted times; indices: index names, quartiles \code{"t25"}/
+\code{"t75"} included). Default: all estimands of the object.}
+
+\item{parallel, workers}{Optional parallel resampling (Fase F):
+`parallel = FALSE` (default) runs serially and needs no backend.
+`parallel = TRUE` maps resamples over `workers` base-R
+`parallel` workers (forked `mclapply` on Unix-alikes, a PSOCK
+cluster on Windows; `workers = NULL` uses physical cores minus
+one). Per-resample seeds are pre-generated in the master process
+and each resample starts from its own seed in both modes, so
+serial and parallel runs with the same `seed` give `identical()`
+replicates and summaries; the backend/workers actually used and
+the per-resample seeds are recorded (`$parallel`,
+`$replicate_seeds`). The BCa jackknife is mapped the same way.
+On Windows the workers load the installed `germinaFlow`, which
+must be the same version as this session (checked; a
+`load_all()` development copy is refused with an error).}
 }
 \value{
 An object of class \code{germinaFlow_bootstrap}: list with
@@ -57,8 +76,31 @@ An object of class \code{germinaFlow_bootstrap}: list with
   (resampling unit, what it measures, what it does not measure),
   \code{inferential} (\code{FALSE} for \code{"seeds"} and
   \code{"permutation"}), \code{method}, \code{B}, \code{seed},
-  \code{B.used}, \code{B.failed}, \code{source} (the input object
-  class) and \code{warnings}. The replicates can be passed to
+  \code{B.used}, \code{B.failed}, \code{source} (character naming
+  the source analysis: \code{"tte"}, \code{"indices"} or
+  \code{"vigor"}), \code{design} (the declared design carried from
+  the input object, so the bootstrap object is self-describing in
+  reports), \code{source_type} (the same source-analysis name as
+  \code{source}, under an unambiguous field name),
+  \code{inference_scope} (character stating what the resampling
+  supports inference about -- between units, between blocks,
+  conditional on stratum, model-based, or explicitly
+  non-inferential for \code{"seeds"}/\code{"permutation"}),
+  \code{retry_count}/\code{retry_resamples} (multi-start retry
+  attempts / resamples that needed them when refitting a
+  time-to-event model; 0 for indices/vigor),
+  \code{identifiability} (for a [GF_tte()] source: the per-profile
+  identifiability record of the fit -- \code{model_G_at_end},
+  \code{model_remaining}, \code{d_identified} -- carried through
+  so intervals published from this object keep the guard; also
+  merged into \code{summary} as \code{identified}/
+  \code{model_G_at_end}/\code{model_remaining}/
+  \code{extrapolated} columns) and
+  \code{parallel} (execution record: backend actually used and
+  workers), \code{replicate_seeds} (the pre-generated
+  per-resample seeds; replay resample \code{i} with
+  \code{set.seed(replicate_seeds[i])}) and
+  \code{warnings}. The replicates can be passed to
   [GF_compare()] via its \code{boot} argument so contrasts use
   exactly this distribution.
 }
@@ -86,7 +128,12 @@ measure, in the documentation and in the returned object
     \emph{whole blocks} with replacement, keeping every cell of a
     drawn block together, so the block pairing is preserved.
     Measures between-block uncertainty. With few blocks (the usual
-    4--5) intervals are fragile; the number of blocks is reported.
+    4--5) intervals are fragile; the number of blocks is reported,
+    and resampling fewer than 8 blocks issues a runtime warning
+    that is also recorded in \code{$warnings} (the same centralised
+    warning fires on every \code{"auto"} path that resolves to
+    whole-block resampling: here, [GF_tte()], [GF_compare()],
+    [GF_hydrothermal()] and [GF_vigor()]).
     Does not measure within-block unit variation separately.}
   \item{\code{"strata"}}{Resamples units within
     cell \eqn{\times} stratum, where \code{strata} names a declared

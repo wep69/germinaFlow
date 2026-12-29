@@ -42,8 +42,10 @@ Environment-gradient assays replace `GF_tte()` with
    percentile intervals undercover at small unit counts (t-inflated
    default); blocked/factorial coverage 0.906/0.874 vs 0.95 in
    simulation --- approximate, and say so.
-5. **Letters are not available yet** (await `SK_estimands()` in
-   ScottKnottX); report contrasts with adjusted p-values instead.
+5. **Letters via `ScottKnottX::SK_estimands()`** (published dev
+   0.4.0.9001, declared direction: "a" = fastest for time
+   estimands, largest otherwise); always report contrasts with
+   adjusted p-values and intervals alongside.
 6. **Every figure ships with its table and alt text**
    (`GF_table()`, `.alt.txt` sidecar).
 

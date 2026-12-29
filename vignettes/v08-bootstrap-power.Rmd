@@ -178,6 +178,13 @@ a short assay confounds $d$ with speed (v02), and the grid over
 `duration` prices that failure before the seeds are sown. A null
 check (`delta_d = 0`) should reject near $\alpha$; if it does
 not, the decision rule --- not the biology --- needs attention.
+Declare the target duration in multiples of the expected median
+$e$ given the expected uniformity $b$, not in absolute days: for
+the log-logistic, expressing 90% of the germinable fraction takes
+$t_{90} = e \, 9^{1/b}$ --- about $4.3\times e$ at $b = 1.5$,
+$2.4\times e$ at $b = 2.5$, $1.7\times e$ at $b = 4$ --- so a
+heterogeneous lot (low $b$) needs a disproportionately longer
+assay before $d$ is identified at all (v02).
 
 ## Common mistakes
 

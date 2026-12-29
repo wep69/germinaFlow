@@ -128,11 +128,14 @@ GF_plot(cmp)
 cmp$letters_status$summary
 ```
 
-Letters were requested and are **not available**: they await the
-public `SK_estimands()` entry point in `ScottKnottX` (v05). The
-table above --- estimands, odds ratios/ratios, differences,
+Letters were requested: when `ScottKnottX` (>= 0.4.0.9001, published
+dev) is installed they are computed via the public `SK_estimands()`
+entry point with declared direction ("a" = fastest for time
+estimands, largest otherwise; v05); otherwise they are omitted with
+the reason recorded in `cmp$letters_status`. Either way the table
+above --- estimands, odds ratios/ratios, differences,
 Holm-adjusted $p$-values over the declared family --- is the
-reportable comparison. Do not convert it into hand-made letters.
+reportable comparison, and letters never replace the intervals.
 
 ## Step 5: what would change the design
 

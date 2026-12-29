@@ -1,0 +1,1 @@
+Scatter of posterior pooled vs raw unit germinated proportions for 16 dishes in 2 cells (GF_bayes(), exported in 0.7.0). Points shrink vertically toward the dotted planted cell means (control 0.35, primed 0.75). Full values in Table 5.

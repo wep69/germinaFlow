@@ -110,6 +110,22 @@
 #' @param B Inner bootstrap replicates for
 #'   \code{method = "bootstrap"}.
 #' @param seed Simulation seed (recorded; caller's RNG restored).
+#' @param parallel,workers Optional parallel replicates (Fase F):
+#'   `parallel = FALSE` (default) runs serially and needs no backend.
+#'   `parallel = TRUE` maps the `NREP` replicates of each scenario
+#'   over `workers` base-R `parallel` workers (forked `mclapply` on
+#'   Unix-alikes, a PSOCK cluster on Windows; `workers = NULL` uses
+#'   physical cores minus one). Per-replicate seeds are pre-generated
+#'   in the master process (one per scenario x replicate) and each
+#'   replicate -- simulation plus decision rule, including the inner
+#'   bootstrap of `method = "bootstrap"`, which stays serial inside
+#'   the replicate -- starts from its own seed in both modes, so
+#'   serial and parallel runs with the same `seed` give `identical()`
+#'   power tables except the elapsed-time columns. The backend/
+#'   workers actually used and the per-replicate seeds are recorded
+#'   (`$parallel`, `$replicate_seeds`). On Windows the workers load
+#'   the installed `germinaFlow`, which must be the same version as
+#'   this session (checked).
 #'
 #' @return An object of class \code{germinaFlow_power}: list with
 #'   \code{table} (one row per scenario: grid values, \code{NREP},
@@ -121,8 +137,10 @@
 #'   units, then seeds, then duration -- or \code{NA} with a note),
 #'   \code{truth} (declared/fitted truth and effects),
 #'   \code{decision} (method, estimand, scale, alpha, failure rule),
-#'   \code{cost} (total fits implied and elapsed), \code{warnings}
-#'   and \code{call}.
+#'   \code{cost} (total fits implied and elapsed), \code{parallel}
+#'   (execution record: backend actually used and workers),
+#'   \code{replicate_seeds} (pre-generated per scenario x replicate
+#'   seeds), \code{warnings} and \code{call}.
 #'
 #' @references
 #' Onofri, A., Mesgaran, M. B. & Ritz, C. (2022). A unified framework
@@ -177,8 +195,10 @@ GF_power <- function(d = NULL, e = NULL, b = NULL, fit = NULL,
                      criterion = c("power", "precision"),
                      target_power = 0.8, target_halfwidth = NULL,
                      method = c("sandwich", "bootstrap", "unit_t"),
-                     NREP = 200L, B = 99L, seed = NULL) {
+                     NREP = 200L, B = 99L, seed = NULL,
+                     parallel = FALSE, workers = NULL) {
   criterion <- match.arg(criterion); method <- match.arg(method)
+  par_spec <- .gf_parallel_spec(parallel, workers)
   call <- match.call()
   warns <- character()
   if (method != "unit_t" &&
@@ -319,6 +339,12 @@ GF_power <- function(d = NULL, e = NULL, b = NULL, fit = NULL,
 
   restore <- .gf_seed_guard(seed)
   on.exit(restore(), add = TRUE)
+  ## Fase F: one pre-generated seed per scenario x replicate, drawn
+  ## in the master before any replicate runs; each replicate starts
+  ## with set.seed() of its own seed in both modes, so serial and
+  ## parallel tables are identical() apart from elapsed times.
+  replicate_seeds <- matrix(.gf_replicate_seeds(nrow(grid) * NREP),
+                            nrow = nrow(grid), ncol = NREP)
   t_start_all <- Sys.time()
   rows <- list()
   for (gi in seq_len(nrow(grid))) {
@@ -329,15 +355,22 @@ GF_power <- function(d = NULL, e = NULL, b = NULL, fit = NULL,
     if (!length(times) || max(times) < dur)
       times <- sort(unique(c(times, dur)))
     t0 <- Sys.time()
-    n_reject <- 0L; n_success <- 0L; n_failed <- 0L
+    n_reject <- 0L; n_success <- 0L; n_failed <- 0L; n_retries <- 0L
     ests <- numeric(); halfwidths <- numeric()
-    for (rep in seq_len(NREP)) {
+    decide_one <- function(rep) {
       sim <- .gf_power_simulate(nu, ns, times, d, d_comp, e, e_comp,
                                 b, sd_logit_d, sd_log_e)
-      res <- tryCatch(
+      tryCatch(
         .gf_power_decide(sim, method, estimand, t_eval, alpha,
                          conf.level, criterion, target_halfwidth, B),
         error = function(e) NULL)
+    }
+    mapped <- .gf_map_replicates(replicate_seeds[gi, ], decide_one,
+                                 par_spec)
+    for (rep in seq_len(NREP)) {
+      res <- mapped[[rep]]$value
+      if (!is.null(res) && !is.null(res$retries))
+        n_retries <- n_retries + res$retries
       if (is.null(res) || !isTRUE(res$success)) {
         n_failed <- n_failed + 1L
         next
@@ -354,6 +387,7 @@ GF_power <- function(d = NULL, e = NULL, b = NULL, fit = NULL,
       units_per_cell = nu, seeds_per_unit = ns, duration = dur,
       n_inspections = length(times), NREP = NREP,
       n_success = n_success, n_failed = n_failed,
+      n_retries = n_retries,
       n_reject = n_reject, power = power,
       mc_lower = mc[1L], mc_upper = mc[2L],
       power_conditional = if (n_success) n_reject / n_success
@@ -419,7 +453,9 @@ GF_power <- function(d = NULL, e = NULL, b = NULL, fit = NULL,
                      fits_per_replicate = fits_per_rep,
                      total_fits_implied = total_fits,
                      elapsed_secs = total_elapsed),
-         seed = seed, warnings = warns, call = call),
+         seed = seed, parallel = par_spec,
+         replicate_seeds = replicate_seeds,
+         warnings = warns, call = call),
     class = "germinaFlow_power")
 }
 
@@ -438,6 +474,9 @@ print.germinaFlow_power <- function(x, ...) {
                     "power", "mc_lower", "mc_upper", "n_failed",
                     "secs_per_rep")], row.names = FALSE)
   cat("  recommendation:", x$recommendation$note, "\n")
+  if (!is.null(x$parallel))
+    cat(sprintf("  execution: %s (workers = %d)\n",
+                x$parallel$backend, x$parallel$workers))
   cat(sprintf("  cost: %d scenarios x NREP %d, %d fits implied, %.1f s elapsed; seed = %s\n",
               x$cost$scenarios, x$cost$NREP,
               x$cost$total_fits_implied, x$cost$elapsed_secs,
@@ -582,8 +621,9 @@ print.germinaFlow_power <- function(x, ...) {
     return(list(success = TRUE, reject = reject,
                 estimate = con$natural, halfwidth = half))
   }
-  ## bootstrap method: inner unit resampling within cell
-  deltas <- numeric(); naturals <- numeric()
+  ## bootstrap method: inner unit resampling within cell; refits use
+  ## the same multi-start retry as GF_tte() (Fase B), counted here.
+  deltas <- numeric(); naturals <- numeric(); retries <- 0L
   unit_ids <- unique(sim$dat$unit_id)
   cell_of <- sim$dat$cell[match(unit_ids, sim$dat$unit_id)]
   for (i in seq_len(B)) {
@@ -593,22 +633,23 @@ print.germinaFlow_power <- function(x, ...) {
       z <- sim$dat[sim$dat$unit_id == drawn[j], , drop = FALSE]
       z$unit_id <- paste0("u", j); z
     }))
-    res_i <- tryCatch(.gf_drmte_adapter(dat_i, formulas,
-                                        "loglogistic",
-                                        pure_cell = TRUE,
-                                        cells = c("A", "B"),
-                                        upper_d = 1, start = cf),
-                      error = function(e) NULL)
-    if (is.null(res_i)) next
-    cf_i <- coef(res_i$fit)
-    if (length(cf_i) != 6L || any(!is.finite(cf_i))) next
-    con_i <- .gf_power_contrast(cf_i, estimand, t_eval)
-    if (is.finite(con_i$delta)) {
-      deltas <- c(deltas, con_i$delta)
-      naturals <- c(naturals, con_i$natural)
-    }
+    out_i <- .gf_tte_refit(
+      dat_i, formulas, "loglogistic", pure_cell = TRUE,
+      cells = c("A", "B"), upper_d = 1, start = cf,
+      validate = function(cf_i) {
+        if (length(cf_i) != 6L) return(NULL)
+        con_i <- .gf_power_contrast(cf_i, estimand, t_eval)
+        if (!is.finite(con_i$delta) || !is.finite(con_i$natural))
+          return(NULL)
+        con_i
+      })
+    retries <- retries + out_i$retries
+    if (!out_i$ok) next
+    deltas <- c(deltas, out_i$value$delta)
+    naturals <- c(naturals, out_i$value$natural)
   }
-  if (length(deltas) < 20L) return(list(success = FALSE))
+  if (length(deltas) < 20L)
+    return(list(success = FALSE, retries = retries))
   crit <- qt(1 - alpha / 2, df_t)
   half <- crit * sd(deltas)
   reject <- if (criterion == "precision") {
@@ -617,5 +658,5 @@ print.germinaFlow_power <- function(x, ...) {
     half_n <= target_halfwidth
   } else abs(con$delta) > half
   list(success = TRUE, reject = reject, estimate = con$natural,
-       halfwidth = half)
+       halfwidth = half, retries = retries)
 }

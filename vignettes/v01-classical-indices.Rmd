@@ -80,8 +80,8 @@ different denominator), so the package prints the formula it used.
 Key entries: `grp` germinability (%), `gsi` Maguire speed index
 [@maguire1962], `timson` Timson index [@timson1965], `mgt`/`mgr`
 mean germination time/rate [@labouriau1983], `var_time`, `sd_time`,
-`cv_time`, `cvg` Kotowski velocity coefficient, `t10`/`t50`/`t90`
-interpolated quantiles, `uniformity`, `synchrony` (Primack's $Z$
+`cv_time`, `cvg` Kotowski velocity coefficient, `t10`/`t25`/`t50`/`t75`/`t90`
+interpolated quantiles (quartiles included, declared basis), `uniformity`, `synchrony` (Primack's $Z$
 adapted to germination [@primack1980; @ranalSantana2006]) and
 `uncertainty` (information entropy in bits
 [@labouriauValadares1976]).

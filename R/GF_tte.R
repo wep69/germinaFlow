@@ -60,11 +60,32 @@
 #' it (formula models use \code{curveid = unit_id}) and checks the
 #' number of coefficients against the declared model.
 #'
-#' \strong{Uncertainty.} Primary: percentile bootstrap resampling
+#' \strong{Uncertainty.} Primary: t-inflated bootstrap resampling
 #' \emph{experimental units} -- within design cell in a CRD, whole
 #' blocks in a blocked design (preserving the pairing; override with
-#' \code{bootstrap_context}). \code{B}, \code{seed}, \code{B.used} and
+#' \code{bootstrap_context}; fewer than 8 blocks issues the
+#' centralised few-blocks warning, recorded in \code{$warnings}).
+#' \code{ci_method = "t"} is the default (t-inflated bootstrap SD);
+#' \code{ci_method = "percentile"} remains available as a documented
+#' opt-in, deprecated as a default because it undercovers at small
+#' replication (see NEWS). The t-inflated interval gives the
+#' t-inflated bootstrap-SD interval (estimate \eqn{\pm t_{df}}
+#' \eqn{\times} bootstrap SD on the inference scale -- logit for
+#' \eqn{d}/\eqn{P(t)}, log for \eqn{e}/\eqn{b}/quantiles -- with
+#' \eqn{df} from the resampling entities, as in [GF_bootstrap()]).
+#' The percentile default was deprecated and switched to \code{"t"}
+#' after the coverage simulation in the NEWS.
+#' \code{B}, \code{seed}, \code{B.used} and
 #' \code{B.failed} are recorded; the caller's RNG state is restored.
+#' A bootstrap refit whose first attempt (started at the fitted
+#' coefficients) fails or gives non-finite coefficients/estimands is
+#' retried from the engine default start and from deterministic
+#' perturbed starts; among the viable retries the highest
+#' log-likelihood is kept, and the attempts are counted in
+#' \code{$boot$retry_count}/\code{$boot$retry_resamples}. Retries
+#' only trigger on failure/non-finiteness: a successful first refit
+#' is not compared against other starts, so this is failure
+#' recovery, not a global-optimum search.
 #' Cluster-robust sandwich standard errors from the engine are
 #' reported \emph{only} for the saturated cell model (all of b, d, e
 #' by cell), the one case verified clean: with restricted
@@ -90,11 +111,47 @@
 #' 0.024 vs 0.051 in flagged cells and
 #' \eqn{P(|\hat d - d| > 0.05)} of 0.11 vs 0.45. The observed-plateau
 #' rule is retained in the table as \code{d_identified_old} and in
-#' [GF_preflight()] as a descriptive diagnostic. When \eqn{d} is not
-#' identified a warning is issued, the estimand table marks \code{d}
-#' accordingly, and \eqn{P(t_{end})} -- identified even in a short
-#' assay -- is the estimand to report. Bootstrap intervals are never
-#' cosmetically truncated.
+#' [GF_preflight()] as a descriptive diagnostic (it is never used as
+#' a silent fallback: \code{G(t_{end})} is computed per reported
+#' profile from the fitted \eqn{(b, e)}, including custom
+#' \code{param_formulas} profiles without a \code{cell} column, and
+#' is \code{NA} -- flagged as such -- only when it cannot be
+#' computed). The continuous \code{model_G_at_end} and
+#' \code{model_remaining} (= \eqn{d - P(t_{end})}) are reported per
+#' profile in \code{$identifiability_profiles}, in the estimand
+#' table and in [GF_table()], with a declared borderline zone
+#' \eqn{0.85 \le G(t_{end}) < 0.90}. Quantile estimands beyond the
+#' expressed fraction are flagged \code{extrapolated} (\code{T90}
+#' when \eqn{G(t_{end}) < 0.90}, \code{T75} below 0.75,
+#' \code{T50}/\eqn{e} below 0.50, and analogously \code{T25}/
+#' \code{T10}).
+#'
+#' Read the guard for what it is: a \strong{population filter}, not a
+#' per-assay certificate. It is computed from the fitted model
+#' itself (\eqn{G(t_{end})} depends only on \eqn{(b, e)}), so it
+#' cannot detect a false plateau from a misspecified tail; when
+#' \eqn{d} is the headline estimand, cross-check with
+#' [GF_tte_diag()] (Turnbull) and/or sensitivity across
+#' distributions. Near the threshold, crossing it by noise selects
+#' underestimates of \eqn{d} (in the Fase B identifiability
+#' simulation, cells approved at true \eqn{G = 0.85} were biased low
+#' and erred more than the flagged ones), so a just-identified
+#' \eqn{d} should be read next to \eqn{P(t_{end})}, never alone.
+#' When \eqn{d} is not identified a warning is issued, the estimand
+#' table marks \code{d} accordingly, and \eqn{P(t_{end})} is the
+#' estimand to report: it is identified and precise even in a short
+#' assay, but it is \strong{germination by day \eqn{t_{end}}}, not
+#' capacity -- it mixes capacity with speed by construction, depends
+#' on the assay duration (not comparable across assays with
+#' different \eqn{t_{end}}), and its percentile interval also
+#' undercovers with few units (prefer the t-inflated interval for it
+#' too). For planning duration, the time to express 90\% of the
+#' germinable fraction is \eqn{t_{90} = e \, 9^{1/b}} for the
+#' log-logistic (analogues in the other distributions): with
+#' \eqn{b \approx 1.5} that is more than \eqn{4\times} the T50, so
+#' declare target duration in multiples of \eqn{e} given the
+#' expected \eqn{b}, not in absolute days. Bootstrap intervals are
+#' never cosmetically truncated.
 #'
 #' \strong{Removals.} \code{removals} declares what removed seeds mean
 #' (spike-validated by simulation): \code{"censor"} (default,
@@ -105,8 +162,10 @@
 #' recorded.
 #'
 #' \strong{Estimands} per profile: \code{d}, \code{e}, \code{b},
-#' \code{T10}/\code{T50}/\code{T90} (quantiles of the germinable
-#' fraction, so T50 is the model median above -- not the engine's
+#' \code{T10}/\code{T25}/\code{T50}/\code{T75}/\code{T90}
+#' (quantiles of the germinable fraction -- that fraction is the
+#' declared basis, quartiles \code{T25}/\code{T75} included -- so
+#' T50 is the model median above, not the engine's
 #' absolute quantile, which is undefined when the probability exceeds
 #' \eqn{d}), and \code{P(t)} at \code{times} (default: the last
 #' inspection), the absolute probability of having germinated by
@@ -143,6 +202,10 @@
 #' @param sandwich \code{"auto"} (default: sandwich SEs only in the
 #'   verified-clean saturated cell model), \code{"yes"} or \code{"no"}.
 #' @param upper_d Upper bound for \eqn{d} in cell models (default 1).
+#' @param ci_method Bootstrap interval method: \code{"t"} (default,
+#'   t-inflated bootstrap SD) or \code{"percentile"} (documented
+#'   opt-in; deprecated as default, undercovers at small replication,
+#'   on the inference scale as in [GF_bootstrap()]).
 #'
 #' @return An object of class \code{germinaFlow_tte}: list with
 #'   \code{estimands} (long table with estimate, bootstrap interval,
@@ -152,8 +215,16 @@
 #'   \code{sandwich_note}), \code{boot} (B/seed/context/B.used/
 #'   B.failed and replicate coefficients and estimands), \code{fit}
 #'   (engine object), \code{data}, \code{adapter_data},
-#'   \code{preflight}, \code{identifiability}, \code{lrt} (or
-#'   \code{NULL}), declared choices and \code{warnings}.
+#'   \code{preflight}, \code{identifiability} (per design cell),
+#'   \code{identifiability_profiles} (per reported profile:
+#'   \code{model_G_at_end}, \code{model_remaining},
+#'   \code{d_identified}, \code{borderline}), \code{ci_method},
+#'   \code{lrt} (or
+#'   \code{NULL}), declared choices and \code{warnings}. The
+#'   estimand table also carries \code{model_G_at_end}/
+#'   \code{model_remaining}/\code{extrapolated}/\code{ci_method}
+#'   columns, and \code{$boot} the multi-start
+#'   \code{retry_count}/\code{retry_resamples}.
 #'
 #' @references
 #' Onofri, A., Mesgaran, M. B. & Ritz, C. (2022). A unified framework
@@ -246,13 +317,15 @@ GF_tte <- function(x, dist = c("loglogistic", "lognormal", "weibull"),
                    conf.level = 0.95,
                    bootstrap_context = c("auto", "units", "blocks"),
                    sandwich = c("auto", "yes", "no"),
-                   upper_d = 1) {
+                   upper_d = 1,
+                   ci_method = c("t", "percentile")) {
   .gf_assert_data(x, "GF_tte")
   dist <- match.arg(dist); select <- match.arg(select)
   block_effect <- match.arg(block_effect)
   removals <- match.arg(removals)
   bootstrap_context <- match.arg(bootstrap_context)
   sandwich <- match.arg(sandwich)
+  ci_method <- match.arg(ci_method)
   .gf_require_engine("drcte", "GF_tte")
   if (conf.level <= 0 || conf.level >= 1)
     stop("`conf.level` must be in (0, 1).", call. = FALSE)
@@ -328,7 +401,7 @@ GF_tte <- function(x, dist = c("loglogistic", "lognormal", "weibull"),
   design_mats <- .gf_tte_design_mats(formulas, units, profile_rows)
   segments <- .gf_tte_segments(design_mats$widths)
 
-  estimand_names <- c("d", "e", "b", "T10", "T50", "T90",
+  estimand_names <- c("d", "e", "b", "T10", "T25", "T50", "T75", "T90",
                       paste0("P(", format(times, trim = TRUE), ")"))
   estimands_from_coef <- function(cf)
     .gf_tte_estimands(cf, design_mats$profile, segments, dist, times,
@@ -389,38 +462,66 @@ GF_tte <- function(x, dist = c("loglogistic", "lognormal", "weibull"),
   ## ---- identifiability -------------------------------------------------
   pf <- GF_preflight(x)
   ident <- .gf_tte_identifiability(x, pf, cells)
-  ## model-based tail metrics per reported cell profile (plateau
-  ## calibration candidates; see NEWS / validation report)
+  ## Model-based tail metrics per reported PROFILE, computed from the
+  ## fitted (b, e) of that profile -- always available, including
+  ## custom param_formulas profiles without a `cell` column (Fase B:
+  ## no silent fallback to the old observed-plateau rule; that rule
+  ## survives only as d_identified_old, a descriptive diagnostic).
+  ## G(t_end) depends only on (b, e): P(t_end) = d * G(t_end).
+  g_end <- .gf_tte_cdf(last_time, rep(1, nrow(params_mat)),
+                       params_mat[, "e"], params_mat[, "b"], dist)
+  g_end[!is.finite(params_mat[, "e"]) | !is.finite(params_mat[, "b"]) |
+          params_mat[, "e"] <= 0 | params_mat[, "b"] <= 0] <- NA_real_
+  p_end_prof <- params_mat[, "d"] * g_end
+  ident_profiles <- data.frame(
+    profile = seq_len(nrow(profiles_df)),
+    label = if ("cell" %in% names(profiles_df))
+              as.character(profiles_df$cell)
+            else apply(profiles_df, 1L, function(r)
+              paste(r, collapse = ":")),
+    d = params_mat[, "d"], e = params_mat[, "e"],
+    b = params_mat[, "b"], P_t_end = p_end_prof,
+    model_G_at_end = g_end,
+    model_remaining = params_mat[, "d"] - p_end_prof,
+    d_identified = ifelse(is.finite(g_end), g_end >= 0.90, NA),
+    borderline = is.finite(g_end) & g_end >= 0.85 & g_end < 0.90,
+    stringsAsFactors = FALSE)
   ident$model_G_at_end <- NA_real_
   ident$model_remaining <- NA_real_
   if ("cell" %in% names(profiles_df)) {
-    p_col <- paste0("P(", format(last_time, trim = TRUE), ")")
-    p_end <- if (p_col %in% colnames(est_mat)) est_mat[, p_col] else
-      .gf_tte_cdf(last_time, params_mat[, "d"], params_mat[, "e"],
-                  params_mat[, "b"], dist)
-    for (i in seq_len(nrow(ident))) {
-      j <- match(ident$cell[i], as.character(profiles_df$cell))
-      if (!is.na(j) && is.finite(params_mat[j, "d"]) &&
-          params_mat[j, "d"] > 0) {
-        ident$model_G_at_end[i] <- p_end[j] / params_mat[j, "d"]
-        ident$model_remaining[i] <- params_mat[j, "d"] - p_end[j]
-      }
-    }
+    j <- match(ident$cell, as.character(profiles_df$cell))
+    ok_j <- !is.na(j)
+    ident$model_G_at_end[ok_j] <- g_end[j[ok_j]]
+    ident$model_remaining[ok_j] <-
+      ident_profiles$model_remaining[j[ok_j]]
   }
   ident$d_identified_old <- ident$d_identified
   ident$d_identified <- ifelse(is.finite(ident$model_G_at_end),
-                               ident$model_G_at_end >= 0.90,
-                               ident$d_identified_old)
-  not_id <- ident$cell[!ident$d_identified]
-  ## only warn about cells actually reported as profiles
-  reported_cells <- if ("cell" %in% names(profiles_df))
-    intersect(not_id, as.character(profiles_df$cell)) else not_id
-  if (length(reported_cells))
+                               ident$model_G_at_end >= 0.90, NA)
+  not_id <- ident_profiles$label[is.finite(ident_profiles$model_G_at_end) &
+                                   !ident_profiles$d_identified]
+  if (length(not_id))
     warns <- c(warns, sprintf(
-      paste0("d is not identified in cell(s) %s (model G(t_end) < 0.90: ",
+      paste0("d is not identified in profile(s) %s (model G(t_end) < 0.90: ",
              "the point estimate of d confounds capacity with speed; ",
-             "report P(t_end = %g) instead and/or extend the assay."),
-      paste(reported_cells, collapse = ", "), last_time))
+             "report P(t_end = %g) -- germination by day %g, not ",
+             "capacity -- instead and/or extend the assay."),
+      paste(not_id, collapse = ", "), last_time, last_time))
+  if (any(ident_profiles$borderline))
+    warns <- c(warns, sprintf(
+      paste0("d is borderline identified in profile(s) %s ",
+             "(0.85 <= model G(t_end) < 0.90): near the threshold, ",
+             "crossing it by noise selects underestimates of d; read ",
+             "d next to P(t_end = %g), not alone."),
+      paste(ident_profiles$label[ident_profiles$borderline],
+            collapse = ", "), last_time))
+  if (any(!is.finite(ident_profiles$model_G_at_end)))
+    warns <- c(warns, sprintf(
+      paste0("model G(t_end) could not be computed for profile(s) %s ",
+             "(non-finite or non-positive b/e); d identifiability is ",
+             "NA there, not assumed."),
+      paste(ident_profiles$label[!is.finite(
+        ident_profiles$model_G_at_end)], collapse = ", ")))
   if (sum(units$n_removed) > 0)
     warns <- c(warns, sprintf(
       "%d seed(s) removed during the assay, treated as \"%s\" (declared removals rule).",
@@ -432,8 +533,14 @@ GF_tte <- function(x, dist = c("loglogistic", "lognormal", "weibull"),
   if (context == "blocks" && is.null(block_col))
     stop("bootstrap_context = \"blocks\" but the design has no block.",
          call. = FALSE)
+  if (B > 0L && context == "blocks") {
+    w_fb <- .gf_few_blocks_warning(n_blocks)
+    if (!is.null(w_fb)) warns <- c(warns, w_fb)
+  }
   boot <- list(B = B, seed = seed, context = context, conf.level = conf.level,
-               B.used = 0L, B.failed = 0L, coefs = NULL, estimands = NULL)
+               B.used = 0L, B.failed = 0L, coefs = NULL, estimands = NULL,
+               ci_method = ci_method, retry_count = 0L,
+               retry_resamples = 0L)
   if (B > 0L) {
     if (!is.null(seed)) {
       if (exists(".Random.seed", envir = .GlobalEnv, inherits = FALSE)) {
@@ -449,23 +556,24 @@ GF_tte <- function(x, dist = c("loglogistic", "lognormal", "weibull"),
     for (i in seq_len(B)) {
       ids <- .gf_tte_resample(units, context, block_col)
       dat_i <- .gf_tte_adapter_data(x, units, ids, removals)
-      res_i <- tryCatch(.gf_drmte_adapter(dat_i, formulas, dist,
-                                          pure_cell = pure_cell,
-                                          cells = cells, upper_d = upper_d,
-                                          start = cf),
-                        error = function(e) NULL)
-      if (is.null(res_i))
-        res_i <- tryCatch(.gf_drmte_adapter(dat_i, formulas, dist,
-                                            pure_cell = pure_cell,
-                                            cells = cells, upper_d = upper_d),
-                          error = function(e) NULL)
-      if (is.null(res_i)) next
-      cf_i <- coef(res_i$fit)
-      if (length(cf_i) != length(cf) || any(!is.finite(cf_i))) next
-      est_i <- estimands_from_coef(cf_i)
-      if (any(!is.finite(est_i))) next
-      boot_coefs[i, ] <- cf_i
-      boot_est[i, ] <- as.vector(est_i)
+      ## Multi-start retry (Fase B): failure OR non-finite
+      ## coefficients/estimands triggers the engine-default and
+      ## perturbed starts; highest logLik among viable retries wins.
+      out_i <- .gf_tte_refit(
+        dat_i, formulas, dist, pure_cell = pure_cell, cells = cells,
+        upper_d = upper_d, start = cf,
+        validate = function(cf_i) {
+          if (length(cf_i) != length(cf)) return(NULL)
+          est_i <- estimands_from_coef(cf_i)
+          if (any(!is.finite(est_i))) NULL else est_i
+        })
+      if (out_i$retries > 0L) {
+        boot$retry_count <- boot$retry_count + out_i$retries
+        boot$retry_resamples <- boot$retry_resamples + 1L
+      }
+      if (!out_i$ok) next
+      boot_coefs[i, ] <- out_i$coef
+      boot_est[i, ] <- as.vector(out_i$value)
     }
     ok <- stats::complete.cases(boot_est)
     boot$B.used <- sum(ok); boot$B.failed <- B - sum(ok)
@@ -474,10 +582,14 @@ GF_tte <- function(x, dist = c("loglogistic", "lognormal", "weibull"),
       warns <- c(warns, sprintf(
         "%d of %d bootstrap refits failed or gave non-finite estimands (B.failed recorded).",
         boot$B.failed, B))
+    if (boot$retry_count > 0L)
+      warns <- c(warns, sprintf(
+        "%d multi-start retry attempt(s) in %d bootstrap resample(s) whose first refit failed or gave non-finite estimands (boot$retry_count recorded; among viable retries the highest logLik was kept).",
+        boot$retry_count, boot$retry_resamples))
     if (boot$B.used < 20L)
       warns <- c(warns, sprintf(
-        "Only %d successful bootstrap refits: percentile intervals are unreliable.",
-        boot$B.used))
+        "Only %d successful bootstrap refits: %s intervals are unreliable.",
+        boot$B.used, ci_method))
   }
 
   ## ---- sandwich (saturated cell model only) ------------------------------
@@ -512,16 +624,38 @@ GF_tte <- function(x, dist = c("loglogistic", "lognormal", "weibull"),
 
   ## ---- estimand table ------------------------------------------------------
   alpha2 <- (1 - conf.level) / 2
+  ## df for the t-inflated interval: resampling entities - 1, as in
+  ## GF_bootstrap() (blocks - 1, else smallest cell size - 1).
+  ci_df <- if (context == "blocks") n_blocks - 1L
+           else min(table(units$cell)) - 1L
   rows <- list()
   for (pi in seq_len(nrow(profiles_df))) {
+    denom_pi <- if ("cell" %in% names(profiles_df))
+      sum(units$denominator_n[units$cell ==
+                                as.character(profiles_df$cell[pi])])
+    else sum(units$denominator_n)
+    guard_pi <- if (is.finite(denom_pi) && denom_pi > 0)
+      0.5 / denom_pi else 1e-4
     for (ei in seq_along(estimand_names)) {
       col <- (ei - 1L) * nrow(profiles_df) + pi
       lo <- hi <- se_b <- NA_real_
       if (B > 0L && boot$B.used >= 20L) {
         v <- boot$estimands[stats::complete.cases(boot$estimands), col]
-        qs <- quantile(v, probs = c(alpha2, 1 - alpha2), names = FALSE,
-                       type = 7)
-        lo <- qs[1]; hi <- qs[2]; se_b <- sd(v)
+        se_b <- sd(v)
+        if (ci_method == "t") {
+          nm <- estimand_names[ei]
+          z <- .gf_transform(v, nm, "tte", guard_pi)
+          z0 <- .gf_transform(est_mat[pi, ei], nm, "tte", guard_pi)
+          crit <- if (is.finite(ci_df) && ci_df >= 1L)
+                    qt(1 - alpha2, ci_df) else qnorm(1 - alpha2)
+          qs <- .gf_inverse_transform(z0 + c(-1, 1) * crit * sd(z),
+                                      nm, "tte")
+          lo <- qs[1]; hi <- qs[2]
+        } else {
+          qs <- quantile(v, probs = c(alpha2, 1 - alpha2), names = FALSE,
+                         type = 7)
+          lo <- qs[1]; hi <- qs[2]
+        }
       }
       row <- profiles_df[pi, , drop = FALSE]
       row$profile <- pi
@@ -531,10 +665,13 @@ GF_tte <- function(x, dist = c("loglogistic", "lognormal", "weibull"),
       row$se_boot <- se_b
       row$se_sandwich <- if (!is.null(se_sandwich)) se_sandwich[pi, ei]
                          else NA_real_
-      row$identified <- if (estimand_names[ei] == "d" &&
-                            "cell" %in% names(profiles_df))
-        ident$d_identified[match(as.character(profiles_df$cell[pi]),
-                                 ident$cell)] else NA
+      row$identified <- if (estimand_names[ei] == "d")
+        ident_profiles$d_identified[pi] else NA
+      row$model_G_at_end <- ident_profiles$model_G_at_end[pi]
+      row$model_remaining <- ident_profiles$model_remaining[pi]
+      row$extrapolated <- .gf_extrapolated_flag(
+        estimand_names[ei], ident_profiles$model_G_at_end[pi], last_time)
+      row$ci_method <- ci_method
       rows[[length(rows) + 1L]] <- row
     }
   }
@@ -551,7 +688,9 @@ GF_tte <- function(x, dist = c("loglogistic", "lognormal", "weibull"),
          params_by = params_by, param_formulas = formulas,
          custom_formulas = custom, block_effect = block_resolved,
          removals = removals, times = times, last_time = last_time,
-         preflight = pf, identifiability = ident, lrt = lrt,
+         preflight = pf, identifiability = ident,
+         identifiability_profiles = ident_profiles,
+         ci_method = ci_method, ci_df = ci_df, lrt = lrt,
          denominator = x$denominator, design = x$design,
          profile_mats = design_mats$profile, segments = segments,
          estimand_names = estimand_names,
@@ -576,17 +715,22 @@ print.germinaFlow_tte <- function(x, ...) {
                       , drop = FALSE]
   cols <- intersect(c("cell", "profile", "estimand", "estimate",
                       "ci_lower", "ci_upper", "se_boot", "se_sandwich",
-                      "identified"), names(show))
+                      "identified", "model_G_at_end", "extrapolated"),
+                    names(show))
   print(show[, cols, drop = FALSE], row.names = FALSE)
-  cat(sprintf("  bootstrap: context %s, B = %d, B.used = %d, B.failed = %d, seed = %s\n",
+  cat(sprintf("  bootstrap: context %s, B = %d, B.used = %d, B.failed = %d, seed = %s; intervals: %s\n",
               x$boot$context, x$boot$B, x$boot$B.used, x$boot$B.failed,
-              if (is.null(x$boot$seed)) "NULL" else x$boot$seed))
+              if (is.null(x$boot$seed)) "NULL" else x$boot$seed,
+              if (is.null(x$ci_method)) "percentile" else x$ci_method))
+  if (!is.null(x$boot$retry_count) && x$boot$retry_count > 0L)
+    cat(sprintf("  multi-start retries: %d attempt(s) in %d resample(s)\n",
+                x$boot$retry_count, x$boot$retry_resamples))
   cat("  sandwich:", x$sandwich_note, "\n")
   if (length(x$warnings)) {
     cat("  warnings:\n")
     for (w in x$warnings) cat("    -", w, "\n")
   }
-  cat("  Full estimands (T10/T90, P(t)) in $estimands; engine fit in $fit.\n")
+  cat("  Full estimands (T10/T25/T75/T90, P(t)) in $estimands; engine fit in $fit.\n")
   invisible(x)
 }
 
@@ -832,12 +976,19 @@ print.germinaFlow_tte <- function(x, ...) {
                 dimnames = list(NULL, estimand_names))
   est[, "d"] <- d; est[, "e"] <- e; est[, "b"] <- b
   if (any(valid)) {
-    est[valid, "T10"] <- .gf_tte_quantile(0.1, e[valid], b[valid], dist)
-    est[valid, "T50"] <- .gf_tte_quantile(0.5, e[valid], b[valid], dist)
-    est[valid, "T90"] <- .gf_tte_quantile(0.9, e[valid], b[valid], dist)
-    for (j in seq_along(times))
-      est[valid, 6L + j] <- .gf_tte_cdf(times[j], d[valid], e[valid],
-                                        b[valid], dist)
+    ## Name-based column assignment (Fase B): adding T25/T75 must not
+    ## shift the P(t) columns -- no positional offset is used.
+    for (q in c(0.1, 0.25, 0.5, 0.75, 0.9)) {
+      nm <- paste0("T", q * 100)
+      if (nm %in% estimand_names)
+        est[valid, nm] <- .gf_tte_quantile(q, e[valid], b[valid], dist)
+    }
+    for (j in seq_along(times)) {
+      nm <- paste0("P(", format(times[j], trim = TRUE), ")")
+      if (nm %in% estimand_names)
+        est[valid, nm] <- .gf_tte_cdf(times[j], d[valid], e[valid],
+                                      b[valid], dist)
+    }
   }
   est
 }
@@ -881,4 +1032,111 @@ print.germinaFlow_tte <- function(x, ...) {
                d_identified = share >= 0.8 && events_last == 0,
                stringsAsFactors = FALSE)
   }))
+}
+
+## ---- internal: extrapolation flag / identifiability accessor -----------
+
+## Is a quantile estimand beyond the fraction of the germinable
+## population expressed by t_end? T90 needs G(t_end) >= 0.90, T75
+## >= 0.75, T50/e >= 0.50, T25 >= 0.25, T10 >= 0.10. d is governed by
+## the identifiability guard itself (NA here), b/P(t) within the
+## assay are not extrapolations of this kind (P(t) past t_end is).
+.gf_extrapolated_flag <- function(estimand, g_end, last_time = NA_real_) {
+  if (length(g_end) != 1L || !is.finite(g_end)) return(NA)
+  need <- switch(estimand, T10 = 0.10, T25 = 0.25, T50 = 0.50,
+                 e = 0.50, T75 = 0.75, T90 = 0.90, NA_real_)
+  if (is.finite(need)) return(g_end < need)
+  if (grepl("^P\\(", estimand)) {
+    tt <- suppressWarnings(as.numeric(sub("^P\\((.*)\\)$", "\\1",
+                                          estimand)))
+    if (is.finite(tt) && is.finite(last_time)) return(tt > last_time)
+    return(FALSE)
+  }
+  NA
+}
+
+## Per-profile identifiability record of a GF_tte() fit, rebuilt from
+## the estimand table for objects fitted before Fase B stored it.
+.gf_tte_identifiability_profiles <- function(x) {
+  if (!is.null(x$identifiability_profiles))
+    return(x$identifiability_profiles)
+  est <- x$estimands
+  profs <- sort(unique(est$profile))
+  do.call(rbind, lapply(profs, function(pi) {
+    z <- est[est$profile == pi, , drop = FALSE]
+    g <- if ("model_G_at_end" %in% names(z)) z$model_G_at_end[1L]
+         else NA_real_
+    data.frame(profile = pi,
+               label = if ("cell" %in% names(z))
+                         as.character(z$cell[1L])
+                       else paste0("profile ", pi),
+               d = z$estimate[z$estimand == "d"][1L],
+               e = z$estimate[z$estimand == "e"][1L],
+               b = z$estimate[z$estimand == "b"][1L],
+               P_t_end = NA_real_, model_G_at_end = g,
+               model_remaining = if ("model_remaining" %in% names(z))
+                                   z$model_remaining[1L] else NA_real_,
+               d_identified = if ("identified" %in% names(z))
+                                z$identified[z$estimand == "d"][1L]
+                              else NA,
+               borderline = is.finite(g) & g >= 0.85 & g < 0.90,
+               stringsAsFactors = FALSE)
+  }))
+}
+
+## ---- internal: multi-start retry for time-to-event refits (Fase B) -----
+## First attempt: start = fitted coefficients. If it errors or the
+## validator rejects it (wrong length, non-finite coefficients or
+## non-finite estimands), retry from the engine default start and
+## from deterministic perturbed starts; among viable retries keep
+## the highest logLik (first viable if logLik is unavailable).
+## `validate(cf)` returns the value to keep, or NULL to reject.
+## Returns list(ok, coef, value, retries, logLik); retries counts
+## attempts after the first, successful or not.
+
+.gf_tte_perturbed_starts <- function(cf) {
+  if (is.null(cf) || !length(cf) || any(!is.finite(cf))) return(list())
+  alt <- rep(c(1.25, 0.8), length.out = length(cf))
+  list(cf * 0.75, cf * 1.33, cf * alt, cf / alt)
+}
+
+.gf_tte_refit <- function(dat, formulas, dist, pure_cell, cells,
+                          upper_d = 1, start = NULL,
+                          validate = function(cf) cf) {
+  attempt <- function(st) {
+    res <- tryCatch(.gf_drmte_adapter(dat, formulas, dist,
+                                      pure_cell = pure_cell,
+                                      cells = cells, upper_d = upper_d,
+                                      start = st),
+                    error = function(e) NULL)
+    if (is.null(res)) return(NULL)
+    cf <- coef(res$fit)
+    if (!length(cf) || any(!is.finite(cf))) return(NULL)
+    value <- tryCatch(validate(cf), error = function(e) NULL)
+    if (is.null(value)) return(NULL)
+    ll <- suppressWarnings(tryCatch(as.numeric(logLik(res$fit)),
+                                    error = function(e) NA_real_))
+    list(coef = cf, value = value,
+         logLik = if (length(ll) && is.finite(ll)) ll else NA_real_)
+  }
+  first <- attempt(start)
+  if (!is.null(first))
+    return(list(ok = TRUE, coef = first$coef, value = first$value,
+                retries = 0L, logLik = first$logLik))
+  starts <- c(list(NULL), .gf_tte_perturbed_starts(start))
+  cands <- list()
+  for (st in starts) {
+    cand <- attempt(st)
+    if (!is.null(cand)) cands[[length(cands) + 1L]] <- cand
+  }
+  retries <- length(starts)
+  if (!length(cands))
+    return(list(ok = FALSE, coef = NULL, value = NULL,
+                retries = as.integer(retries), logLik = NA_real_))
+  lls <- vapply(cands, function(z) z$logLik, numeric(1))
+  pick <- if (all(is.na(lls))) 1L else which.max(ifelse(is.na(lls),
+                                                        -Inf, lls))
+  list(ok = TRUE, coef = cands[[pick]]$coef,
+       value = cands[[pick]]$value, retries = as.integer(retries),
+       logLik = cands[[pick]]$logLik)
 }

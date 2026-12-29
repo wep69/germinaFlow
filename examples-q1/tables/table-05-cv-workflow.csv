@@ -1,0 +1,4 @@
+"Predictor","RMSE [95% CI]","MAE [95% CI]","Bias"
+"Design-cell mean (leave-one-unit-out)","0.132 [0.095, 0.167]","0.101 [0.073, 0.133]","-0.000"
+"Overall mean (leave-one-unit-out)","0.182 [0.148, 0.211]","0.153 [0.119, 0.185]","-0.000"
+"Planted mu (oracle, not a predictor)","0.120 [0.091, 0.148]","0.096 [0.071, 0.122]","0.008"

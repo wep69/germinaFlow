@@ -5,7 +5,7 @@ PY  - 2006
 TI  - How and why to measure the germination process?
 JO  - Revista Brasileira de Botanica 29(1): 1--11
 DO  - 10.1590/S0100-84042006000100002
-ID  - ranal2006
+ID  - ranalSantana2006
 ER  - 
 
 TY  - JOUR
@@ -49,7 +49,7 @@ AU  - Valadares, M. E. B.
 PY  - 1976
 TI  - On the germination of seeds of Calotropis procera (Ait.) Ait. f.
 JO  - Anais da Academia Brasileira de Ciencias 48: 263--284 (some derivative sources cite 48: 174--186; not confirmed)
-ID  - labouriau1976
+ID  - labouriauValadares1976
 ER  - 
 
 TY  - JOUR
@@ -88,7 +88,7 @@ PY  - 2008
 TI  - Seed germination: mathematical representation and parameters extraction
 JO  - Forest Science 54(2): 220--227
 DO  - 10.1093/forestscience/54.2.220
-ID  - elkassaby2008
+ID  - elKassaby2008
 ER  - 
 
 TY  - JOUR
@@ -98,7 +98,7 @@ PY  - 2019
 TI  - GerminaR: an R package for germination analysis with the interactive web application GerminaQuant for R
 JO  - Ecological Research 34(2): 339--346
 DO  - 10.1111/1440-1703.1275
-ID  - lozano2019
+ID  - lozanoIsla2019
 ER  - 
 
 TY  - JOUR
@@ -156,7 +156,7 @@ PY  - 1999
 TI  - Modelling the effects of water stress and temperature on germination rate of Orobanche aegyptiaca seeds
 JO  - Journal of Experimental Botany 50(334): 655--664
 DO  - 10.1093/jxb/50.334.655
-ID  - kebreab1999
+ID  - kebreabMurdoch1999
 ER  - 
 
 TY  - JOUR
@@ -175,7 +175,7 @@ PY  - 2002
 TI  - A hydrothermal time model explains the cardinal temperatures for seed germination
 JO  - Plant, Cell & Environment 25(8): 1061--1069
 DO  - 10.1046/j.1365-3040.2002.00894.x
-ID  - alvarado2002
+ID  - alvaradoBradford2002
 ER  - 
 
 TY  - JOUR

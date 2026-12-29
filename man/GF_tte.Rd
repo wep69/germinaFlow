@@ -20,7 +20,8 @@ GF_tte(
   conf.level = 0.95,
   bootstrap_context = c("auto", "units", "blocks"),
   sandwich = c("auto", "yes", "no"),
-  upper_d = 1
+  upper_d = 1,
+  ci_method = c("t", "percentile")
 )
 }
 \arguments{
@@ -68,6 +69,11 @@ blocked, units within cell otherwise), \code{"units"} or
 verified-clean saturated cell model), \code{"yes"} or \code{"no"}.}
 
 \item{upper_d}{Upper bound for \eqn{d} in cell models (default 1).}
+
+\item{ci_method}{Bootstrap interval method: \code{"t"} (default,
+t-inflated bootstrap SD) or \code{"percentile"} (documented
+opt-in; deprecated as default, undercovers at small replication,
+on the inference scale as in [GF_bootstrap()]).}
 }
 \value{
 An object of class \code{germinaFlow_tte}: list with
@@ -78,8 +84,16 @@ An object of class \code{germinaFlow_tte}: list with
   \code{sandwich_note}), \code{boot} (B/seed/context/B.used/
   B.failed and replicate coefficients and estimands), \code{fit}
   (engine object), \code{data}, \code{adapter_data},
-  \code{preflight}, \code{identifiability}, \code{lrt} (or
-  \code{NULL}), declared choices and \code{warnings}.
+  \code{preflight}, \code{identifiability} (per design cell),
+  \code{identifiability_profiles} (per reported profile:
+  \code{model_G_at_end}, \code{model_remaining},
+  \code{d_identified}, \code{borderline}), \code{ci_method},
+  \code{lrt} (or
+  \code{NULL}), declared choices and \code{warnings}. The
+  estimand table also carries \code{model_G_at_end}/
+  \code{model_remaining}/\code{extrapolated}/\code{ci_method}
+  columns, and \code{$boot} the multi-start
+  \code{retry_count}/\code{retry_resamples}.
 }
 \description{
 Fits an interval-censored time-to-event model with a
@@ -142,11 +156,32 @@ replaced by the saturated \code{curveid} model; the adapter avoids
 it (formula models use \code{curveid = unit_id}) and checks the
 number of coefficients against the declared model.
 
-\strong{Uncertainty.} Primary: percentile bootstrap resampling
+\strong{Uncertainty.} Primary: t-inflated bootstrap resampling
 \emph{experimental units} -- within design cell in a CRD, whole
 blocks in a blocked design (preserving the pairing; override with
-\code{bootstrap_context}). \code{B}, \code{seed}, \code{B.used} and
+\code{bootstrap_context}; fewer than 8 blocks issues the
+centralised few-blocks warning, recorded in \code{$warnings}).
+\code{ci_method = "t"} is the default (t-inflated bootstrap SD);
+\code{ci_method = "percentile"} remains available as a documented
+opt-in, deprecated as a default because it undercovers at small
+replication (see NEWS). The t-inflated interval gives the
+t-inflated bootstrap-SD interval (estimate \eqn{\pm t_{df}}
+\eqn{\times} bootstrap SD on the inference scale -- logit for
+\eqn{d}/\eqn{P(t)}, log for \eqn{e}/\eqn{b}/quantiles -- with
+\eqn{df} from the resampling entities, as in [GF_bootstrap()]).
+The percentile default was deprecated and switched to \code{"t"}
+after the coverage simulation in the NEWS.
+\code{B}, \code{seed}, \code{B.used} and
 \code{B.failed} are recorded; the caller's RNG state is restored.
+A bootstrap refit whose first attempt (started at the fitted
+coefficients) fails or gives non-finite coefficients/estimands is
+retried from the engine default start and from deterministic
+perturbed starts; among the viable retries the highest
+log-likelihood is kept, and the attempts are counted in
+\code{$boot$retry_count}/\code{$boot$retry_resamples}. Retries
+only trigger on failure/non-finiteness: a successful first refit
+is not compared against other starts, so this is failure
+recovery, not a global-optimum search.
 Cluster-robust sandwich standard errors from the engine are
 reported \emph{only} for the saturated cell model (all of b, d, e
 by cell), the one case verified clean: with restricted
@@ -172,11 +207,47 @@ while \eqn{G(t_{end}) \ge 0.90} identified 90.9\% with mean error
 0.024 vs 0.051 in flagged cells and
 \eqn{P(|\hat d - d| > 0.05)} of 0.11 vs 0.45. The observed-plateau
 rule is retained in the table as \code{d_identified_old} and in
-[GF_preflight()] as a descriptive diagnostic. When \eqn{d} is not
-identified a warning is issued, the estimand table marks \code{d}
-accordingly, and \eqn{P(t_{end})} -- identified even in a short
-assay -- is the estimand to report. Bootstrap intervals are never
-cosmetically truncated.
+[GF_preflight()] as a descriptive diagnostic (it is never used as
+a silent fallback: \code{G(t_{end})} is computed per reported
+profile from the fitted \eqn{(b, e)}, including custom
+\code{param_formulas} profiles without a \code{cell} column, and
+is \code{NA} -- flagged as such -- only when it cannot be
+computed). The continuous \code{model_G_at_end} and
+\code{model_remaining} (= \eqn{d - P(t_{end})}) are reported per
+profile in \code{$identifiability_profiles}, in the estimand
+table and in [GF_table()], with a declared borderline zone
+\eqn{0.85 \le G(t_{end}) < 0.90}. Quantile estimands beyond the
+expressed fraction are flagged \code{extrapolated} (\code{T90}
+when \eqn{G(t_{end}) < 0.90}, \code{T75} below 0.75,
+\code{T50}/\eqn{e} below 0.50, and analogously \code{T25}/
+\code{T10}).
+
+Read the guard for what it is: a \strong{population filter}, not a
+per-assay certificate. It is computed from the fitted model
+itself (\eqn{G(t_{end})} depends only on \eqn{(b, e)}), so it
+cannot detect a false plateau from a misspecified tail; when
+\eqn{d} is the headline estimand, cross-check with
+[GF_tte_diag()] (Turnbull) and/or sensitivity across
+distributions. Near the threshold, crossing it by noise selects
+underestimates of \eqn{d} (in the Fase B identifiability
+simulation, cells approved at true \eqn{G = 0.85} were biased low
+and erred more than the flagged ones), so a just-identified
+\eqn{d} should be read next to \eqn{P(t_{end})}, never alone.
+When \eqn{d} is not identified a warning is issued, the estimand
+table marks \code{d} accordingly, and \eqn{P(t_{end})} is the
+estimand to report: it is identified and precise even in a short
+assay, but it is \strong{germination by day \eqn{t_{end}}}, not
+capacity -- it mixes capacity with speed by construction, depends
+on the assay duration (not comparable across assays with
+different \eqn{t_{end}}), and its percentile interval also
+undercovers with few units (prefer the t-inflated interval for it
+too). For planning duration, the time to express 90\% of the
+germinable fraction is \eqn{t_{90} = e \, 9^{1/b}} for the
+log-logistic (analogues in the other distributions): with
+\eqn{b \approx 1.5} that is more than \eqn{4\times} the T50, so
+declare target duration in multiples of \eqn{e} given the
+expected \eqn{b}, not in absolute days. Bootstrap intervals are
+never cosmetically truncated.
 
 \strong{Removals.} \code{removals} declares what removed seeds mean
 (spike-validated by simulation): \code{"censor"} (default,
@@ -187,8 +258,10 @@ them. No choice is right for both meanings, so it is declared and
 recorded.
 
 \strong{Estimands} per profile: \code{d}, \code{e}, \code{b},
-\code{T10}/\code{T50}/\code{T90} (quantiles of the germinable
-fraction, so T50 is the model median above -- not the engine's
+\code{T10}/\code{T25}/\code{T50}/\code{T75}/\code{T90}
+(quantiles of the germinable fraction -- that fraction is the
+declared basis, quartiles \code{T25}/\code{T75} included -- so
+T50 is the model median above, not the engine's
 absolute quantile, which is undefined when the probability exceeds
 \eqn{d}), and \code{P(t)} at \code{times} (default: the last
 inspection), the absolute probability of having germinated by

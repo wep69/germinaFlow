@@ -147,7 +147,11 @@ get <- function(cell, w) est$estimate[est$cell == cell &
 ```
 
 ```{r prose-1, echo=FALSE, results='asis'}
-cat(if (has_drcte) sprintf("Against the truth: $\\hat d_A = %.3f$ (0.60), $\\hat d_B = %.3f$ (0.90), $\\hat e_A = %.2f$ d (4), $\\hat e_B = %.2f$ d (7). Capacity and speed are separated, as the percentage could not. But B carries the identifiability flag: the model curve at day 14 has reached less than 90%% of its plateau $d$, so $\\hat d_B$ is still partly an extrapolation and $P(14) = %.3f$ --- the model probability of germination by the last inspection --- is the honest estimand to headline for B, with $\\hat d_B$ reported as flagged. Extending the assay, not modelling harder, is what identifies $d$ (see the planning tools in v08).", get("A","d"), get("B","d"), get("A","e"), get("B","e"), get("B","P(14)")) else "The 'drcte' engine is not installed, so the model step was skipped; the percentage analysis above stands as the demonstration of what not to headline.")
+g_b <- if (has_drcte) fit$identifiability_profiles$model_G_at_end[
+  fit$identifiability_profiles$label == "B"] else NA_real_
+flag_b <- has_drcte && isTRUE(fit$identifiability_profiles$d_identified[
+  fit$identifiability_profiles$label == "B"])
+cat(if (has_drcte) sprintf("Against the truth: $\\hat d_A = %.3f$ (0.60), $\\hat d_B = %.3f$ (0.90), $\\hat e_A = %.2f$ d (4), $\\hat e_B = %.2f$ d (7). Capacity and speed are separated, as the percentage could not. For B the fitted model has expressed $G(14) = %.3f$ of its plateau by day 14, so B %s the identifiability guard ($G(t_{end}) \\ge 0.90$)%s $P(14) = %.3f$ --- germination by day 14, not capacity --- is the estimand to headline for B, with $\\hat d_B$ reported next to it. Extending the assay, not modelling harder, is what identifies $d$ (see the planning tools in v08).", get("A","d"), get("B","d"), get("A","e"), get("B","e"), g_b, if (flag_b) "passes" else "does not pass", if (flag_b) "; even so, B sits near the threshold, where approval by noise selects underestimates of $d$, so" else " and $\\hat d_B$ is still partly an extrapolation, so", get("B","P(14)")) else "The 'drcte' engine is not installed, so the model step was skipped; the percentage analysis above stands as the demonstration of what not to headline.")
 ```
 
 The identifiability rule ($G(t_{end}) = P(t_{end})/\hat d \ge
@@ -156,14 +160,30 @@ The identifiability rule ($G(t_{end}) = P(t_{end})/\hat d \ge
 0.051 against 0.024 in identified cells, and
 $P(|\hat d - d| > 0.05)$ of 0.45 against 0.11. A flagged $d$ is
 not a failed fit; it is the assay telling you it ended too early
-for the question asked.
+for the question asked. Read the guard as a **population filter**,
+not a per-assay certificate: it is computed from the fitted model
+itself, so it cannot detect a false plateau from a misspecified
+tail (cross-check `GF_tte_diag()` below), and near the threshold
+-- the declared borderline zone $0.85 \le G(t_{end}) < 0.90$ --
+crossing it by noise selects underestimates of $d$. The continuous
+`model_G_at_end`/`model_remaining` are reported per profile, and
+quantiles beyond the expressed fraction (`T90` when
+$G(t_{end}) < 0.90$, `T50` below 0.50) are flagged
+`extrapolated`. $P(t_{end})$ is germination **by day $t_{end}$**,
+not capacity: it mixes capacity with speed and is not comparable
+across assays of different durations.
 
 **Interval limitation.** The default `GF_tte()` interval is
 bootstrap percentile, measured to undercover with few units
 (nominal 95%: 0.828 for $d$ in the Phase 4 CRD simulation, vs
-0.951 for the $t$-inflated interval). Migration of the default is
-a pending maintainer decision (it changes earlier numbers); use
-`GF_bootstrap(fit, method = "t")` for reported intervals (v08).
+0.951 for the $t$-inflated interval; a Fase B simulation over CRD
+and blocked designs measured 0.791--0.889 percentile and
+0.785--0.891 BCa against 0.923--0.944 t-inflated). The percentile
+default is on an announced deprecation cycle; switching it is a
+pending maintainer decision (it changes earlier numbers). Use
+`GF_tte(..., ci_method = "t")` or `GF_bootstrap(fit, method =
+"t")` for reported intervals (v08) -- including for $P(t_{end})$,
+whose percentile interval undercovers too.
 
 ```{r figure, eval=has_drcte, fig.cap="Model cumulative curves F(t) with plateau at d, observed unit curves and between-unit band."}
 GF_plot(fit)

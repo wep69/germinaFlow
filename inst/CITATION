@@ -1,0 +1,40 @@
+citHeader("To cite germinaFlow in publications use:")
+
+## `meta` is supplied by utils::citation(); fall back to the values in
+## DESCRIPTION so this file also parses when sourced directly (the
+## packaging test in tests/testthat/test-packaging-faseA.R does so).
+gf_version <- if (!is.null(meta) && !is.null(meta$Version)) {
+  meta$Version
+} else {
+  "0.7.0"
+}
+gf_year <- if (!is.null(meta) && !is.null(meta$Date) &&
+               nzchar(meta$Date)) {
+  sub("-.*$", "", meta$Date)
+} else {
+  "2026"
+}
+
+bibentry(
+  bibtype = "Manual",
+  title = paste0(
+    "germinaFlow: Germination Assays with Declared ",
+    "Experimental Design"
+  ),
+  author = c(
+    person("Walter Esfrain", "Pereira",
+           comment = c(ORCID = "0000-0003-1085-0191")),
+    person("Magali Haidee", "Pereira Martinez",
+           comment = c(ORCID = "0009-0009-5419-959X"))
+  ),
+  year = gf_year,
+  note = paste0("R package version ", gf_version),
+  url = "https://github.com/wep69/germinaFlow"
+)
+
+citFooter(paste0(
+  "germinaFlow has no DOI yet; please cite the version used. ",
+  "Methods references with verified DOIs are collected in ",
+  "inst/references/ (single bibliography, synchronised with ",
+  "vignettes/references.bib)."
+))

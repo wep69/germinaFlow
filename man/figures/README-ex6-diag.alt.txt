@@ -1,0 +1,1 @@
+Step chart of cumulative germinated proportion (y, 0 to 1) against inspection time (x) for cell(s) control, scarified, GA. Solid steps are the Turnbull NPMLE; dashed lines are the no-cure lognormal AFT curves tending to 1. Turnbull F at t_end: control 0.26; scarified 0.82; GA 0.62. Diagnostic only; full values in GF_table(). Colour: brewer_dark2 palette.

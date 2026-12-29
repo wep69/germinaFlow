@@ -82,20 +82,24 @@ which can be negative), using one
 declared bootstrap distribution as the single source of uncertainty.
 The family of comparisons (which pairs, how many, which estimands)
 is declared in the object, multiplicity adjustment is applied and
-recorded, and grouping letters are prepared for -- but not faked:
-the installed \pkg{ScottKnottX} is checked at runtime for a public
-estimands-plus-covariance entry point (proposed
-\code{SK_estimands(theta, vcov, labels, scale)}); while it does not
-expose one, \code{GF_compare()} returns the estimands, contrasts and
-intervals and records exactly what is missing for letters, together
-with \code{theta}/\code{vcov}/\code{labels}/\code{scale} per
-estimand for future consumption. Scott-Knott partitioning is never
+recorded, and grouping letters are computed -- never faked -- through
+the public estimands-plus-covariance entry point
+\code{ScottKnottX::SK_estimands(theta, vcov, labels, scale,
+direction)} (published development version 0.4.0.9001), checked at
+runtime. If \pkg{ScottKnottX} is absent or too old to export
+\code{SK_estimands()}, \code{GF_compare()} returns the estimands,
+contrasts and intervals, records exactly what is missing for letters,
+and keeps \code{theta}/\code{vcov}/\code{labels}/\code{scale} per
+estimand in \code{$letters_input}. Scott-Knott partitioning is never
 reimplemented inside \pkg{germinaFlow}.
 }
 \details{
 \strong{Estimands and scales.} Time-to-event: \code{d}, \code{e}
-(model T50), \code{b}, \code{T10}/\code{T50}/\code{T90} of the
-germinable fraction and \code{P(t)} at the fitted times.
+(model T50), \code{b}, \code{T10}/\code{T25}/\code{T50}/
+\code{T75}/\code{T90} of the germinable fraction (the declared
+basis, quartiles included) and \code{P(t)} at the fitted times.
+Classical indices include the quartiles \code{t25}/\code{t75} on
+their declared basis.
 Indices: the classical indices per cell. Contrasts are computed on
 the declared inference scale -- \strong{logit} for \eqn{d},
 \eqn{P(t)}, germinability and synchrony, \strong{log} for
@@ -127,7 +131,8 @@ replicates, a unit/block bootstrap is drawn (\code{B}, \code{seed})
 unless \code{boot} is supplied. Sandwich/model covariances are
 never mixed with bootstrap contrasts. The source, context, \code{B},
 \code{B.used} and \code{B.failed} are recorded in the object and in
-every contrast row.
+every contrast and per-cell estimand row (\code{B.failed} is shown
+even when it is zero).
 
 If the bootstrap contrast distribution is degenerate (zero SD,
 for example because every unit in both cells has the same vigor
@@ -154,8 +159,9 @@ or BH the intervals remain nominal per-contrast intervals and are
 labelled as such -- adjusted p-values and nominal intervals answer
 different questions and both are shown.
 
-\strong{Identifiability guard for d.} A cell whose \eqn{d} is
-flagged not identified by [GF_tte()] (model G(t_end) < 0.90) does not
+\strong{Identifiability guard for d.} A cell/profile whose \eqn{d} is
+flagged not identified by [GF_tte()] (model G(t_end) < 0.90,
+computed per reported profile, custom profiles included) does not
 enter contrasts on \code{d} by default: those contrasts are
 excluded, listed in \code{$excluded} with the reason, and a warning
 points to \eqn{P(t_{end})} as the identified alternative.
@@ -165,17 +171,23 @@ not-identified cells by default.
 
 \strong{Letters.} \code{letters = TRUE} asks for Scott-Knott
 grouping letters. At runtime the installed \pkg{ScottKnottX}
-namespace is inspected for a public \code{SK_estimands} entry point
-accepting \code{theta + vcov + labels + scale}. If present it is
+namespace is inspected for the public \code{SK_estimands} entry point
+(published development version 0.4.0.9001) accepting
+\code{theta + vcov + labels + scale + direction}. When present it is
 called per estimand (via \code{Suggests}, graceful degradation on
-failure); if absent -- the current state -- no letters are invented:
+failure) with declared direction: for time estimands (\code{e},
+\code{mgt}, \code{t25}/\code{T50}/\code{t75} and the other time
+quantiles) letter \code{"a"} goes to the fastest (smallest) value
+(\code{direction = "increasing"}); for capacity and other estimands
+\code{"a"} goes to the largest (\code{direction = "decreasing"}).
+If \pkg{ScottKnottX} is absent or an older version without
+\code{SK_estimands()} is installed, no letters are invented:
 \code{$letters} is \code{NULL}, \code{$letters_status} records what
-was checked, what is missing and the pending decision, and
-\code{$letters_input} carries \code{theta} (estimands on the
-inference scale), \code{vcov} (bootstrap covariance on that scale,
-same source as the contrasts), \code{labels} and \code{scale} per
-estimand, ready for that entry point. Letters, when they exist,
-never replace the intervals.
+was checked and what is missing, and \code{$letters_input} carries
+\code{theta} (estimands on the inference scale), \code{vcov}
+(bootstrap covariance on that scale, same source as the contrasts),
+\code{labels} and \code{scale} per estimand. Letters never replace
+the intervals.
 }
 \examples{
 \dontshow{if (requireNamespace("drcte", quietly = TRUE)) withAutoprint(\{ # examplesIf}
@@ -222,7 +234,8 @@ cmp_agro$contrasts
 
 ## ---- Example 3 (diagnostic, known truth): A d = 0.60/median 4 vs
 ## B d = 0.90/median 7; ask for letters and see the recorded status
-## (estimands + theta/vcov are ready; letters need SK_estimands()).
+## (letters via ScottKnottX::SK_estimands() when installed; otherwise
+## the recorded status says exactly what is missing).
 set.seed(99)
 diag <- do.call(rbind, lapply(list(A = c(0.60, 4), B = c(0.90, 7)),
   function(p) do.call(rbind, lapply(1:8, function(u) {

@@ -1,0 +1,1 @@
+Forest plot of vigor_index (Vigor index (Sako)) by design cell. Points are cell means over experimental units with between-unit intervals. Values: lotA/vigor_index 735 [716, 755] (n = 5, defined 5); lotB/vigor_index 608 [596, 620] (n = 5, defined 5). Full table in GF_table(). Colour: Okabe-Ito palette (default).

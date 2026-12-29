@@ -169,6 +169,21 @@ gf_report_class_label <- function(cls) {
     cls)
 }
 
+## Safe field access for analysis objects: returns the field only when
+## `o` is a list (every germinaFlow object is) carrying a field of
+## exactly that name, and NULL otherwise. This matters because fields
+## such as $source are a list in some classes (GF_compare) and an
+## atomic character in others (GF_bootstrap, where it names the source
+## analysis, e.g. "indices"): `o$source$seed` then errors with
+## "$ operator is invalid for atomic vectors", and the arguments of a
+## helper are evaluated before the helper can guard them. Exact
+## [[ ]] matching also avoids `$` partial matching.
+#' @keywords internal
+#' @noRd
+gf_report_field <- function(o, nm) {
+  if (is.list(o) && nm %in% names(o)) o[[nm]] else NULL
+}
+
 ## Design rows extracted from a germinaFlow_data object or from any
 ## analysis object carrying $design (and, when available, the data
 ## object itself in $data). Only fields that exist are reported;
@@ -183,13 +198,15 @@ gf_report_design_rows <- function(objects) {
   }
   if (is.null(data_obj)) {
     for (o in objects) {
-      if (inherits(o$data, "germinaFlow_data")) { data_obj <- o$data; break }
+      d <- gf_report_field(o, "data")
+      if (inherits(d, "germinaFlow_data")) { data_obj <- d; break }
     }
   }
-  if (!is.null(data_obj)) design <- data_obj$design
+  if (!is.null(data_obj)) design <- gf_report_field(data_obj, "design")
   if (is.null(design)) {
     for (o in objects) {
-      if (!is.null(o$design)) { design <- o$design; break }
+      d <- gf_report_field(o, "design")
+      if (!is.null(d)) { design <- d; break }
     }
   }
   if (is.null(design)) return(NULL)
@@ -201,30 +218,35 @@ gf_report_design_rows <- function(objects) {
                                            collapse = ", "))))
     }
   }
-  add("Design type", design$type)
-  if (!is.null(design$formula)) {
+  add("Design type", gf_report_field(design, "type"))
+  design_formula <- gf_report_field(design, "formula")
+  if (!is.null(design_formula)) {
     add("Design formula",
-        paste(deparse(design$formula), collapse = " "))
+        paste(deparse(design_formula), collapse = " "))
   }
-  add("Treatment factor(s)", design$treatment)
-  add("Block factor", design$block)
-  add("Experimental unit (column)", design$unit)
-  if (!is.null(design$cells)) {
-    add("Design cells", nrow(design$cells))
-    add("Cell labels", design$cells$cell)
+  add("Treatment factor(s)", gf_report_field(design, "treatment"))
+  add("Block factor", gf_report_field(design, "block"))
+  add("Experimental unit (column)", gf_report_field(design, "unit"))
+  design_cells <- gf_report_field(design, "cells")
+  if (is.data.frame(design_cells)) {
+    add("Design cells", nrow(design_cells))
+    add("Cell labels", gf_report_field(design_cells, "cell"))
   }
   if (!is.null(data_obj)) {
-    add("Experimental units", nrow(data_obj$units))
-    add("Denominator", data_obj$denominator)
-    add("Input counts", data_obj$counts_input)
-    if (!is.null(data_obj$meta$inspection_times)) {
-      add("Inspections", length(data_obj$meta$inspection_times))
-      add("Last inspection time", max(data_obj$meta$inspection_times))
+    units <- gf_report_field(data_obj, "units")
+    if (is.data.frame(units)) add("Experimental units", nrow(units))
+    add("Denominator", gf_report_field(data_obj, "denominator"))
+    add("Input counts", gf_report_field(data_obj, "counts_input"))
+    inspection_times <- gf_report_field(gf_report_field(data_obj, "meta"),
+                                        "inspection_times")
+    if (!is.null(inspection_times)) {
+      add("Inspections", length(inspection_times))
+      add("Last inspection time", max(inspection_times))
     }
-    if (!is.null(data_obj$units$n_seeds)) {
+    n_seeds <- gf_report_field(units, "n_seeds")
+    if (!is.null(n_seeds)) {
       add("Seeds per unit (range)",
-          paste0(min(data_obj$units$n_seeds), "-",
-                 max(data_obj$units$n_seeds)))
+          paste0(min(n_seeds), "-", max(n_seeds)))
     }
   }
   if (!length(rows)) return(NULL)
@@ -238,29 +260,46 @@ gf_report_design_rows <- function(objects) {
 ## Reproducibility rows for one analysis object: seed, bootstrap
 ## replication and confidence level, wherever the object records
 ## them (top level, $boot, or $source). Missing fields are omitted.
+## All access goes through gf_report_field(): $boot/$source are not
+## lists in every class (a germinaFlow_bootstrap object carries
+## $source as the character name of the source analysis), and direct
+## o$source$seed would abort the whole bundle for such objects.
 #' @keywords internal
 #' @noRd
 gf_report_repro_rows <- function(o) {
   pick <- function(...) {
     for (v in list(...)) {
-      if (!is.null(v) && length(v) == 1L && !is.na(v)) return(v)
+      if (!is.null(v) && is.atomic(v) && length(v) == 1L &&
+          !is.na(v)) return(v)
     }
     NULL
   }
-  seed <- pick(o$seed, o$boot$seed, o$source$seed)
-  b_used <- pick(o$B.used, o$boot$B.used, o$source$B.used)
-  b_req <- pick(o$B, o$boot$B, o$source$B)
-  b_failed <- pick(o$B.failed, o$boot$B.failed, o$source$B.failed)
-  conf <- pick(o$conf.level, o$boot$conf.level)
+  boot <- gf_report_field(o, "boot")
+  source <- gf_report_field(o, "source")
+  seed <- pick(gf_report_field(o, "seed"), gf_report_field(boot, "seed"),
+               gf_report_field(source, "seed"))
+  b_used <- pick(gf_report_field(o, "B.used"),
+                 gf_report_field(boot, "B.used"),
+                 gf_report_field(source, "B.used"))
+  b_req <- pick(gf_report_field(o, "B"), gf_report_field(boot, "B"),
+                gf_report_field(source, "B"))
+  b_failed <- pick(gf_report_field(o, "B.failed"),
+                   gf_report_field(boot, "B.failed"),
+                   gf_report_field(source, "B.failed"))
+  conf <- pick(gf_report_field(o, "conf.level"),
+               gf_report_field(boot, "conf.level"),
+               gf_report_field(source, "conf.level"))
   rows <- list()
   add <- function(label, value) {
     if (!is.null(value)) {
       rows <<- c(rows, list(c(label, as.character(value))))
     }
   }
-  if (is.null(b_used) && is.data.frame(o$summary) &&
-      !is.null(o$summary$B.used) && any(!is.na(o$summary$B.used))) {
-    bu <- o$summary$B.used[!is.na(o$summary$B.used)]
+  summary_df <- gf_report_field(o, "summary")
+  summary_b_used <- gf_report_field(summary_df, "B.used")
+  if (is.null(b_used) && is.data.frame(summary_df) &&
+      !is.null(summary_b_used) && any(!is.na(summary_b_used))) {
+    bu <- summary_b_used[!is.na(summary_b_used)]
     b_used <- if (min(bu) == max(bu)) min(bu)
               else paste0(min(bu), "-", max(bu), " (per row)")
   }
@@ -340,11 +379,14 @@ gf_report_repro_rows <- function(o) {
 #' an error.
 #'
 #' **Known limitations are stated in the report.** Grouping letters
-#' still await a public estimands-plus-covariance entry point in
-#' \pkg{ScottKnottX} and are not faked; the interval defaults of
+#' are computed by [GF_compare()] through the public
+#' \code{ScottKnottX::SK_estimands()} entry point (published
+#' development version 0.4.0.9001) when available, with declared
+#' direction (time estimands: letter \code{"a"} = fastest; others:
+#' \code{"a"} = largest), and are omitted with the reason recorded --
+#' never faked -- when it is not; the interval defaults of
 #' [GF_indices()] and [GF_tte()] are reported as the objects record
-#' them. Both are pending maintainer decisions, documented in the
-#' report's limitations section rather than silently changed.
+#' them.
 #'
 #' The user's random-number state is preserved: `.Random.seed` is
 #' saved on entry and restored on exit (the bundle itself draws no
@@ -573,7 +615,13 @@ GF_report_bundle <- function(..., data = NULL, preflight = NULL,
   sec$meta <- paste0("<h2>Metadata</h2>\n", gf_report_table_html(meta))
 
   ## -- declared design ------------------------------------------------------
-  design_rows <- gf_report_design_rows(objects)
+  ## Recorded, never fatal, like the table/figure sections below.
+  design_rows <- tryCatch(gf_report_design_rows(objects),
+                          error = function(e) e)
+  if (inherits(design_rows, "error")) {
+    note("declared design", design_rows)
+    design_rows <- NULL
+  }
   sec$design <- paste0(
     "<h2>Declared experimental design</h2>\n",
     if (!is.null(design_rows)) gf_report_table_html(design_rows)
@@ -602,8 +650,16 @@ GF_report_bundle <- function(..., data = NULL, preflight = NULL,
       html <- paste0(html, "<h3>Method summary</h3>\n", printed, "\n")
     }
 
-    repro <- gf_report_repro_rows(o)
-    if (!is.null(repro)) {
+    ## Recorded, never fatal, like the table/figure sections below:
+    ## a malformed reproducibility record must not abort the bundle
+    ## (this is what broke bundles carrying a GF_bootstrap() object).
+    repro <- tryCatch(gf_report_repro_rows(o), error = function(e) e)
+    if (inherits(repro, "error")) {
+      note(paste0("reproducibility(", cls, ")"), repro)
+      html <- paste0(html, "<h3>Reproducibility of this analysis</h3>\n",
+                     "<p>Reproducibility record failed; see ",
+                     "Computational failures.</p>\n")
+    } else if (!is.null(repro)) {
       html <- paste0(html, "<h3>Reproducibility of this analysis</h3>\n",
                      gf_report_table_html(repro))
     }
@@ -669,14 +725,15 @@ GF_report_bundle <- function(..., data = NULL, preflight = NULL,
   ## -- known limitations -------------------------------------------------------
   sec$limitations <- paste0(
     "<h2>Known limitations</h2>\n<ul>\n",
-    "<li>Grouping letters are not reported: they await a public ",
-    "estimands-plus-covariance entry point in ScottKnottX and are ",
-    "not faked. Pairwise contrasts with adjusted p-values (when a ",
-    "GF_compare() object is included) are the reported comparison.</li>\n",
+    "<li>Grouping letters, when requested in a GF_compare() object, ",
+    "are computed via ScottKnottX::SK_estimands() (published dev ",
+    "0.4.0.9001) with declared direction (time estimands: 'a' = ",
+    "fastest; others: 'a' = largest); when ScottKnottX is absent or ",
+    "too old they are omitted with the reason recorded, never faked. ",
+    "Pairwise contrasts with adjusted p-values remain the reported ",
+    "comparison; letters never replace the intervals.</li>\n",
     "<li>Interval methods are reported exactly as each object ",
-    "records them (see the ci_method column). Any change of the ",
-    "interval defaults of GF_indices()/GF_tte() is a pending ",
-    "maintainer decision and is not applied silently here.</li>\n",
+    "records them (see the ci_method column).</li>\n",
     "<li>When labels overlap in a dense figure, the consolidated ",
     "table and the alt text are authoritative.</li>\n</ul>\n"
   )
